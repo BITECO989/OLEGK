@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eHAKI – haki holownicze, bagażniki rowerowe i dachowe | Westfalia, Thule, Brink, Oris</title>
+  <meta name="description" content="Haki holownicze, wiązki elektryczne, bagażniki rowerowe, boxy dachowe i akcesoria. Westfalia, Thule, Brink, Oris. Darmowa dostawa i 30 dni na zwrot.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="https://ehaki.pl/fav.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+
+  <!-- Pasek informacyjny -->
+  <aside class="announce">
+    <div class="announce__track">
+      <span>Darmowa dostawa</span>
+      <span>30 dni na zwrot</span>
+      <span>Ocena 5/5 na Allegro i Trusted Shops</span>
+      <span>Doradztwo: <a href="tel:+48377287700">48 377 28 77</a></span>
+    </div>
+  </aside>
+
+  <!-- Nagłówek -->
+  <header class="header" id="header">
+    <div class="header__row wrap">
+      <div class="header__left">
+        <button class="icon-btn icon-btn--menu" id="menuOpen" aria-label="Otwórz menu" aria-controls="drawer" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          <span>Menu</span>
+        </button>
+        <button class="icon-btn" id="searchOpen" aria-label="Szukaj">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+      </div>
+      <a class="logo" href="index.html" aria-label="eHAKI – strona główna"><img src="https://ehaki.pl/css/img/logo.png" alt="eHAKI" height="40"></a>
+      <div class="header__right">
+        <a class="header__phone" href="tel:+48377287700">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span>48 377 28 77</span>
+        </a>
+        <a class="icon-btn" href="https://ehaki.pl/koszyk" aria-label="Koszyk">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.6 9H7.6z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
+          <span class="cart-label">Koszyk</span>
+        </a>
+      </div>
+    </div>
+    <nav class="header__cats wrap" aria-label="Kategorie" id="topCats"></nav>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Westfalia · Thule · Brink · Oris</p>
+          <h1>Hak holowniczy dopasowany do&nbsp;Twojego&nbsp;auta.</h1>
+          <p class="hero__lead">Wybierz markę, model i rok – pokażemy haki i wiązki, które pasują. Wysyłka od ręki, darmowa dostawa.</p>
+          <div class="hero__cta">
+            <a class="btn btn--light" href="#dobierz">Dobierz hak do auta</a>
+            <a class="btn btn--ghost" href="https://ehaki.pl/produkty,haki">Zobacz wszystkie haki</a>
+          </div>
+        </div>
+        <img class="hero__product" src="https://ehaki.pl/media/menu/gcohJkGDGvpPmwS63vfZ.png" alt="Hak holowniczy">
+      </div>
+    </section>
+
+    <!-- DOBIERZ HAK -->
+    <section class="finder wrap" id="dobierz" aria-labelledby="finderTitle">
+      <div class="finder__card">
+        <div class="finder__head">
+          <h2 id="finderTitle">Dobierz do swojego auta</h2>
+          <p>Zacznij od kategorii i marki. Model, typ i rok wybierzesz w sklepie.</p>
+        </div>
+        <form class="finder__form" id="finderForm" action="https://ehaki.pl/szukaj" method="get">
+          <div class="tabs" role="tablist" aria-label="Kategoria">
+            <button type="button" class="tab is-active" data-val="1" role="tab" aria-selected="true">Haki holownicze</button>
+            <button type="button" class="tab" data-val="45" role="tab" aria-selected="false">Bagażniki bazowe</button>
+            <button type="button" class="tab" data-val="2" role="tab" aria-selected="false">Wiązki elektryczne</button>
+          </div>
+          <input type="hidden" name="wybierz" id="fCat" value="1">
+          <label class="field">
+            <span>Marka auta</span>
+            <select name="marka" id="fBrand" required><option value="">Wybierz markę</option></select>
+          </label>
+          <button class="btn btn--dark" type="submit">Szukaj</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DUŻE KAFLE 1 -->
+    <section class="tiles wrap" aria-label="Główne kategorie">
+      <a class="tile tile--lg tile--dark" href="https://ehaki.pl/produkty,haki">
+        <img class="tile__img tile__img--contain" src="https://ehaki.pl/media/menu/gcohJkGDGvpPmwS63vfZ.png" alt="" loading="lazy">
+        <span class="tile__txt"><small>Na każdą okazję</small><strong>Haki holownicze</strong><em class="btn btn--light">Zobacz haki</em></span>
+      </a>
+      <a class="tile tile--lg tile--soft" href="https://ehaki.pl/bagazniki-rowerowe,sk,12">
+        <img class="tile__img tile__img--contain" src="https://ehaki.pl/media/menu/pwRPFMQrzWGRZsymuXBU.png" alt="" loading="lazy">
+        <span class="tile__txt"><small>Na nową trasę</small><strong>Bagażniki rowerowe</strong><em class="btn btn--dark">Zobacz bagażniki</em></span>
+      </a>
+    </section>
+
+    <!-- TEKST NA SCROLLU -->
+    <section class="reveal" aria-label="Zaufali nam">
+      <h2 class="reveal__text" id="revealText">Od 2012 roku zbieramy opinie klientów. Nasza ocena: 5/5. Dołącz do zadowolonych kierowców.</h2>
+      <div class="reveal__rating wrap">
+        <a href="http://allegro.pl/show_user.php?uid=24002364" target="_blank" rel="noopener"><img src="https://ehaki.pl/css/img/ikony/allegro.png" alt="Allegro" height="28"><b>5/5</b> od 2012</a>
+        <a href="https://ehaki.pl/zasady-zakupow,aw6,8"><img src="https://ehaki.pl/css/img/ikony/trusted_shop.png" alt="Trusted Shops" height="28"><b>5/5</b> od 2016</a>
+      </div>
+    </section>
+
+    <!-- DUŻE KAFLE 2 -->
+    <section class="tiles wrap" aria-label="Pozostałe kategorie">
+      <a class="tile tile--lg tile--soft" href="https://ehaki.pl/boxy-amp-nbsp-dachowe,sk,13">
+        <img class="tile__img tile__img--contain" src="https://ehaki.pl/media/menu/2wbYGCuhn4fcBP7wv9YT.png" alt="" loading="lazy">
+        <span class="tile__txt"><small>Więcej miejsca</small><strong>Boxy dachowe</strong><em class="btn btn--dark">Zobacz boxy</em></span>
+      </a>
+      <a class="tile tile--lg tile--dark" href="https://ehaki.pl/produkty,bagazniki">
+        <img class="tile__img tile__img--contain" src="https://ehaki.pl/media/menu/riDCzsAGlsA5TOpXCsH8.png" alt="" loading="lazy">
+        <span class="tile__txt"><small>Zestawy bazowe</small><strong>Bagażniki dachowe</strong><em class="btn btn--light">Zobacz bagażniki</em></span>
+      </a>
+    </section>
+
+    <!-- KUPUJ WG KATEGORII -->
+    <section class="section wrap" aria-labelledby="catTitle">
+      <h2 class="section__title" id="catTitle">Kupuj według kategorii</h2>
+      <div class="cat-grid" id="catGrid"></div>
+    </section>
+
+    <!-- BANER RATY / CTA -->
+    <section class="banner wrap">
+      <div class="banner__card">
+        <div class="banner__copy">
+          <p class="eyebrow">Raty na eHAKI</p>
+          <h2>Kup teraz, płać w ratach.</h2>
+          <p>Sfinansuj zakup haka, bagażnika lub boxu dachowego. Sprawdź warunki w Credit Agricole.</p>
+          <a class="btn btn--light" href="https://ehaki.pl/raty-na-ehaki,aw5,7">Sprawdź raty</a>
+        </div>
+        <img src="https://ehaki.pl/media/credit_agricole_raty.png" alt="Raty Credit Agricole" loading="lazy">
+      </div>
+    </section>
+
+    <!-- PROMOCJE -->
+    <section class="section wrap" aria-labelledby="promoTitle">
+      <div class="section__bar">
+        <h2 class="section__title" id="promoTitle">Promocje i bestsellery</h2>
+        <a class="link-arrow" href="https://ehaki.pl/">Cała oferta <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <!-- 4 FILARY -->
+    <section class="section wrap" aria-label="Dlaczego eHAKI">
+      <ul class="usp">
+        <li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><strong>Darmowa dostawa</strong><span>Wysyłka zamówień bez dodatkowych kosztów.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><strong>30 dni na zwrot</strong><span>Masz czas, żeby sprawdzić, czy produkt pasuje.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><strong>Bezpieczne zakupy</strong><span>Płatności PayU i PayPal, opinie z Allegro i Trusted Shops.</span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg><strong>Fachowa obsługa</strong><span>Doradzimy przed zakupem i pomożemy po nim.</span></li>
+      </ul>
+    </section>
+
+    <!-- PARTNERZY -->
+    <section class="brands wrap" aria-label="Producenci">
+      <p class="brands__lead">Autoryzowany dystrybutor renomowanych producentów</p>
+      <div class="brands__row">
+        <a href="http://www.westfalia-automotive.com/pl/" target="_blank" rel="noopener"><img src="https://ehaki.pl/css/img/partnerzy/logo-westfalia.png" alt="Westfalia" loading="lazy"></a>
+        <a href="http://www.thule.com/pl-pl/pl" target="_blank" rel="noopener"><img src="https://ehaki.pl/css/img/partnerzy/logo-thule.png" alt="Thule" loading="lazy"></a>
+        <a href="http://brink.eu" target="_blank" rel="noopener"><img src="https://ehaki.pl/css/img/partnerzy/logo-brink.png" alt="Brink" loading="lazy"></a>
+        <a href="http://www.brenderup.com/" target="_blank" rel="noopener"><img src="https://ehaki.pl/css/img/partnerzy/oris.jpg" alt="Oris" loading="lazy"></a>
+      </div>
+    </section>
+
+    <!-- O NAS + WSPÓŁPRACA -->
+    <section class="duo wrap">
+      <article class="duo__card duo__card--dark">
+        <p class="eyebrow">O nas</p>
+        <h2>Fachowa obsługa przed i po zakupie.</h2>
+        <p>Jesteśmy autoryzowanym dystrybutorem marek BRINK, ORIS, WESTFALIA, DOMETIC i THULE. W ofercie mamy haki holownicze, wiązki, boxy dachowe i bagażniki rowerowe. Naszym celem jest zadowolenie klientów.</p>
+        <a class="btn btn--light" href="https://ehaki.pl/o-nas,aw15,18">Czytaj więcej</a>
+      </article>
+      <article class="duo__card">
+        <p class="eyebrow">Współpraca</p>
+        <h2>Prowadzisz warsztat montujący haki?</h2>
+        <p>Chętnie podejmiemy współpracę. Skontaktuj się z nami i ustalmy warunki.</p>
+        <div class="duo__actions">
+          <a class="btn btn--dark" href="https://ehaki.pl/wspolpraca,aw17,20">Współpraca</a>
+          <a class="btn btn--outline" href="https://www.youtube.com/channel/UCE_y3KdmBiM390ybyWeFzcw" target="_blank" rel="noopener">Filmy instruktażowe</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- BLOG -->
+    <section class="section wrap" aria-labelledby="blogTitle">
+      <div class="section__bar">
+        <h2 class="section__title" id="blogTitle">Poradnik eHAKI</h2>
+        <a class="link-arrow" href="https://ehaki.pl/">Wszystkie wpisy <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="blog">
+        <a class="post" href="https://ehaki.pl/konfigurator-sam-dobierz-swoj-bagaznik-rowerowy,pa3,56,0"><time>13.06.2025</time><h3>Konfigurator – sam dobierz swój bagażnik rowerowy</h3><p>Dobierz idealny bagażnik rowerowy w kilka kliknięć.</p><span>Czytaj dalej →</span></a>
+        <a class="post" href="https://ehaki.pl/porownanie-bagaznikow-thule-epos-i-thule-easyfold-3-ktory-model-jest-lepszy,pa3,55,0"><time>16.10.2024</time><h3>Thule Epos czy Thule EasyFold 3 – który model jest lepszy?</h3><p>Porównanie dwóch popularnych bagażników na hak.</p><span>Czytaj dalej →</span></a>
+        <a class="post" href="https://ehaki.pl/thule-easyfold-3-nowy-bagaznik-rowerowy-na-hak-na-sezon-2025,pa3,54,0"><time>11.10.2024</time><h3>Thule EasyFold 3 – nowy bagażnik na hak na sezon 2025</h3><p>Co nowego w bagażniku rowerowym Thule.</p><span>Czytaj dalej →</span></a>
+        <a class="post" href="https://ehaki.pl/jak-skutecznie-chronic-tyl-auta-dostawczego-przed-uszkodzeniami-rhino-impactstep-ndash-niezawodna-ochrona-zderzaka-i-pojazdu,pa3,53,0"><time>01.08.2024</time><h3>Jak chronić tył auta dostawczego? Rhino ImpactStep</h3><p>Niezawodna ochrona zderzaka i pojazdu.</p><span>Czytaj dalej →</span></a>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+      <div class="wrap newsletter__inner">
+        <div>
+          <h2>Bądź na bieżąco.</h2>
+          <p>Zapisz się na newsletter i odbieraj nowe oferty oraz promocje.</p>
+        </div>
+        <form class="newsletter__form" action="https://ehaki.pl/newsletter/zapisz" method="post">
+          <label class="visually-hidden" for="nlMail">Adres e-mail</label>
+          <input id="nlMail" name="email" type="email" placeholder="Twój adres e-mail" required>
+          <button class="btn btn--light" type="submit">Zapisz się</button>
+          <small>Zapisując się, akceptujesz <a href="https://ehaki.pl/regulamin,aw1,1">regulamin</a>.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- STOPKA -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <h3>Kontakt</h3>
+        <p><a href="tel:+48377287700">48 377 28 77</a><br><a href="tel:+48885855200">885 855 200</a></p>
+        <p>Pon–Pt: 9:00–17:00<br>Sobota: 10:00–13:00</p>
+        <p><a href="mailto:sklep@ehaki.pl">sklep@ehaki.pl</a></p>
+      </div>
+      <div>
+        <h3>Informacje</h3>
+        <ul>
+          <li><a href="https://ehaki.pl/raty-na-ehaki,aw5,7">Raty na eHAKI</a></li>
+          <li><a href="https://ehaki.pl/zasady-zakupow,aw6,8">Zasady zakupów</a></li>
+          <li><a href="https://ehaki.pl/regulamin,aw1,1">Regulamin</a></li>
+          <li><a href="https://ehaki.pl/prawo-do-odstapnienia-od-umowy,aw13,16">Prawo do odstąpienia od umowy</a></li>
+          <li><a href="https://ehaki.pl/polityka-prywatnosci,aw4,6">Polityka prywatności</a></li>
+          <li><a href="https://ehaki.pl/inne-informacje,aw7,9">Inne informacje</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Konto</h3>
+        <ul>
+          <li><a href="https://ehaki.pl/koszyk">Koszyk</a></li>
+          <li><a href="https://ehaki.pl/rejestracja">Rejestracja</a></li>
+          <li><a href="https://ehaki.pl/admin">Logowanie</a></li>
+          <li><a href="https://ehaki.pl/kontakt,kw,1">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Płatności</h3>
+        <div class="pay"><img src="https://ehaki.pl/css/img/mobile/payu.png" alt="PayU" loading="lazy"><img src="https://ehaki.pl/css/img/mobile/paypal.png" alt="PayPal" loading="lazy"></div>
+        <h3>Obserwuj nas</h3>
+        <div class="social">
+          <a href="https://pl-pl.facebook.com/EhakiPL/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.youtube.com/channel/UCE_y3KdmBiM390ybyWeFzcw" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap footer__bottom">© <span id="year">2026</span> eHAKI. Wszelkie prawa zastrzeżone.</div>
+  </footer>
+
+  <!-- MENU BOCZNE -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu">
+    <div class="drawer__head">
+      <button class="drawer__back" id="drawerBack" hidden aria-label="Wróć"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg> <span id="drawerBackLabel">Wróć</span></button>
+      <strong id="drawerTitle">Menu</strong>
+      <button class="icon-btn" id="menuClose" aria-label="Zamknij menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer__body" id="drawerBody"></div>
+    <div class="drawer__foot">
+      <a href="tel:+48377287700">Zadzwoń: 48 377 28 77</a>
+      <a href="https://ehaki.pl/kontakt,kw,1">Kontakt</a>
+    </div>
+  </aside>
+
+  <!-- SZUKAJ -->
+  <dialog class="search" id="search">
+    <form action="https://ehaki.pl/sklep/kategoria" method="get">
+      <input type="search" name="szukaj" placeholder="Szukaj produktu, np. Thule, Westfalia, wiązka…" aria-label="Szukaj">
+      <button class="btn btn--dark" type="submit">Szukaj</button>
+      <button class="icon-btn" type="button" id="searchClose" aria-label="Zamknij"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </form>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
