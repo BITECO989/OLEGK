@@ -1,0 +1,387 @@
+<style>
+/* ==========================================================================
+   Landing „Łańcuchy śniegowe” v2 – wklej cały plik (style + HTML + skrypt) w Dodatki HTML,
+   w miejsce poprzedniej wersji. Klasy z prefiksem lp-, style działają tylko w .lp.
+   Zmiany v2:
+   - konfigurator tuż pod nagłówkiem (niski baner, na telefonie bez zdjęcia),
+   - duży przełącznik „Do rozmiaru koła / Do modelu auta” (krok 1), który steruje
+     zakładkami widżetu; oryginalne, mało widoczne zakładki widżetu są ukrywane,
+   - uzupełnione opisy kafelków, poprawione nagłówki (h2 zamiast h3).
+   ========================================================================== */
+.lp{
+  --lp-main:#2500DB;
+  --lp-dark:#1C00A8;
+  --lp-light:#6B50F1;
+  --lp-btn:#DB9300;
+  --lp-text:#2b2b3f;
+  --lp-muted:#6a6a80;
+  --lp-line:#e2e0f0;
+  --lp-tint:#f4f2ff;
+  --lp-radius:16px;
+  --lp-shadow:0 6px 24px rgba(28,0,168,.10);
+  font-family:inherit;color:var(--lp-text);line-height:1.5;
+  display:block;max-width:1240px;margin:0 auto;padding:0 0 40px;
+}
+.lp,.lp *,.lp *::before,.lp *::after{box-sizing:border-box}
+.lp h1,.lp h2,.lp h3,.lp p,.lp ul{margin:0;padding:0;text-transform:none;letter-spacing:normal}
+.lp h1,.lp h2,.lp h3{font-family:inherit;font-weight:600;color:var(--lp-dark);line-height:1.2}
+.lp img{display:block;max-width:100%;height:auto;border:0}
+.lp a,.lp a:hover,.lp a:focus{text-decoration:none}
+.lp section{margin:0 0 28px}
+
+/* ---------- przyciski ---------- */
+.lp a.lp-btn,.lp a.lp-btn:hover,.lp a.lp-btn:focus{color:#fff}
+.lp .lp-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:12px;background:var(--lp-btn);font-size:16px;font-weight:600;line-height:1.2;transition:filter .15s,transform .15s}
+.lp .lp-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.lp .lp-btn--outline,.lp a.lp-btn--outline:hover,.lp a.lp-btn--outline:focus{background:#fff;color:var(--lp-dark);box-shadow:inset 0 0 0 1.5px var(--lp-dark)}
+.lp a.lp-btn--outline{color:var(--lp-dark)}
+.lp .lp-btn__arrow{font-size:18px;line-height:1}
+
+/* ---------- 1. niski baner ---------- */
+.lp .lp-hero{position:relative;display:flex;align-items:flex-start;min-height:230px;overflow:hidden;border-radius:var(--lp-radius);background:#fff;margin-bottom:0}
+.lp-hero__text{position:relative;z-index:2;max-width:52%;padding:28px 40px 76px}
+.lp-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--lp-text)}
+.lp-eyebrow::after{content:"";width:48px;height:3px;border-radius:2px;background:var(--lp-btn)}
+.lp-hero__title{font-size:clamp(24px,3vw,38px)}
+.lp-hero__lead{margin:10px 0 0;font-size:clamp(14px,1.4vw,16px);color:var(--lp-text);max-width:32em}
+.lp-hero__img{position:absolute;top:0;right:0;bottom:0;width:60%;z-index:1}
+.lp-hero__img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,0) 45%)}
+.lp-hero__img img{width:100%;height:100%;object-fit:cover;object-position:center right;opacity:.6}
+
+/* ---------- 2. konfigurator ---------- */
+.lp .lp-finder{position:relative;z-index:3;margin:-60px 24px 32px;scroll-margin-top:80px}
+.lp-finder__card{padding:24px 28px 26px;border-radius:20px;background:#fff;box-shadow:0 10px 34px rgba(28,0,168,.16);border-top:4px solid var(--lp-main)}
+.lp-finder__title{font-size:clamp(20px,2.1vw,26px)}
+.lp-step{display:flex;align-items:center;gap:10px;margin:16px 0 10px;font-size:14px;font-weight:700;color:var(--lp-dark)}
+.lp-step__no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--lp-main);color:#fff;font-size:13px;line-height:1}
+
+/* przełącznik trybu – duże przyciski zamiast niewidocznych zakładek */
+.lp-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lp-mode[hidden],.lp-step[hidden]{display:none}
+.lp .lp-mode__btn{position:relative;display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:16px 18px;border:2px solid var(--lp-line);border-radius:14px;background:#fff;color:var(--lp-text);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.lp .lp-mode__btn:hover{border-color:var(--lp-light)}
+.lp .lp-mode__btn:focus-visible{outline:3px solid rgba(37,0,219,.35);outline-offset:2px}
+.lp .lp-mode__btn.is-active{border-color:var(--lp-main);background:var(--lp-tint);box-shadow:0 0 0 3px rgba(37,0,219,.10)}
+.lp-mode__icon{flex:none;width:44px;height:44px;color:var(--lp-main)}
+.lp-mode__txt{flex:1;min-width:0}
+.lp-mode__title{display:block;font-size:17px;font-weight:700;line-height:1.25;color:var(--lp-dark)}
+.lp-mode__desc{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--lp-muted)}
+.lp-mode__dot{flex:none;width:22px;height:22px;border:2px solid var(--lp-line);border-radius:50%;background:#fff;transition:border-color .15s,box-shadow .15s}
+.lp .lp-mode__btn.is-active .lp-mode__dot{border-color:var(--lp-main);box-shadow:inset 0 0 0 4px #fff;background:var(--lp-main)}
+.lp-mode__badge{position:absolute;top:-10px;right:14px;padding:2px 9px;border-radius:999px;background:var(--lp-btn);color:#fff;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+
+/* widżet w karcie – bez podwójnych ramek */
+.lp-finder .docierajka{margin:0}
+.lp-finder .docierajka__box{padding:0;border:0;box-shadow:none;background:transparent}
+.lp .lp-native-tabs-hidden{display:none !important}
+
+/* ---------- 3. kafelki ---------- */
+.lp-sec-title{margin-bottom:14px;font-size:clamp(18px,1.9vw,22px)}
+.lp-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.lp a.lp-tile{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--lp-radius);background:#fff;box-shadow:var(--lp-shadow);color:var(--lp-text);transition:transform .15s,box-shadow .15s}
+.lp a.lp-tile:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(28,0,168,.16);color:var(--lp-text)}
+.lp-tile__img{position:relative;overflow:hidden;aspect-ratio:16/6;background:var(--lp-tint)}
+.lp-tile__img img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.lp-tile__body{display:flex;align-items:center;gap:14px;margin-top:-18px;padding:18px 20px;position:relative;border-radius:var(--lp-radius) var(--lp-radius) 0 0;background:#fff;flex:1}
+.lp-tile__icon{flex:none;width:40px;height:40px;object-fit:contain}
+.lp-tile__txt{flex:1;min-width:0}
+.lp-tile__title{font-size:17px}
+.lp-tile__desc{margin-top:2px;font-size:13px;color:var(--lp-muted)}
+.lp-tile__arrow{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--lp-btn);color:#fff;font-size:16px}
+
+/* ---------- 4. marki ---------- */
+.lp-brands{display:flex;align-items:center;gap:28px;padding:14px 8px}
+.lp-brands__title{position:relative;flex:none;padding-bottom:8px;font-size:20px;font-weight:700;color:var(--lp-dark)}
+.lp-brands__title::after{content:"";position:absolute;left:0;bottom:0;width:44px;height:3px;border-radius:2px;background:var(--lp-btn)}
+.lp-brands__list{flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-around;gap:16px 28px;padding-left:28px;border-left:1.5px solid var(--lp-line)}
+.lp a.lp-brand{display:flex;align-items:center;justify-content:center;height:40px;padding:0 6px;opacity:.7;filter:grayscale(1);transition:opacity .15s,filter .15s}
+.lp a.lp-brand:hover{opacity:1;filter:none}
+.lp-brand img{max-height:32px;width:auto;object-fit:contain}
+
+/* ---------- 5. zalety ---------- */
+.lp-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:18px 8px;border-radius:var(--lp-radius);background:var(--lp-tint)}
+.lp-benefit{display:flex;align-items:center;gap:14px;padding:6px 24px}
+.lp-benefit+.lp-benefit{border-left:1.5px solid var(--lp-line)}
+.lp-benefit__icon{flex:none;width:40px;height:40px;object-fit:contain}
+.lp-benefit__title{display:block;font-size:15px;font-weight:700;color:var(--lp-dark)}
+.lp-benefit__desc{display:block;font-size:13px;color:var(--lp-muted)}
+
+/* ---------- 6. zdjęcie | tekst | FAQ ---------- */
+.lp .lp-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start;margin-bottom:0}
+.lp-bottom__img{overflow:hidden;border-radius:var(--lp-radius);background:var(--lp-tint);aspect-ratio:4/3}
+.lp-bottom__img img{width:100%;height:100%;object-fit:cover}
+.lp-bottom__text{padding-right:28px;border-right:1.5px solid var(--lp-line)}
+.lp-bottom__title{position:relative;padding-bottom:12px;margin-bottom:16px;font-size:clamp(18px,1.9vw,22px)}
+.lp-bottom__title::after{content:"";position:absolute;left:0;bottom:0;width:44px;height:3px;border-radius:2px;background:var(--lp-btn)}
+.lp-bottom__text p{margin-bottom:20px;font-size:15px;color:var(--lp-text)}
+.lp-faq__title{margin-bottom:14px;font-size:clamp(18px,1.9vw,22px)}
+.lp-faq details{margin-bottom:10px;border:1.5px solid var(--lp-line);border-radius:12px;background:#fff;overflow:hidden}
+.lp-faq details[open]{border-color:var(--lp-light)}
+.lp-faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;font-size:15px;font-weight:600;color:var(--lp-dark);cursor:pointer;list-style:none}
+.lp-faq summary::-webkit-details-marker{display:none}
+.lp-faq summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--lp-dark);border-bottom:2px solid var(--lp-dark);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.lp-faq details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.lp-faq__answer{padding:0 16px 16px;font-size:14px;color:var(--lp-text)}
+.lp-faq__answer a{color:var(--lp-main);font-weight:600}
+
+/* ---------- tablet (do 992 px) ---------- */
+@media (max-width:992px){
+  .lp-hero__text{max-width:62%}
+  .lp-tiles{gap:14px}
+  .lp .lp-bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .lp .lp-bottom__img{grid-column:1/-1;aspect-ratio:16/7}
+}
+
+/* ---------- telefon (do 700 px): baner bez zdjęcia, konfigurator od razu widoczny ---------- */
+@media (max-width:700px){
+  .lp .lp-hero{min-height:0;border-radius:0;background:transparent}
+  .lp .lp-hero__img{display:none}
+  .lp .lp-hero__text{max-width:none;padding:6px 4px 14px}
+  .lp-eyebrow{display:none}
+  .lp .lp-hero__lead{margin-top:6px}
+  .lp .lp-finder{margin:0 0 24px}
+  .lp-finder__card{padding:18px 14px 20px;border-radius:16px}
+  .lp-step{margin-top:12px}
+  .lp-mode{grid-template-columns:1fr;gap:10px}
+  .lp .lp-mode__btn{padding:13px 14px;gap:12px}
+  .lp-mode__icon{width:36px;height:36px}
+  .lp-mode__title{font-size:16px}
+  .lp .lp-tiles{grid-template-columns:1fr}
+  .lp .lp-brands{flex-direction:column;align-items:flex-start;gap:12px}
+  .lp .lp-brands__list{width:100%;padding-left:0;border-left:0;justify-content:flex-start;gap:12px 22px}
+  .lp .lp-benefits{grid-template-columns:1fr;gap:10px}
+  .lp-benefit{padding:6px 16px}
+  .lp-benefit+.lp-benefit{border-left:0;border-top:1.5px solid var(--lp-line);padding-top:14px}
+  .lp .lp-bottom{grid-template-columns:1fr;gap:22px}
+  .lp .lp-bottom__img{grid-column:auto;aspect-ratio:16/9}
+  .lp .lp-bottom__text{border-right:0;padding-right:0}
+}
+</style>
+
+<div class="lp">
+
+  <!-- 1. NISKI BANER (na telefonie tylko tekst, żeby konfigurator był od razu na ekranie) -->
+  <section class="lp-hero">
+    <div class="lp-hero__text">
+      <span class="lp-eyebrow">Łańcuchy śniegowe</span>
+      <h2 class="lp-hero__title">Nie daj się zaskoczyć zimie</h2>
+      <p class="lp-hero__lead">Dobierz łańcuchy śniegowe w 30 sekund – po rozmiarze opony albo po modelu auta.</p>
+    </div>
+    <div class="lp-hero__img"><img src="https://kapitanhak.iai-shop.com//data/include/cms/BANER_BMW_RENDER_LANCUCHY_CSM.png" alt="Łańcuchy śniegowe na kole BMW"></div>
+  </section>
+
+  <!-- 2. KONFIGURATOR: krok 1 = duży wybór trybu, krok 2 = widżet -->
+  <section class="lp-finder" id="dobierz">
+    <div class="lp-finder__card">
+      <h2 class="lp-finder__title">Dobierz łańcuchy do swojego auta</h2>
+
+      <div class="lp-step" id="lp-step1" hidden><span class="lp-step__no">1</span>Jak chcesz dobrać łańcuchy?</div>
+      <div class="lp-mode" id="lp-mode" role="tablist" aria-label="Sposób doboru łańcuchów" hidden>
+        <button type="button" class="lp-mode__btn is-active" role="tab" aria-selected="true" data-tab="Do rozmiaru koła">
+          <svg class="lp-mode__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="9"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/></svg>
+          <span class="lp-mode__txt"><span class="lp-mode__title">Do rozmiaru koła</span><span class="lp-mode__desc">Znam rozmiar opony, np. 205/55 R16</span></span>
+          <span class="lp-mode__dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="lp-mode__btn" role="tab" aria-selected="false" data-tab="Do modelu auta">
+          <span class="lp-mode__badge">Polecane do aut sportowych</span>
+          <svg class="lp-mode__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M6 30v-6l5-10h26l5 10v6z"/><path d="M6 30v6h6v-6M36 30v6h6v-6"/><path d="M11 24h26"/><circle cx="14" cy="27" r="1.5" fill="currentColor"/><circle cx="34" cy="27" r="1.5" fill="currentColor"/></svg>
+          <span class="lp-mode__txt"><span class="lp-mode__title">Do modelu auta</span><span class="lp-mode__desc">Wybierz markę, model i wersję</span></span>
+          <span class="lp-mode__dot" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="lp-step" id="lp-step2"><span class="lp-step__no">2</span>Uzupełnij dane</div>
+      <div id="lp-docierajka"></div>
+    </div>
+  </section>
+
+  <!-- 3. RODZAJE ŁAŃCUCHÓW: kafelki z linkami do bloga -->
+  <section>
+    <h2 class="lp-sec-title">Jaki rodzaj łańcuchów wybrać?</h2>
+    <div class="lp-tiles">
+      <a class="lp-tile" href="https://kapitanhak.pl/lancuchy-sniegowe-tradycyjne">
+        <div class="lp-tile__img"><img src="https://kapitanhak.iai-shop.com//data/include/cms/konfiguratory/lancuchy-trad.webp" alt="Łańcuchy śniegowe tradycyjne" loading="lazy"></div>
+        <div class="lp-tile__body">
+          <img class="lp-tile__icon" src="https://kapitanhak.iai-shop.com//data/include/cms/konfiguratory/blog-tradycyjne-na-wprost.png" alt="" loading="lazy">
+          <div class="lp-tile__txt"><h3 class="lp-tile__title">Łańcuchy tradycyjne</h3><p class="lp-tile__desc">Sprawdzone i ekonomiczne – do okazjonalnej jazdy zimą</p></div>
+          <span class="lp-tile__arrow" aria-hidden="true">&rarr;</span>
+        </div>
+      </a>
+      <a class="lp-tile" href="https://kapitanhak.pl/lancuchy-sniegowe-z-automatycznym-napinaniem">
+        <div class="lp-tile__img"><img src="https://kapitanhak.iai-shop.com//data/include/cms/konfiguratory/lancuchy-nap.webp" alt="Łańcuchy śniegowe z napinaczem" loading="lazy"></div>
+        <div class="lp-tile__body">
+          <img class="lp-tile__icon" src="https://kapitanhak.iai-shop.com//data/include/cms/konfiguratory/blog-napinacz-na-wprost.png" alt="" loading="lazy">
+          <div class="lp-tile__txt"><h3 class="lp-tile__title">Łańcuchy z napinaczem</h3><p class="lp-tile__desc">Szybszy montaż – łańcuch sam napina się podczas jazdy</p></div>
+          <span class="lp-tile__arrow" aria-hidden="true">&rarr;</span>
+        </div>
+      </a>
+      <a class="lp-tile" href="https://kapitanhak.pl/zewnetrzne-lancuchy-sniegowe">
+        <div class="lp-tile__img"><img src="https://kapitanhak.iai-shop.com//data/include/cms/konfiguratory/lancuchy-zew.webp" alt="Zewnętrzne łańcuchy śniegowe" loading="lazy"></div>
+        <div class="lp-tile__body">
+          <img class="lp-tile__icon" src="https://kapitanhak.iai-shop.com//data/include/cms/konfiguratory/blog-lancuchy-zewnetrzne.png" alt="" loading="lazy">
+          <div class="lp-tile__txt"><h3 class="lp-tile__title">Łańcuchy zewnętrzne</h3><p class="lp-tile__desc">Montaż od zewnątrz koła – do aut z małym prześwitem</p></div>
+          <span class="lp-tile__arrow" aria-hidden="true">&rarr;</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. ZALETY -->
+  <section class="lp-benefits">
+    <div class="lp-benefit">
+      <img class="lp-benefit__icon" src="https://kapitanhak.iai-shop.com//data/include/cms/konfiguratory/IKONA-ZALETA-1.png" alt="" loading="lazy">
+      <div><strong class="lp-benefit__title">Lepsza przyczepność</strong><span class="lp-benefit__desc">Pewne ruszanie i hamowanie</span></div>
+    </div>
+    <div class="lp-benefit">
+      <img class="lp-benefit__icon" src="https://kapitanhak.iai-shop.com//data/include/cms/konfiguratory/IKONA-ZALETA-2.png" alt="" loading="lazy">
+      <div><strong class="lp-benefit__title">Większe bezpieczeństwo</strong><span class="lp-benefit__desc">Trudne warunki pod kontrolą</span></div>
+    </div>
+    <div class="lp-benefit">
+      <img class="lp-benefit__icon" src="https://kapitanhak.iai-shop.com//data/include/cms/konfiguratory/IKONA-ZALETA-3.png" alt="" loading="lazy">
+      <div><strong class="lp-benefit__title">Łatwy wybór</strong><span class="lp-benefit__desc">Dobierz łańcuchy do auta lub rozmiaru koła</span></div>
+    </div>
+  </section>
+
+  <!-- 5. MARKI -->
+  <section class="lp-brands">
+    <div class="lp-brands__title">Sprawdzone marki</div>
+    <div class="lp-brands__list">
+      <a class="lp-brand" href="https://kapitanhak.pl/firm-pol-1730239664-Pewag.html"><img src="https://kapitanhak.iai-shop.com//data/include/cms/Pewag/logo.jpg" alt="Pewag" loading="lazy"></a>
+      <a class="lp-brand" href="https://kapitanhak.pl/firm-pol-1670881497-Konig.html"><img src="https://kapitanhak.iai-shop.com//data/include/cms/Konig/56910_8.png" alt="Konig" loading="lazy"></a>
+      <a class="lp-brand" href="https://kapitanhak.pl/firm-pol-1632054488-SnowDrive.html"><img src="https://kapitanhak.iai-shop.com//data/include/cms/Nordrive/logo-snowdrive-600x315.png" alt="SnowDrive" loading="lazy"></a>
+    </div>
+  </section>
+
+  <!-- 6. ZDJĘCIE | PORADNIK | FAQ -->
+  <section class="lp-bottom">
+    <div class="lp-bottom__img"><img src="https://kapitanhak.iai-shop.com//data/include/cms/konfiguratory/lancuchy-zdj1.webp" alt="Łańcuchy śniegowe z napinaczem na kole" loading="lazy"></div>
+    <div class="lp-bottom__text">
+      <h2 class="lp-bottom__title">Jak dobrać łańcuchy śniegowe?</h2>
+      <p>Sprawdź rozmiar opony w swoim samochodzie i skorzystaj z konfiguratora na górze strony. W poradniku krok po kroku wyjaśniamy, na co jeszcze zwrócić uwagę.</p>
+      <a class="lp-btn lp-btn--outline" href="https://kapitanhak.pl/jak-dobrac-lancuchy-sniegowe">Przeczytaj poradnik <span class="lp-btn__arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="lp-faq">
+      <h2 class="lp-faq__title">Najczęściej zadawane pytania</h2>
+      <details>
+        <summary>Czy łańcuchy śniegowe pasują do każdego auta?</summary>
+        <div class="lp-faq__answer">Nie. W przypadku aut sportowych i z obniżonym zawieszeniem zalecamy dobór łańcuchów <a href="#dobierz" data-lp-mode="Do modelu auta">według modelu auta</a>, a nie rozmiaru koła.</div>
+      </details>
+      <details>
+        <summary>Jak odczytać rozmiar opony?</summary>
+        <div class="lp-faq__answer">Znajdź na boku opony oznaczenie, np. 195/65 R15: 195 – szerokość opony w mm, 65 – profil opony, R15 – opona radialna na felgę 15 cali. Wpisz te dane w <a href="#dobierz" data-lp-mode="Do rozmiaru koła">konfiguratorze</a>, aby znaleźć właściwą grupę rozmiarową łańcuchów.</div>
+      </details>
+      <details>
+        <summary>Czy montaż łańcuchów jest trudny?</summary>
+        <div class="lp-faq__answer">Najwięcej problemów sprawia zwykle pierwsza próba, zwłaszcza w trudnych warunkach na drodze. Z niewielką wprawą montaż nie powinien zająć więcej niż 15 minut – zalecamy wcześniejszy trening „na sucho”.</div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var ROOTS = {
+    '/pol_m_Lancuchy-sniegowe-5257.html': '19004,19005'
+  };
+
+  /* Przeniesienie landingu pod nagłówek kategorii */
+  function moveLanding() {
+    var lp = document.querySelector('.lp');
+    var t = document.querySelector('#content section.search_name');
+    var c = document.getElementById('content');
+    if (lp && t && c && !c.contains(lp)) t.after(lp);
+  }
+
+  /* Szuka w widżecie elementu z dokładnie takim tekstem (najbardziej zewnętrznego) */
+  function findNativeTab(root, label) {
+    var els = root.querySelectorAll('button, a, li, span, div, label');
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].querySelector('select, input')) continue;
+      if ((els[i].textContent || '').replace(/\s+/g, ' ').trim() === label) return els[i];
+    }
+    return null;
+  }
+
+  function commonParent(a, b) {
+    var p = a.parentElement;
+    while (p && !p.contains(b)) p = p.parentElement;
+    return p;
+  }
+
+  /* Duży przełącznik trybu steruje zakładkami widżetu */
+  function initMode() {
+    var mode = document.getElementById('lp-mode');
+    var root = document.querySelector('#lp-docierajka .docierajka');
+    if (!mode || !root || mode.dataset.ready) return !!(mode && mode.dataset.ready);
+    var btns = mode.querySelectorAll('.lp-mode__btn');
+    var natives = [];
+    for (var i = 0; i < btns.length; i++) {
+      var n = findNativeTab(root, btns[i].getAttribute('data-tab'));
+      if (!n) return false;          // widżet jeszcze się nie wyrenderował
+      natives.push(n);
+    }
+    mode.dataset.ready = '1';
+    mode.hidden = false;
+    document.getElementById('lp-step1').hidden = false;
+
+    // ukryj oryginalne zakładki, jeśli siedzą w osobnym pasku bez pól formularza
+    var bar = commonParent(natives[0], natives[1]);
+    if (bar && bar !== root && !bar.querySelector('select, input')) bar.classList.add('lp-native-tabs-hidden');
+
+    function activate(idx, scroll) {
+      for (var j = 0; j < btns.length; j++) {
+        var on = j === idx;
+        btns[j].classList.toggle('is-active', on);
+        btns[j].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+      natives[idx].click();
+      if (scroll) document.getElementById('dobierz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    for (var k = 0; k < btns.length; k++) {
+      (function (idx) { btns[idx].addEventListener('click', function () { activate(idx, false); }); })(k);
+    }
+    // linki w FAQ przełączają tryb i przewijają do konfiguratora
+    var links = document.querySelectorAll('.lp [data-lp-mode]');
+    for (var m = 0; m < links.length; m++) {
+      links[m].addEventListener('click', function (e) {
+        var want = this.getAttribute('data-lp-mode');
+        for (var x = 0; x < btns.length; x++) {
+          if (btns[x].getAttribute('data-tab') === want) { e.preventDefault(); activate(x, true); }
+        }
+      });
+    }
+    return true;
+  }
+
+  function watchWidget() {
+    if (initMode()) return;
+    var target = document.getElementById('lp-docierajka');
+    if (!target || !window.MutationObserver) return;
+    var obs = new MutationObserver(function () { if (initMode()) obs.disconnect(); });
+    obs.observe(target, { childList: true, subtree: true, characterData: true });
+    // jeśli widżet nie ma zakładek o tych nazwach, zostają jego własne – nic nie psujemy
+    setTimeout(function () { obs.disconnect(); }, 15000);
+  }
+
+  function place() {
+    moveLanding();
+    var ids = ROOTS[location.pathname];
+    var t = document.getElementById('lp-docierajka');
+    if (!ids || !t) return;
+    if (!t.querySelector('.docierajka')) {
+      var d = document.createElement('div');
+      d.className = 'docierajka';
+      d.setAttribute('data-roots', ids);
+      d.setAttribute('data-tabs', 'Do rozmiaru koła|Do modelu auta');
+      d.setAttribute('data-steps', 'Wybierz rozmiar kół...|Szerokość opony...|Profil opony...');
+      d.setAttribute('data-steps-2', 'Wybierz markę...|Wybierz model...|Wybierz wersję...|Wybierz rozmiar kół...');
+      t.appendChild(d);
+    }
+    watchWidget();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
+})();
+</script>
+<script src="https://kapitanhak.iai-shop.com//data/include/cms/Java/docierajka_lancuchy_1_2_pol.js"></script>
