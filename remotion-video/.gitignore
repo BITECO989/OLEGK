@@ -5,3 +5,8 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Large local media and the Whisper build/model
+whisper.cpp
+public/*.mp4
+public/*.wav

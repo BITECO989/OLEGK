@@ -9,7 +9,10 @@
   },
   "private": true,
   "dependencies": {
+    "@remotion/captions": "4.0.550",
     "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "@remotion/install-whisper-cpp": "4.0.550",
     "@remotion/zod-types": "4.0.550",
     "react": "19.3.1",
     "react-dom": "19.3.1",

@@ -1,4 +1,5 @@
 import { Composition } from "remotion";
+import { CadacReel, REEL_DURATION, REEL_FPS } from "./CadacReel";
 import {
   FPS,
   PROMO_DURATION,
@@ -10,7 +11,16 @@ import {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      {/* Vertical 9:16 for Reels / TikTok / Shorts */}
+      {/* Edited trade-fair reel: Cadac 2 Cook 3 Pro Deluxe */}
+      <Composition
+        id="CadacReel"
+        component={CadacReel}
+        durationInFrames={REEL_DURATION}
+        fps={REEL_FPS}
+        width={1080}
+        height={1920}
+      />
+      {/* Vertical 9:16 template for Reels / TikTok / Shorts */}
       <Composition
         id="ProductPromo"
         component={ProductPromo}
