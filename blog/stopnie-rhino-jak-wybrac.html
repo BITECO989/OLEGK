@@ -1,186 +1,409 @@
-<!-- =========================================================
-     BLOG 1: Stopnie tylne Rhino – ImpactStep, AccessStep, TowStep, Connect+
-     Kod do wklejenia w edytor HTML strony / wpisu bloga (kapitanhak.pl).
-     Style są zawężone do klasy .kh-blog – nie ruszają reszty sklepu.
-     ========================================================= -->
+<!-- =====================================================================
+     BLOG: Stopnie tylne Rhino – ImpactStep, AccessStep, TowStep, Connect+
+     Wklej całość w edytor HTML (tryb źródła) wpisu / strony CMS kapitanhak.pl.
+     Style działają tylko wewnątrz .kh-blog. Zdjęcia: Rhino Products (rhinoproducts.eu).
+     ===================================================================== -->
 <style>
-.kh-blog{max-width:820px;margin:0 auto;font-size:16px;line-height:1.65;color:#1d1d1f}
-.kh-blog h1{font-size:30px;line-height:1.25;margin:0 0 14px}
-.kh-blog h2{font-size:23px;line-height:1.3;margin:38px 0 12px;padding-top:6px;border-top:1px solid #e5e5e5}
-.kh-blog h3{font-size:18px;margin:22px 0 8px}
-.kh-blog p,.kh-blog ul,.kh-blog ol{margin:0 0 14px}
-.kh-blog ul,.kh-blog ol{padding-left:22px}
+.kh-blog{
+  --kh-blue:#2c0bdf; --kh-blue-dark:#1d0799; --kh-blue-soft:#eeebfd;
+  --kh-yellow:#ffba27; --kh-yellow-soft:#fff6e0;
+  --kh-ink:#1c1c24; --kh-grey:#4f4f4f; --kh-muted:#6d6d78;
+  --kh-line:#e3e3ea; --kh-bg:#f6f6f9; --kh-white:#ffffff; --kh-shadow:rgba(28,28,36,.08);
+  --kh-font:Arial,Helvetica,sans-serif;
+  --kh-r:14px; --kh-r-sm:8px;
+  max-width:1120px;margin:0 auto;padding:0 16px;
+  font-family:var(--kh-font);font-size:17px;line-height:1.65;color:var(--kh-ink);
+}
+.kh-blog *,.kh-blog *::before,.kh-blog *::after{box-sizing:border-box}
+.kh-blog img{display:block;max-width:100%;height:auto}
+.kh-blog h1,.kh-blog h2,.kh-blog h3{color:var(--kh-ink);font-weight:800;overflow-wrap:break-word;min-width:0;margin:0}
+.kh-blog h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.01em}
+.kh-blog h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin-bottom:14px}
+.kh-blog h3{font-size:20px;line-height:1.3;margin-bottom:8px}
+.kh-blog p{margin:0 0 14px}
+.kh-blog ul,.kh-blog ol{margin:0 0 14px;padding-left:20px}
 .kh-blog li{margin-bottom:6px}
-.kh-blog a{color:#0a58ca;text-decoration:underline}
-.kh-blog .kh-lead{font-size:18px;color:#333}
-.kh-blog .kh-box{background:#f4f6f8;border-left:4px solid #0a58ca;padding:16px 20px;margin:20px 0;border-radius:4px}
-.kh-blog .kh-warn{background:#fff8e6;border-left:4px solid #e0a100;padding:14px 18px;margin:18px 0;border-radius:4px}
-.kh-blog .kh-box p:last-child,.kh-blog .kh-warn p:last-child,.kh-blog .kh-box ul:last-child{margin-bottom:0}
-.kh-blog .kh-table{width:100%;overflow-x:auto;margin:16px 0 22px}
-.kh-blog table{width:100%;border-collapse:collapse;font-size:15px;min-width:600px}
-.kh-blog th,.kh-blog td{border:1px solid #dcdcdc;padding:9px 11px;text-align:left;vertical-align:top}
-.kh-blog th{background:#f4f6f8}
-.kh-blog details{border:1px solid #dcdcdc;border-radius:4px;padding:12px 16px;margin:0 0 10px}
-.kh-blog summary{font-weight:600;cursor:pointer}
-.kh-blog details p{margin:10px 0 0}
-.kh-blog .kh-btn{display:inline-block;background:#0a58ca;color:#fff;text-decoration:none;padding:12px 22px;border-radius:4px;font-weight:600;margin:6px 10px 6px 0}
-.kh-blog .kh-btn--line{background:#fff;color:#0a58ca;border:2px solid #0a58ca}
-.kh-blog .kh-small{font-size:13px;color:#666}
+.kh-blog a{color:var(--kh-blue);text-underline-offset:3px}
+.kh-blog a:hover{color:var(--kh-blue-dark)}
+.kh-blog a:focus-visible,.kh-blog summary:focus-visible{outline:3px solid var(--kh-yellow);outline-offset:3px;border-radius:4px}
+
+/* Hero */
+.kh-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:36px 0 28px}
+.kh-hero__lead{font-size:19px;color:var(--kh-grey);margin:16px 0 22px}
+.kh-hero__img{margin:0;border-radius:var(--kh-r);overflow:hidden;background:var(--kh-bg)}
+.kh-hero__img img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.kh-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.kh-tags li{margin:0;background:var(--kh-blue-soft);color:var(--kh-blue-dark);font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px}
+
+/* Buttons */
+.kh-btn{display:inline-flex;align-items:center;gap:8px;background:var(--kh-blue);color:var(--kh-white)!important;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:var(--kh-r-sm);transition:background-color .15s ease,transform .15s ease}
+.kh-btn:hover{background:var(--kh-blue-dark);transform:translateY(-1px)}
+.kh-btn:active{transform:translateY(0)}
+.kh-btn:focus-visible{outline:3px solid var(--kh-yellow);outline-offset:3px}
+.kh-btn--yellow{background:var(--kh-yellow);color:var(--kh-ink)!important}
+.kh-btn--yellow:hover{background:var(--kh-white)}
+.kh-btn--ghost{background:transparent;color:var(--kh-white)!important;box-shadow:inset 0 0 0 2px var(--kh-white)}
+.kh-btn--ghost:hover{background:var(--kh-white);color:var(--kh-blue)!important}
+.kh-btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Sections */
+.kh-sec{padding:44px 0;border-top:1px solid var(--kh-line)}
+.kh-sec__intro{max-width:720px;color:var(--kh-grey)}
+.kh-toc{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:16px 0;list-style:none;border-top:1px solid var(--kh-line);font-size:15px}
+.kh-toc li{margin:0}
+.kh-toc a{font-weight:600;text-decoration:none}
+.kh-toc a:hover{text-decoration:underline}
+
+/* Picker */
+.kh-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.kh-pick__item{display:flex;flex-direction:column;background:var(--kh-white);border:1px solid var(--kh-line);border-radius:var(--kh-r);overflow:hidden;text-decoration:none;color:var(--kh-ink)!important;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+.kh-pick__item:hover{border-color:var(--kh-blue);transform:translateY(-3px);box-shadow:0 10px 24px var(--kh-shadow)}
+.kh-pick__item:focus-visible{outline:3px solid var(--kh-yellow);outline-offset:3px}
+.kh-pick__item img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--kh-bg)}
+.kh-pick__body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kh-pick__q{font-size:15px;color:var(--kh-grey);line-height:1.45}
+.kh-pick__a{font-size:19px;font-weight:800;color:var(--kh-blue);margin-top:auto}
+
+/* Product block */
+.kh-prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.kh-prod--flip .kh-prod__media{order:2}
+.kh-prod__media{display:grid;gap:12px}
+.kh-prod__media figure{margin:0}
+.kh-prod__media img{width:100%;border-radius:var(--kh-r);background:var(--kh-bg);aspect-ratio:4/3;object-fit:cover}
+.kh-prod__media .kh-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.kh-prod__media .kh-duo img{aspect-ratio:1/1}
+.kh-prod figcaption{font-size:14px;color:var(--kh-muted);margin-top:6px}
+.kh-badge{display:inline-block;background:var(--kh-yellow);color:var(--kh-ink);font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.kh-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.kh-stat{background:var(--kh-bg);border-radius:var(--kh-r-sm);padding:12px 14px}
+.kh-stat b{display:block;font-size:24px;line-height:1.1;color:var(--kh-blue)}
+.kh-stat span{font-size:14px;color:var(--kh-grey)}
+.kh-list{list-style:none;padding:0}
+.kh-list li{position:relative;padding-left:26px}
+.kh-list li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:3px solid var(--kh-blue);border-bottom:3px solid var(--kh-blue);transform:rotate(-45deg)}
+.kh-for{background:var(--kh-blue-soft);border-radius:var(--kh-r-sm);padding:12px 16px;margin:16px 0}
+.kh-warn{background:var(--kh-yellow-soft);border-left:5px solid var(--kh-yellow);border-radius:var(--kh-r-sm);padding:14px 18px;margin:16px 0;font-size:16px}
+.kh-warn p:last-child,.kh-for p:last-child{margin-bottom:0}
+
+/* Steps */
+.kh-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 0;padding:0;list-style:none;counter-reset:kh}
+.kh-steps li{margin:0;background:var(--kh-bg);border-radius:var(--kh-r-sm);padding:16px;counter-increment:kh;font-size:16px}
+.kh-steps li::before{content:counter(kh);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--kh-blue);color:var(--kh-white);font-weight:800;margin-bottom:10px}
+
+/* Table */
+.kh-table{overflow-x:auto;margin:18px 0 8px;border:1px solid var(--kh-line);border-radius:var(--kh-r)}
+.kh-table table{width:100%;min-width:640px;border-collapse:collapse;font-size:16px}
+.kh-table th,.kh-table td{padding:13px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--kh-line)}
+.kh-table thead th{background:var(--kh-blue);color:var(--kh-white);font-weight:700}
+.kh-table tbody th{font-weight:700;background:var(--kh-bg);width:24%}
+.kh-table tbody tr:last-child th,.kh-table tbody tr:last-child td{border-bottom:0}
+.kh-yes{color:var(--kh-blue);font-weight:700}
+.kh-note{font-size:14px;color:var(--kh-muted)}
+
+/* FAQ */
+.kh-faq{display:grid;gap:10px;margin-top:18px}
+.kh-faq details{background:var(--kh-white);border:1px solid var(--kh-line);border-radius:var(--kh-r-sm)}
+.kh-faq details[open]{border-color:var(--kh-blue)}
+.kh-faq summary{list-style:none;cursor:pointer;font-weight:700;padding:16px 52px 16px 18px;position:relative}
+.kh-faq summary::-webkit-details-marker{display:none}
+.kh-faq summary::after{content:"+";position:absolute;right:18px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--kh-blue-soft);color:var(--kh-blue);font-size:20px;line-height:26px;text-align:center;transition:transform .2s ease}
+.kh-faq details[open] summary::after{transform:rotate(45deg)}
+.kh-faq details p{padding:0 18px 16px;margin:0;color:var(--kh-grey)}
+
+/* CTA */
+.kh-cta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--kh-blue);color:var(--kh-white);border-radius:var(--kh-r);padding:34px;margin:44px 0 12px}
+.kh-cta h2{color:var(--kh-white)}
+.kh-cta p{color:var(--kh-blue-soft)}
+.kh-cta ul{margin:0;padding-left:20px;color:var(--kh-white)}
+.kh-credit{font-size:13px;color:var(--kh-muted);margin:12px 0 28px}
+
+.kh-pick--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kh-cta a:not(.kh-btn){color:var(--kh-white)}
+.kh-cta a:not(.kh-btn):hover{color:var(--kh-yellow)}
+
+@media (max-width:900px){
+  .kh-hero,.kh-prod,.kh-cta{grid-template-columns:minmax(0,1fr);gap:24px}
+  .kh-prod--flip .kh-prod__media{order:0}
+  .kh-pick,.kh-pick--3,.kh-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .kh-blog{font-size:16px}
+  .kh-pick,.kh-pick--3,.kh-steps{grid-template-columns:minmax(0,1fr)}
+  .kh-stats{gap:6px}
+  .kh-stat{padding:10px}
+  .kh-stat b{font-size:18px}
+  .kh-stat span{font-size:12px}
+  .kh-cta{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .kh-blog *{transition:none!important}
+}
 </style>
 
 <article class="kh-blog">
 
-  <h1>Stopień tylny do busa Rhino: ImpactStep, AccessStep czy TowStep? Jak wybrać i co z czujnikami parkowania</h1>
+  <!-- HERO -->
+  <header class="kh-hero">
+    <div>
+      <h1>Stopień tylny do busa Rhino: który wybrać?</h1>
+      <p class="kh-hero__lead">ImpactStep, AccessStep czy TowStep – wybór zależy od tego, czy masz hak i czujniki parkowania. Pomożemy Ci wybrać w 2 minuty.</p>
+      <ul class="kh-tags">
+        <li>Nośność 136 kg</li>
+        <li>Montaż ok. 20 min</li>
+        <li>Certyfikat TÜV</li>
+      </ul>
+    </div>
+    <figure class="kh-hero__img">
+      <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Ford-Transit-L2H2-2022-Black-Towstep-TS11-with-Connect-and-Dixon-Bate-Towball-Stepping-In-Close-1000x667.jpg" alt="Wejście do busa Ford Transit po stopniu Rhino TowStep zamontowanym na haku" width="1000" height="667">
+    </figure>
+  </header>
 
-  <p class="kh-lead">Tylny stopień w busie oszczędza kolana i plecy przy każdym wejściu do przestrzeni ładunkowej. Rhino ma trzy rodzaje stopni, a różnią się przede wszystkim jednym: <strong>czy Twój bus ma hak holowniczy</strong>. Do tego dochodzi pytanie o czujniki parkowania. Poniżej wyjaśniamy różnice i pomagamy dobrać stopień w 2 minuty.</p>
+  <ul class="kh-toc" aria-label="Spis treści">
+    <li><a href="#wybor">Szybki wybór</a></li>
+    <li><a href="#impactstep">ImpactStep</a></li>
+    <li><a href="#accessstep">AccessStep</a></li>
+    <li><a href="#towstep">TowStep</a></li>
+    <li><a href="#connect">Czujniki i Connect+</a></li>
+    <li><a href="#porownanie">Porównanie</a></li>
+    <li><a href="#faq">Pytania</a></li>
+  </ul>
 
-  <div class="kh-box">
-    <p><strong>Szybki wybór:</strong></p>
+  <!-- SZYBKI WYBÓR -->
+  <section class="kh-sec" id="wybor">
+    <h2>Szybki wybór: odpowiedz na jedno pytanie</h2>
+    <p class="kh-sec__intro">Stopnie Rhino dobiera się do konkretnego modelu busa. O typie stopnia decyduje przede wszystkim hak holowniczy.</p>
+    <div class="kh-pick">
+      <a class="kh-pick__item" href="#towstep">
+        <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Ford-Transit-L2H2-2022-Black-Towstep-TS11-Dixon-Bate-Towball-with-Trailer-1000x685.jpg" alt="Rhino TowStep z podpiętą przyczepą" loading="lazy" width="1000" height="685">
+        <span class="kh-pick__body"><span class="kh-pick__q">Masz hak z płytą i chcesz dalej ciągnąć przyczepę?</span><span class="kh-pick__a">TowStep</span></span>
+      </a>
+      <a class="kh-pick__item" href="#accessstep">
+        <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Toyota-Proace-2016-onwards-AccessStep-Black-Double-1000x749.jpg" alt="Rhino AccessStep na Toyocie Proace" loading="lazy" width="1000" height="749">
+        <span class="kh-pick__body"><span class="kh-pick__q">Nie masz haka i potrzebujesz po prostu wygodnego stopnia?</span><span class="kh-pick__a">AccessStep</span></span>
+      </a>
+      <a class="kh-pick__item" href="#impactstep">
+        <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/ImpactStep-Forklift-Loading-Detail-Before-Impact-1000x749.jpg" alt="Rhino ImpactStep podczas załadunku wózkiem widłowym" loading="lazy" width="1000" height="749">
+        <span class="kh-pick__body"><span class="kh-pick__q">Nie masz haka, a bus często obrywa przy cofaniu i na rampach?</span><span class="kh-pick__a">ImpactStep</span></span>
+      </a>
+      <a class="kh-pick__item" href="#connect">
+        <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Mercedes-Sprinter-R3Q-ImpactStep-Connect-1-1000x584.jpg" alt="Stopień Rhino z czujnikami parkowania w wersji Connect+" loading="lazy" width="1000" height="584">
+        <span class="kh-pick__body"><span class="kh-pick__q">Masz fabryczne czujniki parkowania w zderzaku?</span><span class="kh-pick__a">Wersja Connect+</span></span>
+      </a>
+    </div>
+    <p class="kh-note" style="margin-top:16px">Pełna oferta dla firm: <a href="https://kapitanhak.pl/pol_m_Dla-profesjonalistow-13774.html">akcesoria Dla profesjonalistów</a>.</p>
+  </section>
+
+  <!-- IMPACTSTEP -->
+  <section class="kh-sec" id="impactstep">
+    <div class="kh-prod">
+      <div class="kh-prod__media">
+        <figure>
+          <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Mercedes-Sprinter-R3Q-ImpactStep-1-1000x749.jpg" alt="Rhino ImpactStep na Mercedesie Sprinterze" loading="lazy" width="1000" height="749">
+          <figcaption>ImpactStep na Mercedesie Sprinterze.</figcaption>
+        </figure>
+        <figure>
+          <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/ImpactStep-Overhead-Impact-1-1000x749.jpg" alt="ImpactStep przyjmuje uderzenie przy cofaniu – widok z góry" loading="lazy" width="1000" height="749">
+          <figcaption>Wahliwy wspornik przyjmuje też uderzenia w narożnik.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <span class="kh-badge">Chroni tył busa</span>
+        <h2>ImpactStep® – stopień, który przyjmuje uderzenia</h2>
+        <p>Stopień osadzony na dwóch gumowych amortyzatorach i wahliwym wsporniku. Gdy przy cofaniu zahaczysz o słupek, ścianę lub rampę, amortyzatory uginają się i pochłaniają energię uderzenia, zamiast przekazywać ją na zderzak i drzwi.</p>
+        <div class="kh-stats">
+          <div class="kh-stat"><b>60 mm</b><span>ugięcia amortyzatorów</span></div>
+          <div class="kh-stat"><b>136 kg</b><span>nośności</span></div>
+          <div class="kh-stat"><b>20 min</b><span>montażu</span></div>
+        </div>
+        <ul class="kh-list">
+          <li>Wysięgniki dopasowane do modelu, mocowane w punktach pod nadwoziem.</li>
+          <li>Pełna szerokość, antypoślizgowa powierzchnia o wysokiej widoczności.</li>
+          <li>Aluminiowy profil, płyta ze stali nierdzewnej.</li>
+          <li>Homologacje TÜV i KBA, niezależny test wahadłowy zderzaka.</li>
+        </ul>
+        <div class="kh-for"><p><strong>Dla kogo:</strong> kurierzy, serwisanci, ekipy miejskie – wszędzie tam, gdzie tył busa regularnie zahacza o przeszkody.</p></div>
+        <div class="kh-warn"><p><strong>Sprawdź przed zakupem:</strong> ImpactStep może nie pasować, gdy auto ma fabryczny stopień albo nietypowy wydech (np. niektóre Fordy Transit z wydechem wyprowadzonym prosto do tyłu). Podaj nam model i rocznik – sprawdzimy.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESSSTEP -->
+  <section class="kh-sec" id="accessstep">
+    <div class="kh-prod kh-prod--flip">
+      <div class="kh-prod__media">
+        <figure>
+          <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Toyota-Proace-2016-onwards-AccessStep-Yellow-Triple-1-1000x749.jpg" alt="Rhino AccessStep w wersji trzyczęściowej, żółty, na Toyocie Proace" loading="lazy" width="1000" height="749">
+          <figcaption>AccessStep w wersji trzyczęściowej (Triple).</figcaption>
+        </figure>
+      </div>
+      <div>
+        <span class="kh-badge">Busy bez haka</span>
+        <h2>AccessStep™ – najprostszy stopień do busa bez haka</h2>
+        <p>Sztywny stopień na całą szerokość tyłu. Ułatwia wchodzenie do paki i daje stabilne oparcie, gdy sięgasz po ładunek na dachu – bez stawania na oponie.</p>
+        <div class="kh-stats">
+          <div class="kh-stat"><b>136 kg</b><span>nośności</span></div>
+          <div class="kh-stat"><b>2 lub 3</b><span>części stopnia</span></div>
+          <div class="kh-stat"><b>20–30 min</b><span>montażu</span></div>
+        </div>
+        <ul class="kh-list">
+          <li>Wersje: dwuczęściowa (ok. 1435 mm) i trzyczęściowa (ok. 1613 mm), głębokość ok. 188 mm.</li>
+          <li>Spawana rama ze stali, antypoślizgowe nakładki z kopolimeru, czerwony pasek odblaskowy.</li>
+          <li>Wysięgniki dopasowane do modelu, mocowane w punktach pod nadwoziem.</li>
+          <li>Homologacje TÜV i KBA.</li>
+        </ul>
+        <div class="kh-for"><p><strong>Dla kogo:</strong> budowlańcy, instalatorzy i firmy usługowe, które kilkadziesiąt razy dziennie wchodzą do paki.</p></div>
+        <div class="kh-warn"><p><strong>Sprawdź przed zakupem:</strong> AccessStep nie jest przeznaczony do busów z hakiem – wtedy wybierz TowStep. W niektórych modelach (np. Ford Transit od 2018 r.) przy fabrycznych czujnikach potrzebna jest wersja Connect+.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOWSTEP -->
+  <section class="kh-sec" id="towstep">
+    <div class="kh-prod">
+      <div class="kh-prod__media">
+        <figure>
+          <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/01_Towstep-angled-Yellow-arrow1-1000x667.jpg" alt="Rhino TowStep – zdejmowana część środkowa" loading="lazy" width="1000" height="667">
+          <figcaption>Część środkową zdejmujesz w kilka sekund.</figcaption>
+        </figure>
+        <div class="kh-duo">
+          <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Ford-Transit-L2H2-2022-Yellow-Towstep-TS11-Standard-Flange-Towball-Detail-1000x679.jpg" alt="TowStep zamontowany między płytą haka a kulą" loading="lazy" width="1000" height="679">
+          <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Ford-Transit-L2H2-2022-Black-Towstep-TS11-with-Connect-and-Dixon-Bate-Towball-1000x667.jpg" alt="Czarny TowStep na Fordzie Transit" loading="lazy" width="1000" height="667">
+        </div>
+      </div>
+      <div>
+        <span class="kh-badge">Busy z hakiem</span>
+        <h2>TowStep™ – stopień i hak w jednym</h2>
+        <p>Stopień wkłada się między płytę montażową haka a kulę i przykręca dołączonymi śrubami. Przed podpięciem przyczepy zdejmujesz środkową część stopnia – boczne zostają na miejscu.</p>
+        <div class="kh-stats">
+          <div class="kh-stat"><b>110°</b><span>skrętu przyczepy</span></div>
+          <div class="kh-stat"><b>146 cm</b><span>szerokości</span></div>
+          <div class="kh-stat"><b>136 kg</b><span>nośności</span></div>
+        </div>
+        <ul class="kh-list">
+          <li>Pasuje do haków z płytą 4- lub 6-otworową (kula przykręcona śrubami).</li>
+          <li>Współpracuje z wieloma kulami i zaczepami stosowanymi w Europie. Wkładka wypełnia szczelinę przy mniejszych zaczepach.</li>
+          <li>Bieżnik z nylonu wzmocnionego włóknem szklanym, rama stalowa, kolor czarny lub żółty.</li>
+          <li>Opcja kłódki na część środkową. Montaż ok. 20 min (potrzebny klucz dynamometryczny).</li>
+        </ul>
+        <div class="kh-for"><p><strong>Dla kogo:</strong> każdy, kto ciągnie przyczepę, lawetę, minikoparkę lub agregat i chce wygodnie wchodzić do paki.</p></div>
+        <div class="kh-warn"><p><strong>Sprawdź przed zakupem:</strong> TowStep nie pasuje do haków wypinanych z łabędzią szyją (kula wpinana w gniazdo pod zderzakiem). Nie wiesz, jaki masz hak? Wyślij nam zdjęcie.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT+ -->
+  <section class="kh-sec" id="connect">
+    <div class="kh-prod kh-prod--flip">
+      <div class="kh-prod__media">
+        <figure>
+          <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Connect-Render-2-1-1000x581.jpg" alt="Fabryczny czujnik parkowania wpinany w obudowę stopnia Rhino Connect+" loading="lazy" width="1000" height="581">
+          <figcaption>Fabryczny czujnik wpinasz w obudowę w stopniu.</figcaption>
+        </figure>
+        <figure>
+          <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/TowStep-Yellow-with-Connect-1000x419.jpg" alt="Rhino TowStep w wersji Connect+ z czujnikami parkowania" loading="lazy" width="1000" height="419">
+        </figure>
+      </div>
+      <div>
+        <span class="kh-badge">Czujniki parkowania</span>
+        <h2>Connect+® – to wersja stopnia, nie osobny model</h2>
+        <p>Zwykły stopień zasłania fabryczne czujniki parkowania albo wywołuje fałszywe alarmy. Connect+ rozwiązuje to w AccessStep, ImpactStep, TowStep i TowStep Duo: przenosisz swoje czujniki do stopnia. Bez cięcia przewodów – wtyczka w wtyczkę.</p>
+        <h3>Którą wersję wybrać?</h3>
+        <div class="kh-table" style="margin-top:8px">
+          <table>
+            <thead><tr><th scope="col">Twój bus</th><th scope="col">Wersja stopnia</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Ma fabryczne czujniki</th><td><span class="kh-yes">Connect+</span> – Twoje czujniki w stopniu</td></tr>
+              <tr><th scope="row">Nie ma czujników, chcesz je mieć</th><td>Z czujnikami – własny zestaw</td></tr>
+              <tr><th scope="row">Nie ma czujników</th><td>Bez czujników – najtańsza</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-top:30px">Jak montuje się Connect+</h3>
+    <ol class="kh-steps">
+      <li>Wyjmujesz fabryczne czujniki ze zderzaka i odpinasz je od wiązki.</li>
+      <li>Wpinasz każdy czujnik w wiązkę dołączoną do stopnia i osadzasz go w obudowie.</li>
+      <li>Drugi koniec wiązki podłączasz do instalacji busa.</li>
+      <li>Otwory w zderzaku zamykasz zaślepkami z zestawu.</li>
+    </ol>
+    <p class="kh-note" style="margin-top:14px">Connect+ jest dostępny dla wybranych modeli (m.in. Renault Master, Nissan NV400, Opel Movano i Vivaro, Citroën Jumpy, Fiat Scudo, Peugeot Expert, Toyota Proace, Ford Transit Custom, MAN TGE). Dostępność zależy od rocznika – zapytaj przed zakupem.</p>
+  </section>
+
+  <!-- PORÓWNANIE -->
+  <section class="kh-sec" id="porownanie">
+    <h2>Porównanie stopni Rhino</h2>
+    <div class="kh-table">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">ImpactStep</th><th scope="col">AccessStep</th><th scope="col">TowStep</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mocowanie</th><td>pod nadwoziem, wysięgniki pod model</td><td>pod nadwoziem, wysięgniki pod model</td><td>na haku, między płytą a kulą</td></tr>
+          <tr><th scope="row">Bus z hakiem</th><td>zapytaj o zgodność</td><td>nie</td><td><span class="kh-yes">tak – wymagany hak z płytą</span></td></tr>
+          <tr><th scope="row">Holowanie</th><td>–</td><td>–</td><td><span class="kh-yes">tak, po zdjęciu środka</span></td></tr>
+          <tr><th scope="row">Ochrona przy stłuczce</th><td><span class="kh-yes">tak, amortyzatory 60 mm</span></td><td>nie</td><td>nie</td></tr>
+          <tr><th scope="row">Nośność</th><td>136 kg</td><td>136 kg</td><td>136 kg</td></tr>
+          <tr><th scope="row">Montaż</th><td>ok. 20 min</td><td>ok. 20–30 min</td><td>ok. 20 min</td></tr>
+          <tr><th scope="row">Wersja Connect+</th><td><span class="kh-yes">tak</span></td><td><span class="kh-yes">tak</span></td><td><span class="kh-yes">tak</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="kh-note">Dane wg producenta (Rhino Products) i jego dystrybutorów. Wymiary i dopasowanie zależą od modelu auta.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="kh-sec" id="faq">
+    <h2>Najczęstsze pytania</h2>
+    <div class="kh-faq">
+      <details>
+        <summary>Czy mogę mieć stopień i dalej ciągnąć przyczepę?</summary>
+        <p>Tak – do tego służy TowStep. Montujesz go na haku z płytą, a przed podpięciem przyczepy zdejmujesz część środkową. Boczne części zostają i dalej możesz z nich korzystać.</p>
+      </details>
+      <details>
+        <summary>Mam hak wypinany. Czy TowStep będzie pasował?</summary>
+        <p>Do haka z łabędzią szyją wpinaną w gniazdo – nie. TowStep wymaga haka z płytą montażową, do której kula przykręcona jest śrubami. Wyślij nam zdjęcie haka, a powiemy, czy pasuje.</p>
+      </details>
+      <details>
+        <summary>Ile kilogramów wytrzyma stopień?</summary>
+        <p>Wszystkie trzy modele mają nośność 136 kg – możesz stanąć na stopniu z ciężkim narzędziem lub kartonem w rękach.</p>
+      </details>
+      <details>
+        <summary>Czy stopień zasłoni moje czujniki parkowania?</summary>
+        <p>Zwykły stopień – tak. Przy fabrycznych czujnikach wybierz wersję Connect+: czujniki przenosisz do stopnia i podłączasz wtyczką, a otwory w zderzaku zaślepiasz.</p>
+      </details>
+      <details>
+        <summary>Czy zamontuję stopień sam?</summary>
+        <p>Tak. AccessStep i ImpactStep montuje się w ok. 20–30 minut kluczami płaskimi (13–19 mm). TowStep wymaga odkręcenia kuli i dokręcenia jej kluczem dynamometrycznym – bez doświadczenia zleć to warsztatowi.</p>
+      </details>
+      <details>
+        <summary>Czy montaż wymaga wiercenia?</summary>
+        <p>TowStep przykręca się do płyty haka dołączonymi śrubami. AccessStep i ImpactStep mocuje się na wysięgnikach do punktów pod nadwoziem, dobranych do konkretnego modelu. Instrukcja jest w zestawie – przed zakupem sprawdzimy ją dla Twojego busa.</p>
+      </details>
+      <details>
+        <summary>Skąd mam wiedzieć, czy stopień pasuje do mojego busa?</summary>
+        <p>Napisz do nas i podaj: markę, model, rocznik, rozstaw osi, czy jest hak (i jaki), czy są fabryczne czujniki parkowania i czy auto ma fabryczny stopień tylny. Odpiszemy, który zestaw pasuje.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <aside class="kh-cta">
+    <div>
+      <h2>Dobierzemy stopień do Twojego busa</h2>
+      <p>Podaj nam markę, model i rocznik oraz informację o haku i czujnikach – odpiszemy, który zestaw pasuje.</p>
+      <div class="kh-btns">
+        <a class="kh-btn kh-btn--yellow" href="https://kapitanhak.pl/search.php?text=Rhino%20stopie%C5%84">Zobacz stopnie Rhino</a>
+        <a class="kh-btn kh-btn--ghost" href="https://kapitanhak.pl/pol_m_Dla-profesjonalistow-13774.html">Dla profesjonalistów</a>
+      </div>
+    </div>
     <ul>
-      <li><strong>Masz hak z płytą (kula przykręcona śrubami do płyty) i chcesz dalej holować</strong> → <a href="#towstep">TowStep</a></li>
-      <li><strong>Nie masz haka i nie planujesz go montować</strong> → <a href="#accessstep">AccessStep</a></li>
-      <li><strong>Nie masz haka, a bus często manewruje w ciasnych miejscach (miasto, rampy, place budowy)</strong> → <a href="#impactstep">ImpactStep</a> – przyjmuje uderzenia przy cofaniu</li>
-      <li><strong>Masz fabryczne czujniki parkowania</strong> → wybierz stopień w wersji <a href="#connect">Connect+</a> (to nie osobny stopień, tylko wersja z przeniesieniem Twoich czujników)</li>
+      <li>Marka, model, rocznik</li>
+      <li>Rozstaw osi</li>
+      <li>Hak: jest / nie ma / jaki</li>
+      <li>Fabryczne czujniki parkowania</li>
+      <li>Fabryczny stopień tylny</li>
     </ul>
-  </div>
-
-  <p>Wszystkie stopnie i inne akcesoria dla firm znajdziesz na stronie <a href="https://kapitanhak.pl/pol_m_Dla-profesjonalistow-13774.html">Dla profesjonalistów</a>.</p>
-
-  <h2>Zanim wybierzesz: 3 pytania o Twojego busa</h2>
-  <ol>
-    <li><strong>Czy jest hak holowniczy i jaki?</strong> TowStep montuje się tylko na hakach z płytą montażową (kula przykręcana na śruby). AccessStep według sprzedawców nie nadaje się do busów z zamontowanym hakiem.</li>
-    <li><strong>Czy są fabryczne czujniki parkowania w tylnym zderzaku?</strong> Jeśli tak – stopień zasłoni je lub będzie wywoływał fałszywe alarmy. Rozwiązaniem jest wersja Connect+.</li>
-    <li><strong>Czy bus ma fabryczny stopień tylny?</strong> W wielu modelach (np. Mercedes Sprinter) fabryczny stopień wyklucza montaż stopnia Rhino. Sprawdzamy to przed zamówieniem.</li>
-  </ol>
-
-  <h2 id="impactstep">ImpactStep® – stopień, który przyjmuje uderzenia</h2>
-  <p>Stopień zamocowany na gumowych odbojach. Gdy przy cofaniu zahaczysz o słupek, ścianę czy rampę, odboje uginają się nawet o <strong>60 mm</strong> i pochłaniają energię uderzenia, zamiast przekazywać ją na zderzak i drzwi.</p>
-  <ul>
-    <li><strong>Nośność:</strong> 136 kg.</li>
-    <li><strong>Odporność na uderzenie:</strong> producent podaje, że w niezależnym teście przy prędkości ok. 5 km/h (3 mph), na w pełni załadowanym Mercedesie Sprinterze, stopień przyjął uderzenie do 6 ton.</li>
-    <li><strong>Montaż:</strong> w każdym zestawie są wysięgniki (outriggery) zaprojektowane pod konkretny model busa. Mocuje się je do punktów montażowych od spodu nadwozia. Montaż trwa ok. 20 minut, potrzebne są klucze 13 mm (w niektórych autach także 17 i 19 mm).</li>
-    <li><strong>Bezpieczeństwo:</strong> antypoślizgowa powierzchnia i pasek odblaskowy, certyfikat TÜV.</li>
-  </ul>
-  <p><strong>Dla kogo:</strong> kurierzy, serwisanci, ekipy pracujące w mieście – wszędzie tam, gdzie tył busa regularnie „całuje” przeszkody.</p>
-  <div class="kh-warn">
-    <p><strong>Uwaga:</strong> ImpactStep jest dopasowany do konkretnego modelu. Może nie pasować, gdy auto ma fabryczny stopień albo nietypowy układ wydechu (np. niektóre Fordy Transit z wydechem wyprowadzonym prosto do tyłu). Podaj nam model i rocznik – sprawdzimy.</p>
-  </div>
-
-  <h2 id="accessstep">AccessStep™ – dla busów bez haka</h2>
-  <p>Klasyczny, sztywny stopień na całą szerokość tyłu. Najprostszy sposób na wygodne wchodzenie do przestrzeni ładunkowej, jeśli bus nie ma haka.</p>
-  <ul>
-    <li><strong>Konstrukcja:</strong> spawana, malowana proszkowo rama ze stali i antypoślizgowe nakładki z tworzywa (kopolimer).</li>
-    <li><strong>Wersje:</strong> dwuczęściowa (Twin, długość ok. 1435 mm) i trzyczęściowa (Triple, ok. 1613 mm). Głębokość stopnia ok. 188 mm.</li>
-    <li><strong>Nośność:</strong> 136 kg.</li>
-    <li><strong>Wysokość stopnia:</strong> ok. 330–490 mm nad ziemią – zależnie od modelu auta.</li>
-    <li><strong>Montaż:</strong> ok. 30 minut, da się go zrobić w jedną osobę.</li>
-    <li><strong>Certyfikaty:</strong> TÜV, testy zderzeniowe i trwałościowe.</li>
-  </ul>
-  <p><strong>Dla kogo:</strong> busy bez haka – budowlańcy, instalatorzy, firmy usługowe, które codziennie kilkadziesiąt razy wchodzą do paki.</p>
-  <div class="kh-warn">
-    <p><strong>Uwaga:</strong> AccessStep nie jest przeznaczony do busów z zamontowanym hakiem. Jeśli hak masz albo planujesz – wybierz TowStep. W niektórych modelach (np. Ford Transit od 2018 r.) problem mogą robić fabryczne czujniki parkowania – wtedy potrzebna jest wersja Connect+.</p>
-  </div>
-
-  <h2 id="towstep">TowStep™ – stopień i hak w jednym</h2>
-  <p>Stopień montowany na haku: wkłada się go między płytę montażową haka a kulę i przykręca dołączonymi śrubami. Hak dalej działa normalnie.</p>
-  <ul>
-    <li><strong>Zdejmowana część środkowa:</strong> gdy chcesz podpiąć przyczepę, zdejmujesz środek stopnia w kilka sekund. Bez niego przyczepa może skręcać pod kątem do 110°. Środek można dodatkowo zabezpieczyć kłódką.</li>
-    <li><strong>Szerokość:</strong> ok. 146 cm (1462 mm), głębokość ok. 19 cm.</li>
-    <li><strong>Nośność:</strong> 136 kg. Waga samego stopnia: ok. 13,5–15 kg, zależnie od wersji.</li>
-    <li><strong>Pasuje do:</strong> haków z płytą montażową 4- lub 6-otworową (kula przykręcona śrubami do płyty). Działa z kulą standardową, z długą szyjką oraz z zaczepem kula + szczęka/sworzeń – w zestawie jest dystans.</li>
-    <li><strong>Homologacja:</strong> zgodność z regulaminem EKG ONZ nr 55 (urządzenia sprzęgające).</li>
-    <li><strong>Kolory bieżnika:</strong> czarny lub żółty.</li>
-  </ul>
-  <p><strong>Dla kogo:</strong> każdy, kto ma hak i ciąga przyczepę, lawetę, minikoparkę czy agregat – a jednocześnie chce wygodnie wchodzić do paki.</p>
-  <div class="kh-warn">
-    <p><strong>Uwaga:</strong> TowStep <strong>nie pasuje do haków odkręcanych/wypinanych z łabędzią szyją</strong> (kula wpinana w gniazdo pod zderzakiem). Potrzebny jest hak z płytą, do której kula przykręcona jest śrubami. Nie wiesz, jaki masz hak? Wyślij nam zdjęcie – podpowiemy.</p>
-  </div>
-
-  <h2 id="connect">Connect+® – gdy bus ma fabryczne czujniki parkowania</h2>
-  <p>To najczęstsze nieporozumienie: <strong>Connect+ nie jest osobnym stopniem</strong>, tylko wersją stopni AccessStep, ImpactStep i TowStep (także TowStep Duo) przygotowaną dla busów z fabrycznymi czujnikami parkowania.</p>
-  <p><strong>Jak to działa:</strong></p>
-  <ol>
-    <li>Wyjmujesz fabryczne czujniki ze zderzaka.</li>
-    <li>Wpinasz je w gotową wiązkę w stopniu (bez cięcia przewodów, wtyczka w wtyczkę).</li>
-    <li>Wiązkę stopnia podłączasz do instalacji auta.</li>
-    <li>Otwory w zderzaku zamykasz zaślepkami z zestawu.</li>
-  </ol>
-  <p>Czujniki dalej działają z fabrycznym systemem auta, ale „widzą” od krawędzi stopnia, który jest teraz najdalej wystającym elementem. Producent podaje czas montażu Connect+ na 10–20 minut.</p>
-  <h3>Którą wersję wybrać pod czujniki?</h3>
-  <div class="kh-table">
-    <table>
-      <tr><th>Twoja sytuacja</th><th>Wersja stopnia</th></tr>
-      <tr><td>Bus ma fabryczne czujniki parkowania</td><td><strong>Connect+</strong> – przenosisz swoje czujniki do stopnia</td></tr>
-      <tr><td>Bus nie ma czujników, a chcesz je mieć</td><td><strong>Wersja z czujnikami</strong> (z własnym zestawem czujników)</td></tr>
-      <tr><td>Bus nie ma czujników i ich nie potrzebujesz</td><td><strong>Wersja bez czujników</strong> – najtańsza</td></tr>
-    </table>
-  </div>
-  <p class="kh-small">Connect+ jest dostępny dla wybranych modeli (m.in. Renault Master, Nissan NV400, Opel/Vauxhall Movano i Vivaro, Citroën Jumpy/Dispatch, Fiat Scudo, Peugeot Expert, Toyota Proace, Ford Transit Custom, MAN TGE). Dostępność zależy od modelu i rocznika – zapytaj nas przed zakupem.</p>
-
-  <h2>Porównanie stopni Rhino w jednej tabeli</h2>
-  <div class="kh-table">
-    <table>
-      <tr><th></th><th>ImpactStep</th><th>AccessStep</th><th>TowStep</th></tr>
-      <tr><td><strong>Mocowanie</strong></td><td>do nadwozia, wysięgniki pod konkretny model</td><td>do nadwozia, pod konkretny model</td><td>na haku – między płytą a kulą</td></tr>
-      <tr><td><strong>Wymaga haka</strong></td><td>nie</td><td>nie (nie do aut z hakiem)</td><td>tak – hak z płytą</td></tr>
-      <tr><td><strong>Holowanie przyczepy</strong></td><td>–</td><td>–</td><td>tak, po zdjęciu części środkowej</td></tr>
-      <tr><td><strong>Ochrona przy stłuczce</strong></td><td>tak – odboje 60 mm</td><td>nie</td><td>nie</td></tr>
-      <tr><td><strong>Nośność</strong></td><td>136 kg</td><td>136 kg</td><td>136 kg</td></tr>
-      <tr><td><strong>Czas montażu</strong></td><td>ok. 20 min</td><td>ok. 30 min</td><td>ok. 20 min (wymaga odkręcenia kuli)</td></tr>
-      <tr><td><strong>Wersja Connect+</strong></td><td>tak</td><td>tak</td><td>tak</td></tr>
-    </table>
-  </div>
-  <p class="kh-small">Dane wg producenta (Rhino Products) i jego dystrybutorów. Wymiary i dopasowanie różnią się w zależności od modelu auta.</p>
-
-  <h2>Najczęstsze pytania klientów</h2>
-
-  <details>
-    <summary>Czy mogę mieć stopień i jednocześnie ciągnąć przyczepę?</summary>
-    <p>Tak – właśnie do tego służy TowStep. Montujesz go na haku z płytą, a przed podpięciem przyczepy zdejmujesz część środkową stopnia. Boczne części zostają na miejscu i dalej możesz z nich korzystać.</p>
-  </details>
-
-  <details>
-    <summary>Mam hak odkręcany (wypinany). Czy TowStep będzie pasował?</summary>
-    <p>Jeśli to hak z łabędzią szyją wpinaną w gniazdo – nie. TowStep wymaga haka z płytą montażową, do której kula przykręcona jest śrubami. Wyślij nam zdjęcie haka, a powiemy, czy pasuje.</p>
-  </details>
-
-  <details>
-    <summary>Ile kilogramów wytrzyma stopień?</summary>
-    <p>Wszystkie trzy modele mają nośność 136 kg. To wystarczy, żeby stanąć na stopniu z ciężkim narzędziem lub kartonem w rękach.</p>
-  </details>
-
-  <details>
-    <summary>Czy stopień zasłoni moje czujniki parkowania?</summary>
-    <p>Zwykły stopień – tak, a czujniki zaczną wykrywać sam stopień. Dlatego przy fabrycznych czujnikach wybierz wersję Connect+: przenosisz czujniki do stopnia i podłączasz je wtyczką do instalacji auta, a otwory w zderzaku zaślepiasz.</p>
-  </details>
-
-  <details>
-    <summary>Czy montaż wymaga wiercenia?</summary>
-    <p>TowStep przykręca się do płyty haka dołączonymi śrubami. AccessStep i ImpactStep mocuje się do punktów montażowych pod nadwoziem, dobranych do konkretnego modelu. Zakres prac zależy od auta – instrukcja jest w zestawie, a przed zakupem możemy ją sprawdzić dla Twojego busa.</p>
-  </details>
-
-  <details>
-    <summary>Czy zamontuję stopień sam?</summary>
-    <p>Tak. AccessStep i ImpactStep montuje się w ok. 20–30 minut standardowymi kluczami. TowStep wymaga odkręcenia i ponownego przykręcenia kuli haka – jeśli nie masz doświadczenia, zleć to warsztatowi.</p>
-  </details>
-
-  <details>
-    <summary>Który stopień jest najlepszy, jeśli bus często dostaje „parkingowe” uderzenia?</summary>
-    <p>ImpactStep. Jako jedyny ma gumowe odboje, które uginają się o ok. 60 mm i przyjmują energię uderzenia przy cofaniu, chroniąc zderzak i tylne drzwi.</p>
-  </details>
-
-  <details>
-    <summary>Skąd mam wiedzieć, czy stopień pasuje do mojego busa?</summary>
-    <p>Każdy stopień Rhino jest dobierany do konkretnego modelu. Napisz do nas i podaj: markę, model, rocznik, rozstaw osi, czy jest hak (i jaki), czy są fabryczne czujniki parkowania oraz czy auto ma fabryczny stopień tylny. Odpiszemy, który zestaw pasuje.</p>
-  </details>
-
-  <div class="kh-box">
-    <p><strong>Nie wiesz, który stopień wybrać?</strong> Podaj nam markę, model i rocznik busa oraz informację o haku i czujnikach – dobierzemy właściwą wersję.</p>
-    <p>
-      <a class="kh-btn" href="https://kapitanhak.pl/search.php?text=Rhino%20stopie%C5%84">Zobacz stopnie Rhino</a>
-      <a class="kh-btn kh-btn--line" href="https://kapitanhak.pl/pol_m_Dla-profesjonalistow-13774.html">Akcesoria dla profesjonalistów</a>
-    </p>
-  </div>
+  </aside>
+  <p class="kh-credit">Zdjęcia: Rhino Products.</p>
 
 </article>
 
@@ -189,11 +412,11 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"Czy mogę mieć stopień i jednocześnie ciągnąć przyczepę?","acceptedAnswer":{"@type":"Answer","text":"Tak – do tego służy Rhino TowStep. Montuje się go na haku z płytą, a przed podpięciem przyczepy zdejmuje się część środkową stopnia."}},
-    {"@type":"Question","name":"Mam hak odkręcany. Czy TowStep będzie pasował?","acceptedAnswer":{"@type":"Answer","text":"Do haka z łabędzią szyją wpinaną w gniazdo – nie. TowStep wymaga haka z płytą montażową, do której kula przykręcona jest śrubami."}},
+    {"@type":"Question","name":"Czy mogę mieć stopień i dalej ciągnąć przyczepę?","acceptedAnswer":{"@type":"Answer","text":"Tak – do tego służy Rhino TowStep. Montuje się go na haku z płytą, a przed podpięciem przyczepy zdejmuje się część środkową stopnia."}},
+    {"@type":"Question","name":"Mam hak wypinany. Czy TowStep będzie pasował?","acceptedAnswer":{"@type":"Answer","text":"Do haka z łabędzią szyją wpinaną w gniazdo – nie. TowStep wymaga haka z płytą montażową, do której kula przykręcona jest śrubami."}},
     {"@type":"Question","name":"Ile kilogramów wytrzyma stopień Rhino?","acceptedAnswer":{"@type":"Answer","text":"ImpactStep, AccessStep i TowStep mają nośność 136 kg."}},
     {"@type":"Question","name":"Czy stopień zasłoni czujniki parkowania?","acceptedAnswer":{"@type":"Answer","text":"Zwykły stopień tak. Przy fabrycznych czujnikach wybierz wersję Connect+: czujniki przenosi się do stopnia i podłącza wtyczką, a otwory w zderzaku zamyka zaślepkami."}},
-    {"@type":"Question","name":"Który stopień chroni busa przy stłuczkach parkingowych?","acceptedAnswer":{"@type":"Answer","text":"ImpactStep – ma gumowe odboje, które uginają się o ok. 60 mm i pochłaniają energię uderzenia przy cofaniu."}}
+    {"@type":"Question","name":"Który stopień chroni busa przy stłuczkach parkingowych?","acceptedAnswer":{"@type":"Answer","text":"ImpactStep – ma dwa gumowe amortyzatory z ugięciem do 60 mm i wahliwy wspornik, które pochłaniają energię uderzenia przy cofaniu."}}
   ]
 }
 </script>

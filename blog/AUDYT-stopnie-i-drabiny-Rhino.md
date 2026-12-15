@@ -4,7 +4,9 @@ Data: 15.12.2026
 
 ## Metoda
 - Każde twierdzenie z obecnych tekstów porównałem z danymi producenta (Rhino Products UK/EU) i jego dystrybutorów (Loadcare, Autolock, Vanarack, Transquip, Vehicle Accessories, PF Jones i inni). Źródła są na końcu.
-- Nie mogłem otworzyć bezpośrednio strony kapitanhak.pl ani rhinoproducts.co.uk, bo środowisko blokowało te domeny. Audyt opiera się na treści wklejonej przez Ciebie i na wynikach wyszukiwania ze stron producenta i dystrybutorów.
+- Aktualizacja: po odblokowaniu domen dane zweryfikowałem bezpośrednio na rhinoproducts.eu (karty produktów, sekcje „Technical”).
+- SafeStow4 wg producenta: SafeClamp w zestawie (2 w wersji Double, brak w CAT), 4 ograniczniki, pasy BeltStow, zamykanie na kłódkę (kłódka osobno), waga 51,6–66,6 kg, montaż 90 min w 2 osoby.
+- SafeClamp wg producenta: zamykany, montaż 2 min bez narzędzi, 5x szybszy od uchwytów dokręcanych.
 - Status: **OK** – zgodne ze źródłami; **POPRAW** – błąd lub nieścisłość; **BRAK** – brakuje informacji, o którą pytają klienci.
 
 ---
@@ -13,7 +15,7 @@ Data: 15.12.2026
 
 | Obecne twierdzenie | Status | Co jest faktycznie |
 |---|---|---|
-| ImpactStep „na amortyzatorach i ruchomym stelażu” | POPRAW | To gumowe odboje z ok. 60 mm ugięcia, a nie amortyzatory. Producent podaje, że stopień przyjmuje uderzenie do 6 t przy ok. 5 km/h (test na załadowanym Sprinterze). |
+| ImpactStep „na amortyzatorach i ruchomym stelażu” | OK | Potwierdzone na rhinoproducts.eu: dwa gumowe amortyzatory (ugięcie do 60 mm) i wahliwy wspornik, który przyjmuje też uderzenia w narożnik. TÜV, KBA, test wahadłowy zderzaka. |
 | ImpactStep: antypoślizg, odblask, 136 kg | OK | Zgadza się. Dodatkowo TÜV GS / KBA. |
 | ImpactStep „w fabrycznych punktach” | OK | Mocowany na wysięgnikach dobranych do modelu, do punktów pod nadwoziem. Montaż ok. 20 min. |
 | AccessStep „dwuczęściowy” | POPRAW | Są dwie wersje: Twin (2 części, ok. 1435 mm) i Triple (3 części, ok. 1613 mm). |
