@@ -1,139 +1,84 @@
 <!-- =====================================================================
      BLOG: Drabina na dachu busa – SafeStow4, LadderStow, SafeClamp
-     Wklej całość w edytor HTML (tryb źródła) wpisu / strony CMS kapitanhak.pl.
-     Style działają tylko wewnątrz .kh-blog. Zdjęcia: Rhino Products (rhinoproducts.eu).
+     Układ: tekst + zdjęcie pod spodem, potem sekcje na zmianę (tekst | zdjęcie, zdjęcie | tekst).
+     Wklej całość w edytor HTML (tryb źródła). Style działają tylko wewnątrz .kh-blog.
+     Zdjęcia: Rhino Products (rhinoproducts.eu).
      ===================================================================== -->
 <style>
 .kh-blog{
   --kh-blue:#2c0bdf; --kh-blue-dark:#1d0799; --kh-blue-soft:#eeebfd;
   --kh-yellow:#ffba27; --kh-yellow-soft:#fff6e0;
   --kh-ink:#1c1c24; --kh-grey:#4f4f4f; --kh-muted:#6d6d78;
-  --kh-line:#e3e3ea; --kh-bg:#f6f6f9; --kh-white:#ffffff; --kh-shadow:rgba(28,28,36,.08);
+  --kh-line:#e3e3ea; --kh-bg:#f6f6f9; --kh-white:#ffffff;
   --kh-font:Arial,Helvetica,sans-serif;
-  --kh-r:14px; --kh-r-sm:8px;
   max-width:1120px;margin:0 auto;padding:0 16px;
   font-family:var(--kh-font);font-size:17px;line-height:1.65;color:var(--kh-ink);
 }
 .kh-blog *,.kh-blog *::before,.kh-blog *::after{box-sizing:border-box}
-.kh-blog img{display:block;max-width:100%;height:auto}
-.kh-blog h1,.kh-blog h2,.kh-blog h3{color:var(--kh-ink);font-weight:800;overflow-wrap:break-word;min-width:0;margin:0}
-.kh-blog h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.01em}
-.kh-blog h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin-bottom:14px}
-.kh-blog h3{font-size:20px;line-height:1.3;margin-bottom:8px}
+.kh-blog img{display:block;width:100%;height:auto;border-radius:12px;background:var(--kh-bg)}
+.kh-blog figure{margin:0}
+.kh-blog h1,.kh-blog h2{color:var(--kh-ink);font-weight:800;overflow-wrap:break-word;min-width:0;margin:0 0 14px}
+.kh-blog h1{font-size:clamp(28px,4vw,42px);line-height:1.15}
+.kh-blog h2{font-size:clamp(23px,3vw,30px);line-height:1.2}
 .kh-blog p{margin:0 0 14px}
-.kh-blog ul,.kh-blog ol{margin:0 0 14px;padding-left:20px}
+.kh-blog ul{margin:0 0 14px;padding-left:20px}
 .kh-blog li{margin-bottom:6px}
 .kh-blog a{color:var(--kh-blue);text-underline-offset:3px}
 .kh-blog a:hover{color:var(--kh-blue-dark)}
 .kh-blog a:focus-visible,.kh-blog summary:focus-visible{outline:3px solid var(--kh-yellow);outline-offset:3px;border-radius:4px}
 
-/* Hero */
-.kh-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:36px 0 28px}
-.kh-hero__lead{font-size:19px;color:var(--kh-grey);margin:16px 0 22px}
-.kh-hero__img{margin:0;border-radius:var(--kh-r);overflow:hidden;background:var(--kh-bg)}
-.kh-hero__img img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.kh-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.kh-tags li{margin:0;background:var(--kh-blue-soft);color:var(--kh-blue-dark);font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px}
+/* Wstęp: tekst, pod nim zdjęcie */
+.kh-intro{max-width:820px;padding:32px 0 20px}
+.kh-lead{font-size:19px;color:var(--kh-grey)}
+.kh-intro-img{margin-bottom:12px}
+.kh-intro-img img{aspect-ratio:16/8;object-fit:cover}
 
-/* Buttons */
-.kh-btn{display:inline-flex;align-items:center;gap:8px;background:var(--kh-blue);color:var(--kh-white)!important;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:var(--kh-r-sm);transition:background-color .15s ease,transform .15s ease}
-.kh-btn:hover{background:var(--kh-blue-dark);transform:translateY(-1px)}
-.kh-btn:active{transform:translateY(0)}
-.kh-btn:focus-visible{outline:3px solid var(--kh-yellow);outline-offset:3px}
-.kh-btn--yellow{background:var(--kh-yellow);color:var(--kh-ink)!important}
-.kh-btn--yellow:hover{background:var(--kh-white)}
-.kh-btn--ghost{background:transparent;color:var(--kh-white)!important;box-shadow:inset 0 0 0 2px var(--kh-white)}
-.kh-btn--ghost:hover{background:var(--kh-white);color:var(--kh-blue)!important}
-.kh-btns{display:flex;flex-wrap:wrap;gap:12px}
+/* Sekcje: tekst | zdjęcie, na zmianę */
+.kh-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;padding:44px 0;border-top:1px solid var(--kh-line)}
+.kh-row img{aspect-ratio:4/3;object-fit:cover}
+.kh-row--flip .kh-row__img{order:-1}
+.kh-full{padding:44px 0;border-top:1px solid var(--kh-line)}
 
-/* Sections */
-.kh-sec{padding:44px 0;border-top:1px solid var(--kh-line)}
-.kh-sec__intro{max-width:720px;color:var(--kh-grey)}
-.kh-toc{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:16px 0;list-style:none;border-top:1px solid var(--kh-line);font-size:15px}
-.kh-toc li{margin:0}
-.kh-toc a{font-weight:600;text-decoration:none}
-.kh-toc a:hover{text-decoration:underline}
-
-/* Picker */
-.kh-pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
-.kh-pick__item{display:flex;flex-direction:column;background:var(--kh-white);border:1px solid var(--kh-line);border-radius:var(--kh-r);overflow:hidden;text-decoration:none;color:var(--kh-ink)!important;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
-.kh-pick__item:hover{border-color:var(--kh-blue);transform:translateY(-3px);box-shadow:0 10px 24px var(--kh-shadow)}
-.kh-pick__item:focus-visible{outline:3px solid var(--kh-yellow);outline-offset:3px}
-.kh-pick__item img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--kh-bg)}
-.kh-pick__body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.kh-pick__q{font-size:15px;color:var(--kh-grey);line-height:1.45}
-.kh-pick__a{font-size:19px;font-weight:800;color:var(--kh-blue);margin-top:auto}
-
-/* Product block */
-.kh-prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
-.kh-prod--flip .kh-prod__media{order:2}
-.kh-prod__media{display:grid;gap:12px}
-.kh-prod__media figure{margin:0}
-.kh-prod__media img{width:100%;border-radius:var(--kh-r);background:var(--kh-bg);aspect-ratio:4/3;object-fit:cover}
-.kh-prod__media .kh-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.kh-prod__media .kh-duo img{aspect-ratio:1/1}
-.kh-prod figcaption{font-size:14px;color:var(--kh-muted);margin-top:6px}
-.kh-badge{display:inline-block;background:var(--kh-yellow);color:var(--kh-ink);font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:12px}
-.kh-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
-.kh-stat{background:var(--kh-bg);border-radius:var(--kh-r-sm);padding:12px 14px}
-.kh-stat b{display:block;font-size:24px;line-height:1.1;color:var(--kh-blue)}
-.kh-stat span{font-size:14px;color:var(--kh-grey)}
-.kh-list{list-style:none;padding:0}
-.kh-list li{position:relative;padding-left:26px}
-.kh-list li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:3px solid var(--kh-blue);border-bottom:3px solid var(--kh-blue);transform:rotate(-45deg)}
-.kh-for{background:var(--kh-blue-soft);border-radius:var(--kh-r-sm);padding:12px 16px;margin:16px 0}
-.kh-warn{background:var(--kh-yellow-soft);border-left:5px solid var(--kh-yellow);border-radius:var(--kh-r-sm);padding:14px 18px;margin:16px 0;font-size:16px}
-.kh-warn p:last-child,.kh-for p:last-child{margin-bottom:0}
-
-/* Steps */
-.kh-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 0;padding:0;list-style:none;counter-reset:kh}
-.kh-steps li{margin:0;background:var(--kh-bg);border-radius:var(--kh-r-sm);padding:16px;counter-increment:kh;font-size:16px}
-.kh-steps li::before{content:counter(kh);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--kh-blue);color:var(--kh-white);font-weight:800;margin-bottom:10px}
-
-/* Table */
-.kh-table{overflow-x:auto;margin:18px 0 8px;border:1px solid var(--kh-line);border-radius:var(--kh-r)}
-.kh-table table{width:100%;min-width:640px;border-collapse:collapse;font-size:16px}
-.kh-table th,.kh-table td{padding:13px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--kh-line)}
-.kh-table thead th{background:var(--kh-blue);color:var(--kh-white);font-weight:700}
-.kh-table tbody th{font-weight:700;background:var(--kh-bg);width:24%}
-.kh-table tbody tr:last-child th,.kh-table tbody tr:last-child td{border-bottom:0}
-.kh-yes{color:var(--kh-blue);font-weight:700}
+.kh-warn{background:var(--kh-yellow-soft);border-left:5px solid var(--kh-yellow);border-radius:8px;padding:12px 16px;margin:16px 0 0;font-size:16px}
+.kh-warn p{margin:0}
 .kh-note{font-size:14px;color:var(--kh-muted)}
 
-/* FAQ */
-.kh-faq{display:grid;gap:10px;margin-top:18px}
-.kh-faq details{background:var(--kh-white);border:1px solid var(--kh-line);border-radius:var(--kh-r-sm)}
-.kh-faq details[open]{border-color:var(--kh-blue)}
-.kh-faq summary{list-style:none;cursor:pointer;font-weight:700;padding:16px 52px 16px 18px;position:relative}
-.kh-faq summary::-webkit-details-marker{display:none}
-.kh-faq summary::after{content:"+";position:absolute;right:18px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--kh-blue-soft);color:var(--kh-blue);font-size:20px;line-height:26px;text-align:center;transition:transform .2s ease}
-.kh-faq details[open] summary::after{transform:rotate(45deg)}
-.kh-faq details p{padding:0 18px 16px;margin:0;color:var(--kh-grey)}
+/* Tabela */
+.kh-table{overflow-x:auto;margin:16px 0 8px;border:1px solid var(--kh-line);border-radius:12px}
+.kh-table table{width:100%;min-width:620px;border-collapse:collapse;font-size:16px}
+.kh-table th,.kh-table td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--kh-line)}
+.kh-table thead th{background:var(--kh-blue);color:var(--kh-white)}
+.kh-table tbody th{background:var(--kh-bg);width:24%}
+.kh-table tbody tr:last-child th,.kh-table tbody tr:last-child td{border-bottom:0}
 
-/* CTA */
-.kh-cta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--kh-blue);color:var(--kh-white);border-radius:var(--kh-r);padding:34px;margin:44px 0 12px}
+/* FAQ */
+.kh-faq details{border:1px solid var(--kh-line);border-radius:8px;margin-bottom:10px}
+.kh-faq details[open]{border-color:var(--kh-blue)}
+.kh-faq summary{list-style:none;cursor:pointer;font-weight:700;padding:15px 50px 15px 18px;position:relative}
+.kh-faq summary::-webkit-details-marker{display:none}
+.kh-faq summary::after{content:"+";position:absolute;right:18px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;background:var(--kh-blue-soft);color:var(--kh-blue);font-size:20px;line-height:26px;text-align:center;transition:transform .2s ease}
+.kh-faq details[open] summary::after{transform:rotate(45deg)}
+.kh-faq details p{padding:0 18px 15px;margin:0;color:var(--kh-grey)}
+
+/* Zakończenie */
+.kh-cta{background:var(--kh-blue);color:var(--kh-white);border-radius:12px;padding:32px;margin:20px 0 12px}
 .kh-cta h2{color:var(--kh-white)}
 .kh-cta p{color:var(--kh-blue-soft)}
-.kh-cta ul{margin:0;padding-left:20px;color:var(--kh-white)}
-.kh-credit{font-size:13px;color:var(--kh-muted);margin:12px 0 28px}
+.kh-btn{display:inline-block;background:var(--kh-yellow);color:var(--kh-ink)!important;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:8px;margin:4px 10px 4px 0;transition:background-color .15s ease}
+.kh-btn:hover{background:var(--kh-white)}
+.kh-btn:focus-visible{outline:3px solid var(--kh-white);outline-offset:3px}
+.kh-btn--line{background:transparent;color:var(--kh-white)!important;box-shadow:inset 0 0 0 2px var(--kh-white)}
+.kh-btn--line:hover{background:var(--kh-white);color:var(--kh-blue)!important}
+.kh-credit{font-size:13px;color:var(--kh-muted);margin:10px 0 28px}
 
-.kh-pick--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.kh-cta a:not(.kh-btn){color:var(--kh-white)}
-.kh-cta a:not(.kh-btn):hover{color:var(--kh-yellow)}
-
-@media (max-width:900px){
-  .kh-hero,.kh-prod,.kh-cta{grid-template-columns:minmax(0,1fr);gap:24px}
-  .kh-prod--flip .kh-prod__media{order:0}
-  .kh-pick,.kh-pick--3,.kh-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){
+  .kh-row{grid-template-columns:minmax(0,1fr);gap:20px;padding:32px 0}
+  .kh-row--flip .kh-row__img{order:0}
 }
 @media (max-width:520px){
   .kh-blog{font-size:16px}
-  .kh-pick,.kh-pick--3,.kh-steps{grid-template-columns:minmax(0,1fr)}
-  .kh-stats{gap:6px}
-  .kh-stat{padding:10px}
-  .kh-stat b{font-size:18px}
-  .kh-stat span{font-size:12px}
-  .kh-cta{padding:24px}
+  .kh-intro-img img{aspect-ratio:4/3}
+  .kh-cta{padding:22px}
 }
 @media (prefers-reduced-motion:reduce){
   .kh-blog *{transition:none!important}
@@ -142,253 +87,142 @@
 
 <article class="kh-blog">
 
-  <!-- HERO -->
-  <header class="kh-hero">
+  <!-- 1. TEKST, POD NIM ZDJĘCIE -->
+  <div class="kh-intro">
+    <h1>Drabina na dachu busa: jak ją wozić bezpiecznie?</h1>
+    <p class="kh-lead">Drabina ma się trzymać pewnie nawet przy hamowaniu awaryjnym, a jej zdejmowanie nie powinno oznaczać wspinania się po oponie. Rhino ma na to trzy rozwiązania – wybór zależy od tego, jak często sięgasz po drabinę.</p>
+    <ul>
+      <li><strong>Kilka razy dziennie, bus średni lub wysoki</strong> – wybierz <a href="#safestow4">SafeStow4</a>.</li>
+      <li><strong>Regularnie, bus z niskim dachem</strong> – wybierz <a href="#ladderstow">LadderStow</a>.</li>
+      <li><strong>Od czasu do czasu, belki już masz</strong> – wybierz <a href="#safeclamp">SafeClamp</a>.</li>
+    </ul>
+  </div>
+  <figure class="kh-intro-img">
+    <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Ford-Transit-Custom-SafeStow4-Double-Ladders-Down-1000x628.jpg" alt="Ford Transit Custom z systemem Rhino SafeStow4 – dwie drabiny opuszczone za autem" width="1000" height="628">
+  </figure>
+  <p class="kh-note">Belki, platformy i systemy na drabiny znajdziesz w dziale <a href="https://kapitanhak.pl/pol_m_Dla-profesjonalistow-13774.html">Dla profesjonalistów</a>.</p>
+
+  <!-- 2. TEKST LEWO | ZDJĘCIE PRAWO -->
+  <section class="kh-row" id="safestow4">
     <div>
-      <h1>Drabina na dachu busa: jak ją wozić bezpiecznie?</h1>
-      <p class="kh-hero__lead">SafeStow4, LadderStow czy SafeClamp – porównujemy, jak każdy z nich trzyma drabinę i jak ją zdejmujesz. Bez wspinania się po oponie.</p>
-      <ul class="kh-tags">
-        <li>Testy zderzeniowe 20g</li>
-        <li>Certyfikat TÜV</li>
-        <li>Drabiny do 60 kg</li>
+      <h2>SafeStow4® – drabinę zdejmujesz zza samochodu</h2>
+      <p>Wózek wspomagany siłownikami gazowymi. Stajesz za busem, pociągasz uchwyt i drabina zjeżdża do Ciebie. Odkładanie działa odwrotnie – siłowniki pomagają ją podnieść.</p>
+      <ul>
+        <li>Wersje na jedną drabinę, na dwie, na bardzo szeroką i na dwie drabiny dachowe.</li>
+        <li>Długości 2,2 m, 3,1 m i 3,6 m, drabina do 60 kg.</li>
+        <li>W zestawie uchwyt SafeClamp i pasy dociągające. Można go zamknąć na kłódkę.</li>
+        <li>Certyfikat TÜV, test zderzeniowy 20g.</li>
       </ul>
+      <p><strong>Dla kogo:</strong> elektrycy, dekarze, instalatorzy – każdy, kto zdejmuje drabinę kilka razy dziennie.</p>
+      <div class="kh-warn"><p><strong>Sprawdź:</strong> potrzebne są minimum 3 belki lub platforma Rhino (nie ma ich w zestawie). Przy busie z tylną klapą zapytaj nas o zgodność.</p></div>
     </div>
-    <figure class="kh-hero__img">
-      <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Ford-Transit-Custom-SafeStow4-Double-Ladders-Down-1000x628.jpg" alt="Ford Transit Custom z systemem Rhino SafeStow4 – dwie drabiny opuszczone za autem" width="1000" height="628">
+    <figure class="kh-row__img">
+      <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Toyota-Proace-2016-onwards-Safestow4-with-ladder-1000x749.jpg" alt="Rhino SafeStow4 z opuszczoną drabiną na Toyocie Proace" loading="lazy" width="1000" height="749">
     </figure>
-  </header>
-
-  <ul class="kh-toc" aria-label="Spis treści">
-    <li><a href="#wybor">Szybki wybór</a></li>
-    <li><a href="#sprawdz">Co sprawdzić</a></li>
-    <li><a href="#safestow4">SafeStow4</a></li>
-    <li><a href="#ladderstow">LadderStow</a></li>
-    <li><a href="#safeclamp">SafeClamp</a></li>
-    <li><a href="#porownanie">Porównanie</a></li>
-    <li><a href="#przepisy">Przepisy</a></li>
-    <li><a href="#faq">Pytania</a></li>
-  </ul>
-
-  <!-- SZYBKI WYBÓR -->
-  <section class="kh-sec" id="wybor">
-    <h2>Szybki wybór: jak często zdejmujesz drabinę?</h2>
-    <p class="kh-sec__intro">Im częściej sięgasz po drabinę i im wyższy jest bus, tym więcej daje system, który opuszcza ją do Ciebie.</p>
-    <div class="kh-pick kh-pick--3">
-      <a class="kh-pick__item" href="#safestow4">
-        <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Toyota-Proace-2016-onwards-Safestow4-with-ladder-1000x749.jpg" alt="Rhino SafeStow4 z opuszczoną drabiną na Toyocie Proace" loading="lazy" width="1000" height="749">
-        <span class="kh-pick__body"><span class="kh-pick__q">Kilka razy dziennie, a bus jest średni lub wysoki</span><span class="kh-pick__a">SafeStow4</span></span>
-      </a>
-      <a class="kh-pick__item" href="#ladderstow">
-        <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/VW-T5-LadderStow-with-Ladder-1000x750.jpg" alt="Rhino LadderStow z drabiną na Volkswagenie T5" loading="lazy" width="1000" height="750">
-        <span class="kh-pick__body"><span class="kh-pick__q">Regularnie, a bus ma niski dach</span><span class="kh-pick__a">LadderStow</span></span>
-      </a>
-      <a class="kh-pick__item" href="#safeclamp">
-        <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Vauxhall-Vivaro-SafeClamp-on-Kamm-Bar-1000x725.jpg" alt="Uchwyt Rhino SafeClamp trzymający drabinę na belce dachowej" loading="lazy" width="1000" height="725">
-        <span class="kh-pick__body"><span class="kh-pick__q">Od czasu do czasu, a belki już masz</span><span class="kh-pick__a">SafeClamp</span></span>
-      </a>
-    </div>
-    <p class="kh-note" style="margin-top:16px">Belki, platformy, stopnie i systemy na drabiny znajdziesz w dziale <a href="https://kapitanhak.pl/pol_m_Dla-profesjonalistow-13774.html">Dla profesjonalistów</a>.</p>
   </section>
 
-  <!-- CO SPRAWDZIĆ -->
-  <section class="kh-sec" id="sprawdz">
-    <h2>Zanim wybierzesz: 4 rzeczy do sprawdzenia</h2>
-    <ol class="kh-steps">
-      <li><strong>Długość i waga drabiny.</strong> Od nich zależy długość systemu i to, czy zmieścisz się w limicie.</li>
-      <li><strong>Belki dachowe.</strong> SafeStow4 potrzebuje minimum 3 belek lub platformy Rhino – nie ma ich w zestawie.</li>
-      <li><strong>Tylne drzwi.</strong> Przy klapie system może kolidować z otwartą klapą. Skrzydłowe drzwi nie sprawiają problemu.</li>
-      <li><strong>Obciążenie dachu.</strong> Sprawdź limit w instrukcji auta: liczą się belki, system i drabina razem.</li>
-    </ol>
+  <!-- 3. ZDJĘCIE LEWO | TEKST PRAWO -->
+  <section class="kh-row kh-row--flip" id="ladderstow">
+    <div>
+      <h2>LadderStow™ – prosty system do niskich busów</h2>
+      <p>Dwie aluminiowe szyny o długości 3 m na belkach dachowych. Drabinę układasz w regulowanych prowadnicach i zapinasz pasem z klamrą z tyłu auta – bez wchodzenia na koło.</p>
+      <ul>
+        <li>Drabina złożona z maksymalnie 3 sekcji, do ok. 40 kg.</li>
+        <li>Regulowana szerokość i wysokość prowadnic.</li>
+        <li>Test zderzeniowy 20g, montaż ok. 20 minut.</li>
+      </ul>
+      <p><strong>Dla kogo:</strong> busy z niskim dachem, np. VW Transporter, Toyota Proace, Opel Vivaro.</p>
+      <p class="kh-note">Dostępność LadderStow potwierdź z nami przed zakupem.</p>
+    </div>
+    <figure class="kh-row__img">
+      <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/VW-T5-LadderStow-with-Ladder-1000x750.jpg" alt="Rhino LadderStow z drabiną na Volkswagenie T5" loading="lazy" width="1000" height="750">
+    </figure>
   </section>
 
-  <!-- SAFESTOW4 -->
-  <section class="kh-sec" id="safestow4">
-    <div class="kh-prod">
-      <div class="kh-prod__media">
-        <figure>
-          <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Ford-Transit-Custom-SafeStow4-Down-2-1000x1335.jpg" alt="SafeStow4 z drabiną opuszczoną za Fordem Transit Custom" loading="lazy" width="1000" height="1335" style="aspect-ratio:4/5">
-          <figcaption>Drabinę zdejmujesz z poziomu ziemi, zza auta.</figcaption>
-        </figure>
-        <div class="kh-duo">
-          <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Ford-Transit-Custom-SafeStow4-Detail-Gas-Strut-1000x667.jpg" alt="Siłowniki gazowe systemu SafeStow4" loading="lazy" width="1000" height="667">
-          <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Detail-SafeClamp-on-SafeStow4-1000x749.jpg" alt="Uchwyt SafeClamp w zestawie SafeStow4" loading="lazy" width="1000" height="749">
-        </div>
-      </div>
-      <div>
-        <span class="kh-badge">Najwygodniejszy</span>
-        <h2>SafeStow4® – drabinę zdejmujesz zza samochodu</h2>
-        <p>Wózek na łożyskach, wspomagany siłownikami gazowymi. Stajesz za busem, pociągasz uchwyt i drabina zjeżdża do Ciebie. Odkładanie działa odwrotnie – siłowniki pomagają ją podnieść.</p>
-        <div class="kh-stats">
-          <div class="kh-stat"><b>60 kg</b><span>maks. waga drabiny</span></div>
-          <div class="kh-stat"><b>5</b><span>pozycji siłowników</span></div>
-          <div class="kh-stat"><b>20g</b><span>test zderzeniowy</span></div>
-        </div>
-        <ul class="kh-list">
-          <li>Warianty: na jedną drabinę, na dwie, na drabinę bardzo szeroką i na dwie drabiny dachowe (typu CAT).</li>
-          <li>Długości: 2,2 m (małe busy), 3,1 m i 3,6 m.</li>
-          <li>W zestawie: uchwyt SafeClamp (dwa w wersji na dwie drabiny, brak w wersji CAT), 4 ograniczniki, dwa pasy dociągające i poprzeczki z gumową wkładką chroniącą drabinę.</li>
-          <li>Można go zamknąć na kłódkę (kłódka nie jest w zestawie).</li>
-          <li>Aluminium anodowane, okucia ze stali nierdzewnej, niski profil i cicha praca w trasie.</li>
-          <li>Certyfikat TÜV. Montaż ok. 90 min w dwie osoby.</li>
-        </ul>
-        <div class="kh-for"><p><strong>Dla kogo:</strong> elektrycy, dekarze, instalatorzy, monterzy – każdy, kto zdejmuje drabinę kilka razy dziennie.</p></div>
-        <div class="kh-warn"><p><strong>Sprawdź przed zakupem:</strong> sam system waży ok. 50–70 kg zależnie od wariantu – razem z belkami i drabiną musi zmieścić się w dopuszczalnym obciążeniu dachu. W części busów z klapą (np. Mercedes Citan, Nissan Townstar, Renault Kangoo od 2021 r.) SafeStow4 nie pasuje – zapytaj nas o swój model.</p></div>
-      </div>
+  <!-- 4. TEKST LEWO | ZDJĘCIE PRAWO -->
+  <section class="kh-row" id="safeclamp">
+    <div>
+      <h2>SafeClamp® – uchwyt na drabinę zapinany jednym ruchem</h2>
+      <p>Dla tych, którzy mają już belki i chcą po prostu pewnie przypiąć drabinę. Zakładasz hak i dociskasz dźwignię – według producenta 5 razy szybciej niż w klasycznych uchwytach dokręcanych.</p>
+      <ul>
+        <li>Drabina do 3 sekcji, do 40 kg.</li>
+        <li>Zamykany, hak ze stali nierdzewnej.</li>
+        <li>Montaż ok. 2 minuty bez narzędzi, TÜV i test 20g.</li>
+      </ul>
+      <p><strong>Dla kogo:</strong> kto wozi drabinę od czasu do czasu. Sprzedawany w parze – jedna para na jedną drabinę.</p>
+      <div class="kh-warn"><p><strong>Sprawdź:</strong> SafeClamp nie pasuje do szerokich belek aerodynamicznych. Podaj nam wymiary belek – potwierdzimy.</p></div>
     </div>
+    <figure class="kh-row__img">
+      <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Vauxhall-Vivaro-SafeClamp-on-Kamm-Bar-1000x725.jpg" alt="Uchwyt Rhino SafeClamp trzymający drabinę na belce dachowej" loading="lazy" width="1000" height="725">
+    </figure>
   </section>
 
-  <!-- LADDERSTOW -->
-  <section class="kh-sec" id="ladderstow">
-    <div class="kh-prod kh-prod--flip">
-      <div class="kh-prod__media">
-        <figure>
-          <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Toyota-Proace-2016-onwards-Ladderstow-1000x749.jpg" alt="Rhino LadderStow z drabiną na Toyocie Proace z niskim dachem" loading="lazy" width="1000" height="749">
-          <figcaption>LadderStow na busie z niskim dachem.</figcaption>
-        </figure>
-        <figure>
-          <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Vauxhall-Vivaro-LadderStow-Buckle-with-Ladder-1000x750.jpg" alt="Pas z klamrą z tyłu systemu LadderStow" loading="lazy" width="1000" height="750">
-          <figcaption>Pas z klamrą zapinasz z tyłu auta.</figcaption>
-        </figure>
-      </div>
-      <div>
-        <span class="kh-badge">Niski dach</span>
-        <h2>LadderStow™ – prosty system do niskich busów</h2>
-        <p>Dwie aluminiowe szyny na belkach dachowych. Drabinę układasz w regulowanych prowadnicach i zapinasz pasem z klamrą z tyłu auta – bez wchodzenia na koło i sięgania na środek dachu. Nie ma siłowników, więc przy niskim dachu podnosisz drabinę sam.</p>
-        <div class="kh-stats">
-          <div class="kh-stat"><b>3 sekcje</b><span>złożonej drabiny</span></div>
-          <div class="kh-stat"><b>ok. 40 kg</b><span>maks. waga drabiny</span></div>
-          <div class="kh-stat"><b>20 min</b><span>montażu</span></div>
-        </div>
-        <ul class="kh-list">
-          <li>Szyny o długości 3 m, regulowana szerokość (ok. 350–500 mm) i wysokość pakietu (ok. 120–220 mm).</li>
-          <li>Aluminium anodowane, prowadnice z kompozytu, pas poliestrowy.</li>
-          <li>Niezależny test zderzeniowy 20g.</li>
-          <li>Montaż na belkach lub platformie Rhino, kluczami 10 i 13 mm.</li>
-        </ul>
-        <div class="kh-for"><p><strong>Dla kogo:</strong> busy z niskim dachem (np. VW Transporter, Toyota Proace, Opel Vivaro) i jedna drabina do 3 sekcji.</p></div>
-        <p class="kh-note">Dostępność LadderStow i dopasowanie do Twojego auta potwierdź z nami przed zakupem.</p>
-      </div>
+  <!-- 5. ZDJĘCIE LEWO | TEKST PRAWO -->
+  <section class="kh-row kh-row--flip" id="przepisy">
+    <div>
+      <h2>Ile drabina może wystawać poza busa?</h2>
+      <p>Zgodnie z art. 61 ustawy Prawo o ruchu drogowym:</p>
+      <ul>
+        <li><strong>z tyłu</strong> – maksymalnie 2 m poza obrys auta,</li>
+        <li><strong>z przodu</strong> – maksymalnie 0,5 m poza obrys i nie dalej niż 1,5 m od siedzenia kierowcy,</li>
+        <li><strong>ponad 0,5 m z tyłu</strong> – ładunek trzeba oznaczyć (w aucie dostawczym biało-czerwonymi pasami, po zmroku dodatkowo czerwonym światłem i odblaskiem).</li>
+      </ul>
+      <p>Przed zakupem sprawdź też dopuszczalne obciążenie dachu w instrukcji auta – liczą się belki, system i drabina razem.</p>
     </div>
-  </section>
-
-  <!-- SAFECLAMP -->
-  <section class="kh-sec" id="safeclamp">
-    <div class="kh-prod">
-      <div class="kh-prod__media">
-        <figure>
-          <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Grey-Background-SafeClamp-Pair-1000x700.jpg" alt="Para uchwytów Rhino SafeClamp" loading="lazy" width="1000" height="700">
-          <figcaption>SafeClamp sprzedawany w parze.</figcaption>
-        </figure>
-      </div>
-      <div>
-        <span class="kh-badge">Najprostszy</span>
-        <h2>SafeClamp® – uchwyt na drabinę zapinany jednym ruchem</h2>
-        <p>Dla tych, którzy mają już belki i chcą po prostu pewnie przypiąć drabinę. Zamiast kręcić śrubą, zakładasz hak i dociskasz dźwignię. Wg producenta to 5 razy szybciej niż w klasycznych uchwytach dokręcanych.</p>
-        <div class="kh-stats">
-          <div class="kh-stat"><b>2 min</b><span>montażu, bez narzędzi</span></div>
-          <div class="kh-stat"><b>3 sekcje</b><span>złożonej drabiny</span></div>
-          <div class="kh-stat"><b>40 kg</b><span>maks. waga drabiny</span></div>
-        </div>
-        <ul class="kh-list">
-          <li>Zamykany – drabina nie zniknie z dachu pod Twoją nieobecność.</li>
-          <li>Hak ze stali nierdzewnej, korpus z nylonu wzmocnionego włóknem szklanym – nie koroduje.</li>
-          <li>Certyfikat TÜV, niezależny test zderzeniowy 20g.</li>
-          <li>Ten sam uchwyt jest w zestawie SafeStow4.</li>
-        </ul>
-        <div class="kh-for"><p><strong>Dla kogo:</strong> kto wozi drabinę od czasu do czasu albo chce szybko i bezpiecznie przypiąć ją do belek, które już ma.</p></div>
-        <div class="kh-warn"><p><strong>Sprawdź belki:</strong> SafeClamp pasuje do większości belek prostokątnych i owalnych (do ok. 60 mm szerokości), ale nie do szerokich belek aerodynamicznych. Podaj nam wymiary belek – potwierdzimy.</p></div>
-      </div>
-    </div>
+    <figure class="kh-row__img">
+      <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/VW-Crafter-SafeStow4-with-ImpactStep-and-Kamm-Bars-1000x645.jpg" alt="Volkswagen Crafter z drabiną na dachu w systemie SafeStow4" loading="lazy" width="1000" height="645">
+    </figure>
   </section>
 
   <!-- PORÓWNANIE -->
-  <section class="kh-sec" id="porownanie">
-    <h2>Porównanie systemów na drabiny</h2>
+  <section class="kh-full">
+    <h2>Porównanie w skrócie</h2>
     <div class="kh-table">
       <table>
         <thead><tr><th scope="col"></th><th scope="col">SafeStow4</th><th scope="col">LadderStow</th><th scope="col">SafeClamp</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Zdejmowanie</th><td><span class="kh-yes">z ziemi, siłowniki gazowe</span></td><td>z tyłu auta, ręcznie</td><td>z dachu, ręcznie</td></tr>
-          <tr><th scope="row">Dla busa</th><td>średni i wysoki (2,2 m także mały)</td><td>z niskim dachem</td><td>każdy z belkami</td></tr>
+          <tr><th scope="row">Zdejmowanie</th><td>z ziemi, z pomocą siłowników</td><td>z tyłu auta, ręcznie</td><td>z dachu, ręcznie</td></tr>
           <tr><th scope="row">Maks. waga drabiny</th><td>60 kg</td><td>ok. 40 kg</td><td>40 kg</td></tr>
           <tr><th scope="row">Liczba drabin</th><td>1 lub 2</td><td>1</td><td>1 na parę</td></tr>
-          <tr><th scope="row">Długość</th><td>2,2 / 3,1 / 3,6 m</td><td>3 m</td><td>dowolna</td></tr>
-          <tr><th scope="row">Belki</th><td>min. 3 lub platforma (osobno)</td><td>belki lub platforma Rhino</td><td>Twoje (sprawdź profil)</td></tr>
-          <tr><th scope="row">Zamykanie</th><td>na kłódkę</td><td>–</td><td><span class="kh-yes">tak</span></td></tr>
-          <tr><th scope="row">Montaż</th><td>ok. 90 min, 2 osoby</td><td>ok. 20 min</td><td>ok. 2 min</td></tr>
+          <tr><th scope="row">Belki</th><td>min. 3 lub platforma</td><td>belki lub platforma Rhino</td><td>Twoje belki</td></tr>
+          <tr><th scope="row">Montaż</th><td>ok. 90 min</td><td>ok. 20 min</td><td>ok. 2 min</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="kh-note">Dane wg producenta (Rhino Products) i jego dystrybutorów. Dopasowanie zależy od modelu auta.</p>
-  </section>
-
-  <!-- PRZEPISY -->
-  <section class="kh-sec" id="przepisy">
-    <div class="kh-prod">
-      <div>
-        <h2>Ile drabina może wystawać poza busa?</h2>
-        <p>Zgodnie z art. 61 ustawy Prawo o ruchu drogowym:</p>
-        <ul class="kh-list">
-          <li><strong>Z tyłu</strong> – maksymalnie 2 m poza tylny obrys auta.</li>
-          <li><strong>Z przodu</strong> – maksymalnie 0,5 m poza przedni obrys i nie dalej niż 1,5 m od siedzenia kierowcy.</li>
-          <li><strong>Ponad 0,5 m z tyłu</strong> – ładunek trzeba oznaczyć: w aucie dostawczym biało-czerwonymi pasami, w osobowym może to być czerwona chorągiewka min. 50 × 50 cm. Po zmroku dodatkowo czerwone światło i czerwone światło odblaskowe.</li>
-        </ul>
-      </div>
-      <div class="kh-for" style="margin:0">
-        <p><strong>W praktyce:</strong> dobierz długość systemu tak, żeby drabina nie wystawała z przodu poza obrys auta. Wtedy nie musisz pilnować przedniego limitu, a drabina mniej szumi w trasie.</p>
-      </div>
-    </div>
+    <p class="kh-note">Dane wg producenta (Rhino Products) i jego dystrybutorów.</p>
   </section>
 
   <!-- FAQ -->
-  <section class="kh-sec" id="faq">
+  <section class="kh-full kh-faq">
     <h2>Najczęstsze pytania</h2>
-    <div class="kh-faq">
-      <details>
-        <summary>Czy SafeStow4 ma w zestawie belki dachowe?</summary>
-        <p>Nie. System montuje się na minimum trzech belkach lub platformie Rhino, które kupuje się osobno. W zestawie są tylko poprzeczki systemu z gumową wkładką. Jeśli nie masz belek – dobierzemy komplet do Twojego busa.</p>
-      </details>
-      <details>
-        <summary>Czy SafeStow4 pasuje do busa z tylną klapą?</summary>
-        <p>Nie zawsze. W części modeli otwarta klapa koliduje z systemem (np. Mercedes Citan, Nissan Townstar i Renault Kangoo od 2021 r. w wersji z klapą). Podaj nam model, rocznik i rodzaj drzwi – sprawdzimy.</p>
-      </details>
-      <details>
-        <summary>Jaka jest maksymalna waga drabiny?</summary>
-        <p>SafeStow4 – do 60 kg. LadderStow i SafeClamp – do ok. 40 kg. Pamiętaj też o dopuszczalnym obciążeniu dachu: liczą się belki, system i drabina razem.</p>
-      </details>
-      <details>
-        <summary>Czy mogę wozić dwie drabiny?</summary>
-        <p>Tak – SafeStow4 ma wariant na dwie drabiny i na dwie drabiny dachowe (typu CAT). LadderStow mieści jedną drabinę do 3 sekcji. Przy SafeClamp potrzebujesz pary uchwytów na każdą drabinę.</p>
-      </details>
-      <details>
-        <summary>Czy ktoś może ukraść drabinę z dachu?</summary>
-        <p>SafeClamp jest zamykany, a SafeStow4 można zamknąć na kłódkę (kłódka nie jest w zestawie). LadderStow trzyma drabinę pasem – na dłuższy postój warto dodać zamykany uchwyt.</p>
-      </details>
-      <details>
-        <summary>Która długość SafeStow4 jest dla mnie?</summary>
-        <p>2,2 m – do małych busów, 3,1 m – do większości średnich i dużych, 3,6 m – do najdłuższych aut i drabin. Podaj nam model busa i długość złożonej drabiny, a dobierzemy wersję.</p>
-      </details>
-    </div>
+    <details>
+      <summary>Czy SafeStow4 ma w zestawie belki dachowe?</summary>
+      <p>Nie. System montuje się na minimum trzech belkach lub platformie Rhino, które kupuje się osobno. Jeśli nie masz belek – dobierzemy komplet.</p>
+    </details>
+    <details>
+      <summary>Czy SafeStow4 pasuje do busa z tylną klapą?</summary>
+      <p>Nie zawsze – w części modeli otwarta klapa koliduje z systemem. Podaj nam model, rocznik i rodzaj drzwi, a sprawdzimy.</p>
+    </details>
+    <details>
+      <summary>Czy mogę wozić dwie drabiny?</summary>
+      <p>Tak – SafeStow4 ma wersję na dwie drabiny. Przy SafeClamp potrzebujesz pary uchwytów na każdą drabinę.</p>
+    </details>
+    <details>
+      <summary>Czy ktoś może ukraść drabinę z dachu?</summary>
+      <p>SafeClamp jest zamykany, a SafeStow4 można zamknąć na kłódkę (kłódka nie jest w zestawie).</p>
+    </details>
+    <details>
+      <summary>Która długość SafeStow4 jest dla mnie?</summary>
+      <p>2,2 m – do małych busów, 3,1 m – do większości średnich i dużych, 3,6 m – do najdłuższych aut i drabin. Podaj nam model busa i długość złożonej drabiny.</p>
+    </details>
   </section>
 
-  <!-- CTA -->
+  <!-- ZAKOŃCZENIE -->
   <aside class="kh-cta">
-    <div>
-      <h2>Dobierzemy komplet na dach</h2>
-      <p>Podaj nam kilka informacji o busie i drabinie – odpiszemy, który system i jakie belki pasują.</p>
-      <div class="kh-btns">
-        <a class="kh-btn kh-btn--yellow" href="https://kapitanhak.pl/search.php?text=SafeStow">Zobacz SafeStow4</a>
-        <a class="kh-btn kh-btn--ghost" href="https://kapitanhak.pl/search.php?text=SafeClamp">Zobacz SafeClamp</a>
-      </div>
-      <p style="margin:16px 0 0"><a href="https://kapitanhak.pl/pol_m_Dla-profesjonalistow-13774.html">Wszystkie akcesoria Dla profesjonalistów</a></p>
-    </div>
-    <ul>
-      <li>Marka, model, rocznik</li>
-      <li>Wysokość dachu (H1/H2/H3)</li>
-      <li>Drzwi tylne: skrzydłowe czy klapa</li>
-      <li>Belki, które już masz</li>
-      <li>Długość i waga drabiny</li>
-    </ul>
+    <h2>Dobierzemy komplet na dach</h2>
+    <p>Podaj nam markę, model, rocznik i wysokość dachu busa, rodzaj tylnych drzwi oraz długość drabiny – odpiszemy, co pasuje.</p>
+    <a class="kh-btn" href="https://kapitanhak.pl/search.php?text=SafeStow">Zobacz SafeStow4</a>
+    <a class="kh-btn kh-btn--line" href="https://kapitanhak.pl/pol_m_Dla-profesjonalistow-13774.html">Dla profesjonalistów</a>
   </aside>
   <p class="kh-credit">Zdjęcia: Rhino Products.</p>
 
@@ -396,14 +230,49 @@
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"Czy SafeStow4 ma w zestawie belki dachowe?","acceptedAnswer":{"@type":"Answer","text":"Nie. SafeStow4 montuje się na minimum trzech belkach lub platformie Rhino, które kupuje się osobno."}},
-    {"@type":"Question","name":"Czy SafeStow4 pasuje do busa z tylną klapą?","acceptedAnswer":{"@type":"Answer","text":"Nie zawsze – w części modeli otwarta klapa koliduje z systemem. Zgodność trzeba sprawdzić dla konkretnego modelu i rocznika."}},
-    {"@type":"Question","name":"Jaka jest maksymalna waga drabiny w systemach Rhino?","acceptedAnswer":{"@type":"Answer","text":"SafeStow4 – do 60 kg. LadderStow i SafeClamp – do ok. 40 kg."}},
-    {"@type":"Question","name":"Ile drabina może wystawać poza busa?","acceptedAnswer":{"@type":"Answer","text":"Wg art. 61 Prawa o ruchu drogowym: z tyłu do 2 m, z przodu do 0,5 m poza obrys i nie dalej niż 1,5 m od siedzenia kierowcy. Ładunek wystający z tyłu ponad 0,5 m trzeba oznaczyć."}},
-    {"@type":"Question","name":"Czy drabinę na dachu można zabezpieczyć przed kradzieżą?","acceptedAnswer":{"@type":"Answer","text":"Tak. Uchwyt Rhino SafeClamp jest zamykany, a system SafeStow4 można zamknąć na kłódkę."}}
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Czy SafeStow4 ma w zestawie belki dachowe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nie. System montuje się na minimum trzech belkach lub platformie Rhino, które kupuje się osobno. Jeśli nie masz belek – dobierzemy komplet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy SafeStow4 pasuje do busa z tylną klapą?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nie zawsze – w części modeli otwarta klapa koliduje z systemem. Podaj nam model, rocznik i rodzaj drzwi, a sprawdzimy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy mogę wozić dwie drabiny?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tak – SafeStow4 ma wersję na dwie drabiny. Przy SafeClamp potrzebujesz pary uchwytów na każdą drabinę."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy ktoś może ukraść drabinę z dachu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "SafeClamp jest zamykany, a SafeStow4 można zamknąć na kłódkę (kłódka nie jest w zestawie)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Która długość SafeStow4 jest dla mnie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "2,2 m – do małych busów, 3,1 m – do większości średnich i dużych, 3,6 m – do najdłuższych aut i drabin. Podaj nam model busa i długość złożonej drabiny."
+   }
+  }
+ ]
 }
 </script>
