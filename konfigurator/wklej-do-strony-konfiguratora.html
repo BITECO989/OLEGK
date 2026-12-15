@@ -1,0 +1,19 @@
+<script>
+/* Link z bloga: ?cfg=tylne-stopnie otwiera w konfiguratorze kafelek o tej nazwie */
+(function () {
+  var m = location.search.match(/[?&]cfg=([^&#]*)/);
+  if (!m) return;
+  var szukana = decodeURIComponent(m[1].replace(/\+/g, ' ')).replace(/-/g, ' ').toLowerCase();
+  var proby = 0;
+  function zaznacz() {
+    var kat = document.querySelector('#x-cfg');
+    var k = kat && [].filter.call(kat.querySelectorAll('button.docierajka__tile'), function (t) {
+      return t.textContent.replace(/\s+/g, ' ').toLowerCase().indexOf(szukana) > -1;
+    })[0];
+    if (!k) { if (++proby < 60) setTimeout(zaznacz, 250); return; }
+    kat.scrollIntoView({ block: 'center' });
+    k.click();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zaznacz); else zaznacz();
+})();
+</script>
