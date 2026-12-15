@@ -12,9 +12,8 @@
   --kh-line:#e6e6ee; --kh-bg:#f4f4f7; --kh-white:#ffffff;
   --kh-shadow:0 18px 40px -18px rgba(23,23,31,.35);
   --kh-shadow-sm:0 6px 18px -10px rgba(23,23,31,.25);
-  --kh-font:Arial,Helvetica,sans-serif;
   max-width:1140px;margin:0 auto;padding:0 20px;
-  font-family:var(--kh-font);font-size:17px;line-height:1.7;color:var(--kh-ink);
+  font-size:17px;line-height:1.7;color:var(--kh-ink);
 }
 .kh-blog *,.kh-blog *::before,.kh-blog *::after{box-sizing:border-box}
 .kh-blog img{display:block;width:100%;height:auto;background:var(--kh-bg)}
@@ -30,33 +29,22 @@
 .kh-blog a:focus-visible,.kh-blog summary:focus-visible{outline:3px solid var(--kh-yellow);outline-offset:3px;border-radius:6px}
 
 /* ---------- Wstęp: tekst, pod nim zdjęcie ---------- */
-.kh-intro{padding:40px 0 28px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 48px;align-items:end}
-.kh-blog .kh-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
-.kh-meta li{margin:0;font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--kh-bg);color:var(--kh-grey)}
-.kh-meta li:first-child{background:var(--kh-blue);color:var(--kh-white)}
+.kh-intro{padding:40px 0 28px;max-width:820px}
 .kh-lead{font-size:19px;line-height:1.6;color:var(--kh-grey);margin:0}
-.kh-choose{background:var(--kh-white);border:1px solid var(--kh-line);border-radius:18px;padding:20px 22px;box-shadow:var(--kh-shadow-sm)}
-.kh-choose__t{font-weight:800;font-size:17px;margin:0 0 8px}
-.kh-choose ul{list-style:none;padding:0;margin:0}
-.kh-choose li{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0;padding:11px 0;border-top:1px solid var(--kh-line);font-size:15px;line-height:1.4;color:var(--kh-grey)}
-.kh-choose li:first-child{border-top:0}
-.kh-choose a{flex:none;font-weight:800;font-size:14px;text-decoration:none;background:var(--kh-blue-soft);color:var(--kh-blue);padding:7px 13px;border-radius:999px;transition:background-color .15s ease,color .15s ease}
-.kh-choose a:hover{background:var(--kh-blue);color:var(--kh-white)}
-.kh-intro-img{position:relative;margin:0 0 14px}
+.kh-intro-img{position:relative;margin:0 0 20px}
 .kh-intro-img img{aspect-ratio:21/9;object-fit:cover;border-radius:22px;box-shadow:var(--kh-shadow)}
-.kh-pro{font-size:15px;color:var(--kh-muted);margin:0 0 8px}
+.kh-pro{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;border:1px solid var(--kh-line);border-radius:14px;padding:14px 20px;margin:0 0 8px;color:var(--kh-grey);font-size:16px}
+.kh-pro a{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--kh-blue)}
+.kh-pro a::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg)}
+.kh-pro a:hover{color:var(--kh-blue-dark);text-decoration:underline}
 
 /* ---------- Sekcje: tekst | zdjęcie na zmianę ---------- */
 .kh-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding:64px 0}
 .kh-row + .kh-row{border-top:1px solid var(--kh-line)}
 .kh-row--flip .kh-row__img{order:-1}
-.kh-row__img{position:relative;padding:0 18px 18px 0}
-.kh-row__img::before{content:"";position:absolute;right:0;bottom:0;width:62%;height:62%;background:var(--kh-yellow);border-radius:22px}
-.kh-row--flip .kh-row__img{padding:0 0 18px 18px}
-.kh-row--flip .kh-row__img::before{right:auto;left:0}
+.kh-row__img{position:relative}
 .kh-row__img img{position:relative;aspect-ratio:4/3;object-fit:cover;border-radius:20px;box-shadow:var(--kh-shadow)}
 
-.kh-tag{display:inline-block;font-size:14px;font-weight:800;color:var(--kh-blue);background:var(--kh-blue-soft);padding:5px 12px;border-radius:999px;margin-bottom:14px}
 .kh-blog .kh-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:4px 0 18px}
 .kh-chips li{margin:0;font-size:14px;font-weight:700;padding:7px 12px;border-radius:10px;border:1px solid var(--kh-blue-line);color:var(--kh-ink);background:var(--kh-white)}
 .kh-check{list-style:none;padding:0!important}
@@ -102,7 +90,7 @@
 .kh-credit{font-size:13px;color:var(--kh-muted);margin:12px 0 32px}
 
 @media (max-width:900px){
-  .kh-intro{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:28px}
+  .kh-intro{padding-top:28px}
   .kh-intro-img img{aspect-ratio:16/10}
   .kh-row{grid-template-columns:minmax(0,1fr);gap:26px;padding:44px 0}
   .kh-row--flip .kh-row__img{order:0}
@@ -111,7 +99,6 @@
 }
 @media (max-width:520px){
   .kh-blog{font-size:16px;padding:0 14px}
-  .kh-choose li{flex-direction:column;align-items:flex-start;gap:8px}
   .kh-intro-img img,.kh-row__img img{border-radius:16px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -124,30 +111,17 @@
 
   <!-- 1. TEKST, POD NIM ZDJĘCIE -->
   <div class="kh-intro">
-    <div>
-      <ul class="kh-meta"><li>Poradnik</li><li>Rhino Products</li><li>ok. 4 min czytania</li></ul>
-      <h1>Stopień tylny do busa Rhino: który wybrać?</h1>
-      <p class="kh-lead">Tylny stopień oszczędza kolana i plecy przy każdym wejściu do przestrzeni ładunkowej. Rhino ma trzy stopnie, a wybór zależy przede wszystkim od tego, czy Twój bus ma hak holowniczy i czujniki parkowania.</p>
-    </div>
-    <div class="kh-choose">
-      <p class="kh-choose__t">Szybki wybór</p>
-      <ul>
-        <li><span>Masz hak z płytą i chcesz dalej holować</span><a href="#towstep">TowStep</a></li>
-        <li><span>Nie masz haka</span><a href="#accessstep">AccessStep</a></li>
-        <li><span>Nie masz haka, a bus często obrywa przy cofaniu</span><a href="#impactstep">ImpactStep</a></li>
-        <li><span>Masz fabryczne czujniki parkowania</span><a href="#connect">Connect+</a></li>
-      </ul>
-    </div>
+    <h1>Stopień tylny do busa Rhino: który wybrać?</h1>
+    <p class="kh-lead">Tylny stopień oszczędza kolana i plecy przy każdym wejściu do przestrzeni ładunkowej. Rhino ma trzy stopnie, a wybór zależy przede wszystkim od tego, czy Twój bus ma hak holowniczy i czujniki parkowania.</p>
   </div>
   <figure class="kh-intro-img">
     <img src="https://www.rhinoproducts.eu/wp-content/uploads/sites/14/Ford-Transit-L2H2-2022-Black-Towstep-TS11-with-Connect-and-Dixon-Bate-Towball-Stepping-In-Close-1000x667.jpg" alt="Wejście do busa Ford Transit po stopniu Rhino TowStep" width="1000" height="667">
   </figure>
-  <p class="kh-pro">Pełna oferta dla firm: <a href="https://kapitanhak.pl/pol_m_Dla-profesjonalistow-13774.html">akcesoria Dla profesjonalistów</a>.</p>
+  <div class="kh-pro"><span>Pełna oferta stopni, belek i wyposażenia dla firm</span><a href="https://kapitanhak.pl/pol_m_Dla-profesjonalistow-13774.html">Zobacz akcesoria Dla profesjonalistów</a></div>
 
   <!-- 2. TEKST LEWO | ZDJĘCIE PRAWO -->
   <section class="kh-row" id="impactstep">
     <div>
-      <span class="kh-tag">Chroni tył busa</span>
       <h2>ImpactStep® – stopień, który przyjmuje uderzenia</h2>
       <p>Stopień osadzony na dwóch gumowych amortyzatorach i wahliwym wsporniku. Gdy przy cofaniu zahaczysz o słupek, ścianę lub rampę, amortyzatory uginają się do 60 mm i pochłaniają uderzenie, zamiast przekazywać je na zderzak i drzwi.</p>
       <ul class="kh-chips"><li>nośność 136 kg</li><li>amortyzacja do 60 mm</li><li>montaż ok. 20 min</li></ul>
@@ -167,7 +141,6 @@
   <!-- 3. ZDJĘCIE LEWO | TEKST PRAWO -->
   <section class="kh-row kh-row--flip" id="accessstep">
     <div>
-      <span class="kh-tag">Bus bez haka</span>
       <h2>AccessStep™ – najprostszy stopień do busa bez haka</h2>
       <p>Sztywny stopień na całą szerokość tyłu. Ułatwia wchodzenie do paki i daje stabilne oparcie, gdy sięgasz po ładunek na dachu – bez stawania na oponie.</p>
       <ul class="kh-chips"><li>nośność 136 kg</li><li>2 lub 3 części</li><li>montaż 20–30 min</li></ul>
@@ -187,7 +160,6 @@
   <!-- 4. TEKST LEWO | ZDJĘCIE PRAWO -->
   <section class="kh-row" id="towstep">
     <div>
-      <span class="kh-tag">Bus z hakiem</span>
       <h2>TowStep™ – stopień i hak w jednym</h2>
       <p>Stopień wkłada się między płytę haka a kulę i przykręca dołączonymi śrubami. Przed podpięciem przyczepy zdejmujesz środkową część w kilka sekund – boczne zostają na miejscu.</p>
       <ul class="kh-chips"><li>nośność 136 kg</li><li>skręt przyczepy 110°</li><li>szerokość 146 cm</li></ul>
@@ -208,7 +180,6 @@
   <!-- 5. ZDJĘCIE LEWO | TEKST PRAWO -->
   <section class="kh-row kh-row--flip" id="connect">
     <div>
-      <span class="kh-tag">Czujniki parkowania</span>
       <h2>Connect+® – gdy bus ma fabryczne czujniki parkowania</h2>
       <p>Connect+ to nie osobny stopień, tylko wersja AccessStep, ImpactStep i TowStep. Fabryczne czujniki wyjmujesz ze zderzaka, wpinasz w wiązkę w stopniu i podłączasz do instalacji auta – bez cięcia przewodów. Otwory w zderzaku zamykasz zaślepkami z zestawu.</p>
       <ul class="kh-chips"><li>wtyczka w wtyczkę</li><li>zaślepki w zestawie</li><li>dla wybranych modeli</li></ul>
