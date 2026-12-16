@@ -1,0 +1,1115 @@
+<style>
+/* ===== THULE WIDESKY: poradnik KapitanHak.pl =====
+   Paleta: #2c08dd + biel + jasny szary.
+   Układ: zdjęcie na górze, tekst pod nim, potem wiersze naprzemiennie: tekst | zdjęcie, zdjęcie | tekst (div.tx-row, odwrócony: div.tx-row.tx-rev).
+   Zdjęcie: wewnątrz div.tx-fig zamień <div class="tx-ph-box">…</div> na <img src="…" alt="…" loading="lazy" decoding="async" style="aspect-ratio:auto">
+   Zdjęcie hero: zamiast loading="lazy" użyj fetchpriority="high".
+*/
+/* ===== IZOLACJA OD SZABLONU ===== */
+.tws.tws{display:block!important;float:none!important;position:relative;width:100%!important;max-width:1040px!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important;text-align:left!important;columns:auto!important;flex:none!important}
+.tws.tws *,.tws.tws *::before,.tws.tws *::after{box-sizing:border-box;float:none}
+.tws.tws div,.tws.tws p,.tws.tws h2,.tws.tws h3,.tws.tws ul,.tws.tws ol,.tws.tws li,.tws.tws span,.tws.tws a,.tws.tws details,.tws.tws summary{background-image:none;box-shadow:none;text-shadow:none;min-width:0;max-height:none;columns:auto}
+.tws.tws .tx-hero,.tws.tws .tx-toc,.tws.tws .tx-sec,.tws.tws .tx-final,.tws.tws .tx-fig,.tws.tws .tx-cap,.tws.tws .tx-sumcard,.tws.tws .tx-card,.tws.tws .tx-kpi,.tws.tws .tx-faq,.tws.tws .tx-video,.tws.tws p,.tws.tws h2,.tws.tws h3,.tws.tws ul,.tws.tws ol,.tws.tws details,.tws.tws summary{display:block!important;width:auto!important;max-width:none!important;height:auto!important;flex:none!important;float:none!important}
+.tws.tws .tx-slot{display:block!important;width:auto!important;height:auto!important}
+.tws.tws li{display:list-item!important;width:auto!important;float:none!important;background:none}
+.tws.tws .tx-kpis,.tws.tws .tx-summary,.tws.tws .tx-slots,.tws.tws .tx-cards,.tws.tws .tx-gallery,.tws.tws .tx-specs,.tws.tws .tx-toc ol{display:grid!important;width:auto!important}
+.tws.tws .tx-kicker,.tws.tws .tx-meta,.tws.tws .tx-actions,.tws.tws .tx-call,.tws.tws .tx-ph-box,.tws.tws .tx-ico,.tws.tws .tx-kpi-ico,.tws.tws .tx-spec,.tws.tws .tx-toc a{display:flex!important;float:none!important}
+.tws.tws .tx-btn{display:inline-flex!important;float:none!important}
+.tws.tws .tx-eyebrow,.tws.tws .tx-num,.tws.tws .tx-kpi>b,.tws.tws .tx-slot>b,.tws.tws .tx-slot>small,.tws.tws .tx-slot>span,.tws.tws .tx-kpi>span:not(.tx-kpi-ico){display:block!important}
+.tws.tws .tx-call-ico{display:block!important;flex:0 0 24px!important}
+.tws.tws .tx-ico{flex:0 0 44px!important}
+.tws.tws .tx-call p{flex:1 1 auto!important}
+.tws.tws svg{display:block;max-width:none;overflow:visible}
+.tws.tws img,.tws.tws video{max-width:100%;height:auto;border:0}
+.tws.tws h2,.tws.tws h3,.tws.tws p{text-transform:none;text-align:left;border:0;padding:0;background:none}
+.tws.tws h2,.tws.tws h3,.tws.tws p,.tws.tws li,.tws.tws a,.tws.tws span,.tws.tws summary,.tws.tws small,.tws.tws strong,.tws.tws b{font-family:inherit;font-style:normal;text-decoration:none}
+.tws.tws p,.tws.tws li{font-size:inherit;line-height:inherit;letter-spacing:inherit}
+.tws.tws strong,.tws.tws b{font-weight:650}
+.tws.tws h2::before,.tws.tws h2::after,.tws.tws h3::before,.tws.tws h3::after,.tws.tws p::before,.tws.tws p::after,.tws.tws a::after,.tws.tws summary::before{content:none!important;display:none!important}
+.tws.tws li::before,.tws.tws li::after{content:none;background:none}
+.tws.tws summary{list-style:none!important}
+.tws.tws summary::marker{content:""}
+
+.tws.tws{--p:#2c08dd;--p-hover:#2306b5;--ink:#14141a;--text:#55576a;--muted:#8a8c9a;--line:#ececf0;--grey:#f6f6f8;max-width:1040px;margin:0 auto;padding:40px 24px;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.85;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-wrap:break-word}
+.tws.tws,.tws.tws *{box-sizing:border-box}
+.tws.tws a{color:var(--p);text-decoration:none}
+.tws.tws a:hover{text-decoration:underline}
+.tws.tws a:focus-visible,.tws.tws summary:focus-visible{outline:2px solid var(--p);outline-offset:4px}
+.tws.tws h2,.tws.tws h3{color:var(--ink);letter-spacing:-.025em}
+.tws.tws h2{font-size:28px;line-height:1.3;font-weight:700;margin:0 0 28px}
+.tws.tws h3{font-size:20px;line-height:1.4;font-weight:600;margin:64px 0 18px}
+.tws.tws p{margin:0 0 26px;color:var(--text)}
+.tws.tws ul,.tws.tws ol{margin:0 0 24px;padding-left:22px;color:var(--text)}
+.tws.tws li{margin-bottom:12px}
+.tws.tws strong{color:var(--ink);font-weight:650}
+.tws.tws img{display:block;width:100%;height:auto}
+
+/* HERO */
+.tws.tws .tx-hero{padding:16px 0 88px;margin-bottom:88px;border-bottom:1px solid var(--line)}
+.tws.tws .tx-eyebrow{display:block;margin-bottom:24px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
+.tws.tws .tx-lead{font-size:20px;line-height:1.7;color:var(--ink)}
+.tws.tws .tx-meta{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0 0 40px;font-size:13px;color:var(--muted)}
+.tws.tws .tx-actions{display:flex;flex-wrap:wrap;gap:14px;margin:48px 0 0}
+.tws.tws .tx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)!important;font-size:15px;font-weight:600;text-decoration:none!important;transition:border-color .2s,background .2s,color .2s}
+.tws.tws .tx-btn:hover{border-color:var(--p);color:var(--p)!important}
+.tws.tws .tx-btn.tx-accent{background:var(--p);border-color:var(--p);color:#fff!important}
+.tws.tws .tx-btn.tx-accent:hover{background:var(--p-hover);border-color:var(--p-hover);color:#fff!important}
+
+/* KLUCZOWE LICZBY */
+.tws.tws .tx-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:56px 0 0}
+.tws.tws .tx-kpi{padding:28px 22px;border-radius:14px;background:var(--grey)}
+.tws.tws .tx-kpi b{display:block;font-size:30px;line-height:1.1;font-weight:700;color:var(--p)}
+.tws.tws .tx-kpi b small{font-size:16px;font-weight:600}
+.tws.tws .tx-kpi span{display:block;margin-top:10px;font-size:13px;line-height:1.5;color:var(--text)}
+
+/* W SKRÓCIE */
+.tws.tws .tx-summary{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:48px 0 0}
+.tws.tws .tx-sumcard{padding:36px 32px;border-radius:16px;background:var(--grey)}
+.tws.tws .tx-sumcard h3{margin:0 0 20px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tws.tws .tx-sumcard.tx-yes h3{color:var(--p)}
+.tws.tws .tx-sumcard ul{margin:0;padding:0;list-style:none}
+.tws.tws .tx-sumcard li{position:relative;padding-left:26px;margin-bottom:16px;font-size:15px;line-height:1.6}
+.tws.tws .tx-sumcard li:last-child{margin-bottom:0}
+.tws.tws .tx-sumcard li::before{position:absolute;left:0;top:0}
+.tws.tws .tx-sumcard.tx-yes li::before{content:"✓";color:var(--p);font-weight:700}
+.tws.tws .tx-sumcard.tx-no li::before{content:"✕";color:var(--muted)}
+
+/* SPIS TREŚCI */
+.tws.tws .tx-toc{margin:0 0 120px}
+.tws.tws .tx-toc .tx-toc-title{line-height:1.3;margin:0 0 20px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tws.tws .tx-toc ol{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:0;padding:0;list-style:none;counter-reset:toc}
+.tws.tws .tx-toc li{counter-increment:toc;margin:0}
+.tws.tws .tx-toc a{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:500}
+.tws.tws .tx-toc a::before{content:counter(toc,decimal-leading-zero);min-width:22px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;line-height:1.9}
+.tws.tws .tx-toc a:hover{color:var(--p);text-decoration:none}
+.tws.tws .tx-toc a:hover::before{color:var(--p)}
+
+/* IKONY */
+.tws.tws .tx-kicker{display:flex;align-items:center;gap:14px;margin:0 0 22px}
+.tws.tws .tx-kicker .tx-num{margin:0}
+.tws.tws .tx-ico{flex:0 0 44px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:13px;background:var(--grey);color:var(--p)}
+.tws.tws .tx-final .tx-ico{background:#fff}
+.tws.tws .tx-ico svg{width:22px;height:22px}
+.tws.tws .tx-kpi .tx-kpi-ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0 0 20px;border-radius:12px;background:#fff;color:var(--p)}
+.tws.tws .tx-kpi-ico svg{display:block;width:21px;height:21px}
+
+/* SEKCJE */
+.tws.tws .tx-sec{padding:0 0 112px;margin:0 0 112px;border-bottom:1px solid var(--line);scroll-margin-top:32px}
+.tws.tws .tx-num{display:block;margin-bottom:16px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--p)}
+
+/* CALLOUTY */
+.tws.tws .tx-call{display:flex;gap:18px;padding:28px 30px;margin:48px 0;border-radius:14px;background:var(--grey)}
+.tws.tws .tx-call p{margin:0;font-size:15px;line-height:1.7}
+.tws.tws .tx-call-ico{flex:0 0 24px;width:24px;height:24px;margin-top:2px;color:var(--p)}.tws.tws .tx-call-ico svg{display:block;width:24px;height:24px}
+
+/* SCHEMAT OBCIĄŻENIA */
+.tws.tws .tx-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:48px 0 16px}
+.tws.tws .tx-slot{padding:30px 22px;border-radius:14px;background:var(--grey);text-align:center}
+.tws.tws .tx-slot small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tws.tws .tx-slot b{display:block;margin:8px 0 4px;font-size:32px;line-height:1.1;font-weight:700;color:var(--p)}
+.tws.tws .tx-slot span{display:block;font-size:13px;color:var(--text)}
+.tws.tws .tx-slots-note{margin:0 0 48px;font-size:13px;color:var(--muted);text-align:center}
+
+/* LISTA ✓ / ✕ */
+.tws.tws .tx-marks{list-style:none;padding:0;margin:28px 0 48px}
+.tws.tws .tx-marks li{position:relative;padding:18px 0 18px 36px;margin:0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.7}
+.tws.tws .tx-marks li:last-child{border-bottom:0}
+.tws.tws .tx-marks li::before{position:absolute;left:4px;top:18px;font-weight:700}
+.tws.tws .tx-marks li.ok::before{content:"✓";color:var(--p)}
+.tws.tws .tx-marks li.no::before{content:"✕";color:var(--muted)}
+
+/* SPECYFIKACJA */
+.tws.tws .tx-specs{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin:40px 0 0}
+.tws.tws .tx-spec{display:flex;justify-content:space-between;gap:16px;padding:17px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tws.tws .tx-spec-k{color:var(--muted)}
+.tws.tws .tx-spec-v{margin:0;color:var(--ink);font-weight:600;text-align:right}
+
+.tws.tws .tx-btn svg{display:block;flex:0 0 18px;width:18px;height:18px;margin-right:10px}
+
+/* KROKI */
+.tws.tws .tx-steps{list-style:none;padding:0;margin:44px 0;counter-reset:st}
+.tws.tws .tx-steps li{counter-increment:st;position:relative;padding:0 0 36px 60px;margin:0}
+.tws.tws .tx-steps li::before{content:counter(st);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--p);background:#fff;color:var(--p);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.tws.tws .tx-steps li::after{content:"";position:absolute;left:17px;top:40px;bottom:6px;width:1px;background:var(--line)}
+.tws.tws .tx-steps li:last-child{padding-bottom:0}
+.tws.tws .tx-steps li:last-child::after{display:none}
+.tws.tws .tx-steps strong{display:block;margin-bottom:4px}
+
+/* CHECKLISTA */
+.tws.tws .tx-check{list-style:none;padding:0;margin:36px 0 48px}
+.tws.tws .tx-check li{position:relative;padding:20px 0 20px 42px;margin:0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.7}
+.tws.tws .tx-check li:last-child{border-bottom:0}
+.tws.tws .tx-check li::before{content:"";position:absolute;left:0;top:24px;width:18px;height:18px;border:1.5px solid var(--p);border-radius:5px}
+
+/* KARTY */
+.tws.tws .tx-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:44px 0}
+.tws.tws .tx-cards.tx-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tws.tws .tx-card{padding:28px 24px;border-radius:14px;background:var(--grey)}
+.tws.tws .tx-card h3{margin:0 0 10px;font-size:16px}
+.tws.tws .tx-card p{margin:0;font-size:14.5px;line-height:1.7}
+.tws.tws .tx-card ul{margin:14px 0 0;padding-left:18px;font-size:14.5px;line-height:1.7}
+.tws.tws .tx-card li{margin-bottom:6px}
+
+/* ZDJĘCIA */
+.tws.tws .tx-fig{margin:56px 0}
+.tws.tws .tx-ph-box,.tws.tws .tx-fig>img,.tws.tws .tx-fig>video{width:100%;aspect-ratio:var(--r,16/9);border-radius:14px}
+.tws.tws .tx-fig>img,.tws.tws .tx-fig>video{display:block;height:auto;object-fit:contain;object-position:center;background:#fff;border:1px solid var(--line)}
+.tws.tws .tx-fig>img.tx-cover,.tws.tws .tx-fig>video.tx-cover{object-fit:cover;border:0}
+.tws.tws .tx-ph-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;background:var(--grey);border:1px dashed #d9d9e1;color:#b4b5c2}
+.tws.tws .tx-ph-box svg{width:44px;height:44px}
+.tws.tws .tx-ph-box span{font-size:14px;font-weight:500;color:var(--text)}
+.tws.tws .tx-ph-box small{font-size:12px;color:var(--muted)}
+.tws.tws .tx-cap{margin-top:14px;font-size:13px;color:var(--muted)}
+.tws.tws .tx-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:56px 0}
+.tws.tws .tx-gallery.tx-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tws.tws .tx-gallery .tx-fig{margin:0}
+
+/* TEKST + MEDIA (naprzemiennie) */
+.tws.tws .tx-split{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;width:auto!important;margin:56px 0 0;padding:36px;border-radius:20px;background:var(--grey)}
+.tws.tws .tx-split+.tx-split{margin-top:24px}
+.tws.tws .tx-split-text,.tws.tws .tx-split-media{display:block!important;width:auto!important;min-width:0}
+.tws.tws .tx-split.tx-rev .tx-split-media{order:-1}
+.tws.tws .tx-split-label{display:inline-flex!important;align-items:center;margin:0 0 14px;padding:5px 12px;border-radius:999px;background:#fff;color:var(--p);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.tws.tws .tx-split h3{margin:0 0 14px;font-size:24px}
+.tws.tws .tx-split p{margin:0;font-size:15.5px;line-height:1.75}
+.tws.tws .tx-tags{display:flex!important;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.tws.tws .tx-tag{display:inline-flex!important;align-items:center;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink);line-height:1.3}
+.tws.tws .tx-split-media video,.tws.tws .tx-split-media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.tws.tws .tx-split-media .tx-ph-box{aspect-ratio:1/1;background:#fff}
+
+/* WIDEO */
+.tws.tws .tx-video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:56px 0}
+.tws.tws .tx-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* FAQ */
+.tws.tws .tx-faq{margin:40px 0 0}
+.tws.tws details{border-bottom:1px solid var(--line)}
+.tws.tws details:first-child{border-top:1px solid var(--line)}
+.tws.tws summary{position:relative;padding:26px 48px 26px 0;cursor:pointer;list-style:none;font-size:16px;font-weight:600;color:var(--ink)}
+.tws.tws summary::-webkit-details-marker{display:none}
+.tws.tws summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:300;color:var(--p)}
+.tws.tws details[open] summary::after{content:"−"}
+.tws.tws details p{padding:0 48px 28px 0;margin:0;font-size:15.5px}
+
+/* ROZDZIAŁY FILMU */
+.tws.tws .tx-chapters{display:block!important;list-style:none;padding:0;margin:32px 0 0}
+.tws.tws .tx-chapters li{display:block!important;margin:0;border-bottom:1px solid var(--line)}
+.tws.tws .tx-chapters li:last-child{border-bottom:0}
+.tws.tws .tx-chapters a{display:flex!important;gap:18px;align-items:baseline;padding:14px 0;color:var(--ink);text-decoration:none}
+.tws.tws .tx-chapters a:hover{text-decoration:none;color:var(--p)}
+.tws.tws .tx-chapters time{flex:0 0 52px;display:inline-block;padding:2px 0;border-radius:6px;background:var(--grey);color:var(--p);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;text-align:center}
+.tws.tws .tx-chapters span{display:block;font-size:15px;line-height:1.6}
+.tws.tws .tx-chapters strong{display:block;font-weight:600}
+.tws.tws .tx-chapters small{display:block;font-size:13.5px;color:var(--text)}
+
+/* PODSUMOWANIE */
+.tws.tws .tx-final{padding:56px 48px;border-radius:20px;background:var(--grey)}
+
+/* ===== ANIMACJE ===== */
+.tws.tws .tx-btn,.tws.tws .tx-card,.tws.tws .tx-slot,.tws.tws .tx-kpi,.tws.tws .tx-sumcard{transition:transform .35s cubic-bezier(.22,.61,.36,1),background .2s,border-color .2s,color .2s}
+.tws.tws .tx-btn:hover{transform:translateY(-2px)}
+.tws.tws .tx-card:hover,.tws.tws .tx-slot:hover,.tws.tws .tx-kpi:hover{transform:translateY(-4px)}
+.tws.tws details[open] p{animation:txFade .45s ease both}
+@keyframes txFade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tws.tws .tx-rv{transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0s)}
+.tws.tws .tx-rv.tx-hide{opacity:0;transform:translateY(20px)}
+.tws.tws .tx-ico,.tws.tws .tx-kpi-ico{transition:transform .7s cubic-bezier(.34,1.56,.64,1) .15s}
+.tws.tws .tx-hide .tx-ico,.tws.tws .tx-hide .tx-kpi-ico{transform:scale(.7)}
+.tws.tws .tx-progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--p);transform:scaleX(0);transform-origin:0 50%;opacity:0;transition:opacity .3s;z-index:9999;pointer-events:none}
+
+@media(prefers-reduced-motion:reduce){
+.tws.tws *,.tws.tws *::before,.tws.tws *::after{animation:none!important;transition:none!important}
+.tws.tws .tx-progress{display:none}
+}
+
+/* RWD */
+@media(max-width:760px){
+.tws.tws{font-size:16px;padding:24px 18px}
+.tws.tws h2{font-size:23px}
+.tws.tws .tx-lead{font-size:18px}
+.tws.tws .tx-hero{padding-bottom:64px;margin-bottom:64px}
+.tws.tws .tx-sec{padding-bottom:80px;margin-bottom:80px}
+.tws.tws .tx-toc{margin-bottom:80px}
+.tws.tws .tx-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tws.tws .tx-summary,.tws.tws .tx-toc ol,.tws.tws .tx-specs,.tws.tws .tx-cards,.tws.tws .tx-cards.tx-2,.tws.tws .tx-gallery,.tws.tws .tx-gallery.tx-g3{grid-template-columns:1fr}
+.tws.tws .tx-actions{flex-direction:column}.tws.tws .tx-btn{width:100%}
+.tws.tws .tx-sumcard,.tws.tws .tx-final{padding:32px 24px}.tws.tws h3{margin-top:48px}
+.tws.tws .tx-slots{grid-template-columns:1fr;gap:10px}.tws.tws .tx-slot{display:flex!important;align-items:center;justify-content:space-between;text-align:left}.tws.tws .tx-slot b{margin:0;font-size:24px}
+.tws.tws details p{padding-right:0}
+.tws.tws .tx-split{grid-template-columns:1fr;gap:24px;padding:24px 20px;margin-top:40px}
+.tws.tws .tx-split.tx-rev .tx-split-media{order:0}
+.tws.tws .tx-split h3{font-size:21px}
+}
+
+/* TABELA PORÓWNAWCZA */
+.tws.tws .tx-cmp-wrap{display:block!important;width:auto!important;margin:40px 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tws.tws .tx-cmp{display:table!important;width:100%!important;border-collapse:collapse;font-size:15px;line-height:1.5}
+.tws.tws .tx-cmp th,.tws.tws .tx-cmp td{padding:15px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;background:none}
+.tws.tws .tx-cmp thead th{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--p);border-bottom:2px solid var(--p)}
+.tws.tws .tx-cmp tbody th{font-weight:500;color:var(--muted)}
+.tws.tws .tx-cmp td{color:var(--ink);font-weight:600}
+.tws.tws .tx-cmp tbody tr:nth-child(even){background:var(--grey)}
+@media(max-width:760px){.tws.tws .tx-cmp{font-size:13.5px}.tws.tws .tx-cmp th,.tws.tws .tx-cmp td{padding:12px 8px}}
+
+/* CERTYFIKAT / NAGRODA, PRZYCISK DO FILMU */
+.tws.tws .tx-fig>img.tx-cert{width:auto;max-width:min(100%,260px);margin:0 auto;aspect-ratio:auto;border:0;background:none}
+.tws.tws .tx-vbtn{display:inline-flex!important;align-items:center;gap:8px;margin:0 0 48px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--p)!important;font-size:14px;font-weight:600;line-height:1.3;text-decoration:none!important;transition:border-color .2s,background .2s}
+.tws.tws .tx-vbtn:hover{border-color:var(--p);background:var(--grey);text-decoration:none}
+.tws.tws .tx-split-media img.tx-cover{object-fit:cover;border:0}
+
+/* ===== UKŁAD KOMPAKTOWY: zdjęcie u góry, tekst niżej, potem tekst | zdjęcie naprzemiennie ===== */
+.tws.tws{line-height:1.75}
+.tws.tws p{margin:0 0 18px}
+.tws.tws h2{margin:0 0 20px}
+.tws.tws h3{margin:36px 0 14px}
+.tws.tws .tx-hero{padding:0 0 56px;margin-bottom:56px}
+.tws.tws .tx-hero>.tx-fig:first-child{margin:0 0 36px}
+.tws.tws .tx-meta{margin:0 0 24px}
+.tws.tws .tx-kpis{margin:32px 0 0}
+.tws.tws .tx-actions{margin:32px 0 0}
+.tws.tws .tx-toc{margin:0 0 64px}
+.tws.tws .tx-toc ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.tws.tws .tx-toc a{padding:10px 0}
+.tws.tws .tx-sec{padding:0 0 64px;margin:0 0 64px}
+.tws.tws .tx-kicker{margin:0 0 16px}
+.tws.tws .tx-fig{margin:32px 0}
+.tws.tws .tx-call{margin:28px 0;padding:22px 24px}
+.tws.tws .tx-summary{margin:32px 0 0;gap:20px}
+.tws.tws .tx-sumcard{padding:28px 26px}
+.tws.tws .tx-cards{margin:28px 0;gap:16px}
+.tws.tws .tx-card{padding:22px 20px}
+.tws.tws .tx-slots{margin:20px 0 10px;gap:14px}
+.tws.tws .tx-slot{padding:22px 16px}
+.tws.tws .tx-slots-note{margin:0 0 24px}
+.tws.tws .tx-marks{margin:16px 0 24px}
+.tws.tws .tx-marks li{padding:12px 0 12px 36px}
+.tws.tws .tx-marks li::before{top:12px}
+.tws.tws .tx-steps{margin:28px 0}
+.tws.tws .tx-steps li{padding-bottom:22px}
+.tws.tws .tx-check{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:16px 0 24px}
+.tws.tws .tx-check li{padding:14px 0 14px 42px;border-bottom:1px solid var(--line)}
+.tws.tws .tx-check li::before{top:18px}
+.tws.tws .tx-specs{margin:24px 0 0}
+.tws.tws .tx-spec{padding:12px 0}
+.tws.tws .tx-cmp-wrap{margin:16px 0 10px}
+.tws.tws .tx-faq{margin:24px 0 0}
+.tws.tws summary{padding:18px 48px 18px 0}
+.tws.tws details p{padding-bottom:20px}
+.tws.tws .tx-final{padding:44px 40px}
+.tws.tws .tx-final .tx-actions{margin:24px 0 0}
+
+/* WIERSZ: tekst | zdjęcie (tx-rev: zdjęcie | tekst) */
+.tws.tws .tx-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;width:auto!important;margin:0}
+.tws.tws .tx-row.tx-top{align-items:start}
+.tws.tws .tx-row+.tx-row{margin-top:48px}
+.tws.tws .tx-row+*:not(.tx-row){margin-top:32px}
+.tws.tws .tx-row-text,.tws.tws .tx-row-media{display:block!important;width:auto!important;min-width:0}
+.tws.tws .tx-row.tx-rev .tx-row-media{order:-1}
+.tws.tws .tx-row-text>*:last-child{margin-bottom:0}
+.tws.tws .tx-row-text>h3:first-child{margin-top:0}
+.tws.tws .tx-row .tx-fig{margin:0}
+.tws.tws .tx-row .tx-fig>img{border-radius:16px}
+.tws.tws .tx-row .tx-video{margin:0}
+.tws.tws .tx-row .tx-call{margin:24px 0 0}
+.tws.tws .tx-row .tx-cards.tx-2{margin:20px 0 0}
+.tws.tws .tx-row .tx-tags{margin:18px 0 0}
+.tws.tws .tx-row .tx-vbtn{margin:20px 0 0}
+.tws.tws .tx-row .tx-split-label{background:var(--grey)}
+.tws.tws .tx-row .tx-split-label+h3{margin-top:0}
+.tws.tws .tx-pair{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+@media(max-width:760px){
+.tws.tws .tx-row{grid-template-columns:1fr;gap:20px}
+.tws.tws .tx-row.tx-rev .tx-row-media{order:0}
+.tws.tws .tx-row+.tx-row{margin-top:36px}
+.tws.tws .tx-toc ol,.tws.tws .tx-check{grid-template-columns:1fr}
+.tws.tws .tx-hero{padding-bottom:44px;margin-bottom:44px}
+.tws.tws .tx-sec{padding-bottom:48px;margin-bottom:48px}
+.tws.tws .tx-toc{margin-bottom:48px}
+.tws.tws .tx-final{padding:32px 24px}
+.tws.tws h3{margin-top:32px}
+}
+</style>
+<div class="tws" aria-label="Thule Widesky: namiot dachowy hardshell dla 2 osób, wymiary, montaż na belkach, rozkładanie, wnętrze, oświetlenie LED, akcesoria i parametry">
+
+<!-- ================= WSTĘP: zdjęcie na górze, tekst niżej ================= -->
+<div class="tx-hero">
+<div class="tx-fig"><img src="https://kapitanhak.pl/hpeciai/4ae50a2fed71a28d3ba9509f62084b18/pol_pl_Thule-Widesky-Dark-Slate-901052-Namiot-dachowy-114597_2.webp" alt="Namiot dachowy Thule Widesky Dark Slate rozłożony na dachu samochodu" fetchpriority="high" decoding="async" style="aspect-ratio:auto"><div class="tx-cap">Namiot dachowy Thule Widesky rozłożony na belkach dachowych.</div></div>
+<span class="tx-eyebrow">KapitanHak.pl · Thule</span>
+<div class="tx-meta"><span>Opracowanie: KapitanHak.pl</span><span>Kolory: Dark Slate i Ashland Grey</span><span>Red Dot 2026</span></div>
+<p class="tx-lead"><strong>Thule Widesky</strong> to dwuosobowy namiot dachowy typu hardshell, czyli z twardą, <strong>aluminiową obudową</strong>. Po złożeniu ma tylko <strong>20 cm</strong> wysokości, a po rozłożeniu daje <strong>200 × 130 cm</strong> powierzchni do spania i <strong>117 cm</strong> wysokości w środku.</p>
+<p>W poradniku opisujemy wymiary i wersje kolorystyczne, dobór auta i belek dachowych, montaż, rozkładanie i składanie, wnętrze z materacem zamienianym w sofę, wentylację, oświetlenie LED z naszym testem zasilania z powerbanku oraz akcesoria. Na końcu znajdziesz dane techniczne, instrukcje do pobrania i odpowiedzi na najczęstsze pytania.</p>
+<div class="tx-kpis">
+<div class="tx-kpi"><span class="tx-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18M3 19h18"/><path d="M12 5v6M9.5 8.5 12 11l2.5-2.5"/></svg></span><b>20 <small>cm</small></b><span>wysokość po złożeniu</span></div>
+<div class="tx-kpi"><span class="tx-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M7 10V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3"/></svg></span><b style="font-size:24px;white-space:nowrap">200×130 <small>cm</small></b><span>powierzchnia do spania</span></div>
+<div class="tx-kpi"><span class="tx-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8.5 6.5 12 3l3.5 3.5M8.5 17.5 12 21l3.5-3.5"/></svg></span><b>117 <small>cm</small></b><span>maks. wysokość w środku</span></div>
+<div class="tx-kpi"><span class="tx-kpi-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 21h11.6L16.5 10h-9z"/><path d="M9 10V7.5a3 3 0 0 1 6 0V10"/></svg></span><b>67 <small>kg</small></b><span>masa namiotu bez drabinki</span></div>
+</div>
+<div class="tx-actions">
+<a class="tx-btn tx-accent" href="https://kapitanhak.pl/product-pol-114597-Thule-Widesky-Dark-Slate-901052-Namiot-dachowy.html">Widesky Dark Slate</a>
+<a class="tx-btn tx-accent" href="https://kapitanhak.pl/product-pol-114598-Thule-Widesky-ashland-grey-901053-Namiot-dachowy.html">Widesky Ashland Grey</a>
+<a class="tx-btn" href="#tws-film">Obejrzyj film</a>
+</div>
+</div>
+
+<!-- ================= SPIS TREŚCI ================= -->
+<div class="tx-toc" role="navigation" aria-label="Spis treści">
+<p class="tx-toc-title">Spis treści</p>
+<ol>
+<li><a href="#tws-czym">Co to jest i dla kogo?</a></li>
+<li><a href="#tws-film">Thule Widesky na filmie</a></li>
+<li><a href="#tws-kolory">Dwa kolory: Dark Slate i Ashland Grey</a></li>
+<li><a href="#tws-wymiary">Wymiary i niska obudowa</a></li>
+<li><a href="#tws-auto">Czy pasuje do Twojego auta i belek?</a></li>
+<li><a href="#tws-montaz">Montaż na bagażniku dachowym</a></li>
+<li><a href="#tws-rozkladanie">Rozkładanie, składanie i drabinka</a></li>
+<li><a href="#tws-wnetrze">Wnętrze: materac, sofa i schowki</a></li>
+<li><a href="#tws-wentylacja">Ścianki, moskitiery i daszek</a></li>
+<li><a href="#tws-led">Oświetlenie LED i powerbank</a></li>
+<li><a href="#tws-akcesoria">Akcesoria</a></li>
+<li><a href="#tws-jazda">Lista kontrolna przed wyjazdem</a></li>
+<li><a href="#tws-spec">Dane techniczne i instrukcje</a></li>
+<li><a href="#tws-faq">Najczęstsze pytania</a></li>
+</ol>
+</div>
+
+<!-- ================= 01 CZYM JEST: tekst | zdjęcie ================= -->
+<div class="tx-sec" id="tws-czym">
+<div class="tx-row">
+<div class="tx-row-text">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg></span><span class="tx-num">01 · Wprowadzenie</span></div>
+<h2>Thule Widesky: co to jest i dla kogo?</h2>
+<p>Widesky to namiot dachowy dla <strong>dwóch osób</strong>, montowany na belkach bagażnika dachowego. Ma twardą obudowę z aluminium i podstawę o strukturze plastra miodu. Otwierasz go po zwolnieniu klamer, a siłowniki gazowe unoszą pokrywę. Materiału nie trzeba potem wciskać do środka przy składaniu.</p>
+<p>W środku jest piankowy materac, który <strong>zamienisz w sofę</strong>, filcowy sufit, cztery kieszenie i dwie lampki LED. Ściany otwierają się z trzech stron, a każde otwarcie ma moskitierę i materiałową ściankę. Konstrukcja namiotu została nagrodzona <strong>Red Dot 2026</strong>.</p>
+</div>
+<div class="tx-row-media">
+<div class="tx-fig"><img src="https://kapitanhak.iai-shop.com//data/include/cms/1757946.png?v=1794991102785" alt="Nagroda Red Dot 2026 Winner dla namiotu Thule Widesky" loading="lazy" decoding="async" class="tx-cert"></div>
+</div>
+</div>
+<div class="tx-summary">
+<div class="tx-sumcard tx-yes"><h3>Kiedy Widesky się sprawdzi</h3><ul>
+<li>Podróżujesz we dwoje i chcesz spać nad ziemią, z dala od wilgoci i błota</li>
+<li>Często zmieniasz miejsce noclegu i chcesz szybko rozbijać obóz</li>
+<li>Parkujesz w garażu podziemnym, gdzie liczy się każdy centymetr wysokości</li>
+<li>Chcesz w namiocie też posiedzieć, a nie tylko spać</li>
+</ul></div>
+<div class="tx-sumcard tx-no"><h3>Kiedy wybrać inne rozwiązanie</h3><ul>
+<li>Śpicie w więcej niż dwie osoby</li>
+<li>Dach auta lub bagażnik nie przenoszą masy namiotu z belkami w czasie jazdy</li>
+<li>Samochód ma szklany dach</li>
+<li>Nie możesz zamontować belek dachowych w swoim aucie</li>
+</ul></div>
+</div>
+</div>
+
+<!-- ================= 02 FILM: wideo | tekst, potem tekst | wideo ================= -->
+<div class="tx-sec" id="tws-film">
+<div class="tx-row tx-rev">
+<div class="tx-row-text">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg></span><span class="tx-num">02 · Wideo</span></div>
+<h2>Thule Widesky na filmie</h2>
+<p>Na naszym filmie pokazujemy obudowę i wymiary, rozkładanie i składanie, drabinkę z torbą, ścianki i moskitiery, materac zamieniany w sofę, oświetlenie LED z testem powerbanku oraz akcesoria.</p>
+<div class="tx-call"><span class="tx-call-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg></span><p><strong>Na filmie materac ma nakładkę Thule Widesky Mattress Topper.</strong> To akcesorium sprzedawane osobno, które nie wchodzi w skład zestawu. W standardzie namiot ma 6-centymetrowy materac z pikowanym pokrowcem.</p></div>
+</div>
+<div class="tx-row-media">
+<div class="tx-fig"><div class="tx-video" style="aspect-ratio:16/9;margin:0"><iframe id="tws-player" src="https://www.youtube.com/embed/aV4e9usU_ew" title="Namiot dachowy Thule Widesky dla 2 osób | KapitanHak.pl" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="tx-cap">Film: namiot dachowy Thule Widesky dla 2 osób.</div></div>
+</div>
+</div>
+<div class="tx-row">
+<div class="tx-row-text">
+<h3>Film instruktażowy producenta</h3>
+<p>Thule przygotowało też film, który pokazuje montaż i obsługę krok po kroku.</p>
+</div>
+<div class="tx-row-media">
+<div class="tx-fig"><div class="tx-video" style="aspect-ratio:16/9;margin:0"><iframe src="https://www.youtube.com/embed/zUu8OjcvM14" title="Thule Widesky: film instruktażowy" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="tx-cap">Film instruktażowy Thule Widesky.</div></div>
+</div>
+</div>
+</div>
+
+<!-- ================= 03 KOLORY: zdjęcia | tekst ================= -->
+<div class="tx-sec" id="tws-kolory">
+<div class="tx-row tx-rev">
+<div class="tx-row-text">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="tx-num">03 · Wersje</span></div>
+<h2>Thule Widesky Dark Slate czy Ashland Grey?</h2>
+<p>Widesky występuje w <strong>dwóch kolorach tkaniny</strong>. Wymiary, wyposażenie i parametry są takie same, różni się tylko kolor.</p>
+<div class="tx-cards tx-2">
+<div class="tx-card"><h3>Dark Slate</h3><p>Ciemny odcień tkaniny o symbolu <strong>901052</strong>.</p><ul><li><a href="https://kapitanhak.pl/product-pol-114597-Thule-Widesky-Dark-Slate-901052-Namiot-dachowy.html">Zobacz Widesky Dark Slate</a></li></ul></div>
+<div class="tx-card"><h3>Ashland Grey</h3><p>Jasnoszary odcień tkaniny o symbolu <strong>901053</strong>.</p><ul><li><a href="https://kapitanhak.pl/product-pol-114598-Thule-Widesky-ashland-grey-901053-Namiot-dachowy.html">Zobacz Widesky Ashland Grey</a></li></ul></div>
+</div>
+</div>
+<div class="tx-row-media">
+<div class="tx-pair">
+<div class="tx-fig"><img src="https://kapitanhak.pl/hpeciai/4ae50a2fed71a28d3ba9509f62084b18/pol_pl_Thule-Widesky-Dark-Slate-901052-Namiot-dachowy-114597_2.webp" alt="Thule Widesky w kolorze Dark Slate" loading="lazy" decoding="async" style="aspect-ratio:auto"><div class="tx-cap">Thule Widesky Dark Slate (901052).</div></div>
+<div class="tx-fig"><img src="https://client4437.idosell.com/hpeciai/f14c4f6afc959aee0353176b91fd92e1/114598_1.webp?40429" alt="Thule Widesky w kolorze Ashland Grey" loading="lazy" decoding="async" style="aspect-ratio:auto"><div class="tx-cap">Thule Widesky Ashland Grey (901053).</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ================= 04 WYMIARY: tekst | zdjęcie ================= -->
+<div class="tx-sec" id="tws-wymiary">
+<div class="tx-row">
+<div class="tx-row-text">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></span><span class="tx-num">04 · Wymiary</span></div>
+<h2>Wymiary Thule Widesky i niska obudowa 20 cm</h2>
+<div class="tx-cards tx-2">
+<div class="tx-card"><h3>Po złożeniu</h3><p><strong>210 × 140 × 20 cm</strong><br>długość × szerokość × wysokość</p></div>
+<div class="tx-card"><h3>Po rozłożeniu</h3><p><strong>220 × 140 × 131 cm</strong><br>długość × szerokość × wysokość</p></div>
+</div>
+<h3>Dlaczego 20 cm ma znaczenie?</h3>
+<p>Niska obudowa to jedna z głównych zalet Widesky. Po złożeniu namiot tylko nieznacznie podnosi wysokość samochodu, więc łatwiej wjedziesz do <strong>garażu podziemnego</strong> czy na parking z ograniczeniem wysokości. Płaski kształt stawia też mniejszy opór powietrza w czasie jazdy niż wyższe obudowy.</p>
+</div>
+<div class="tx-row-media">
+<div class="tx-fig"><img src="https://client4437.idosell.com/hpeciai/5e7e96e9525d26996982efe8e445fdc4/114597_27.png?22599" alt="Złożony namiot dachowy Thule Widesky o wysokości 20 cm na dachu samochodu" loading="lazy" decoding="async" style="aspect-ratio:auto"><div class="tx-cap">Po złożeniu obudowa ma zaledwie 20 cm wysokości.</div></div>
+</div>
+</div>
+<div class="tx-call"><span class="tx-call-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></span><p><strong>Zmierz łączną wysokość przed pierwszym wjazdem.</strong> Liczy się wysokość auta, belek i namiotu razem. Zapisz wynik w telefonie albo na kartce przy kierownicy.</p></div>
+</div>
+
+<!-- ================= 05 AUTO I BELKI: wideo | tekst ================= -->
+<div class="tx-sec" id="tws-auto">
+<div class="tx-row tx-rev">
+<div class="tx-row-text">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h14M6 16v2M18 16v2M4 16l1.5-5a2 2 0 0 1 1.9-1.4h9.2a2 2 0 0 1 1.9 1.4L20 16"/><circle cx="8" cy="13.5" r=".6" fill="currentColor"/><circle cx="16" cy="13.5" r=".6" fill="currentColor"/></svg></span><span class="tx-num">05 · Dobór</span></div>
+<h2>Czy Thule Widesky pasuje do Twojego auta i belek?</h2>
+<p>Widesky jest lżejszy od wielu podobnych namiotów z twardą obudową, więc pasuje do większości bagażników bazowych i wielu typów aut: od samochodów osobowych, przez SUV-y, po pickupy. O tym, czy możesz go zamontować, decydują jednak dwa limity: <strong>w czasie jazdy</strong> i <strong>na postoju</strong>.</p>
+</div>
+<div class="tx-row-media">
+<div class="tx-fig" style="--r:1/1;max-width:420px;margin-left:auto;margin-right:auto"><video src="https://kapitanhak.iai-shop.com//data/include/cms/rozstaw-belek-0-70-1x1-petla.mp4?v=1795004919868" autoplay muted loop playsinline preload="metadata" aria-label="Animacja: minimalny rozstaw belek dachowych 70 cm"></video><div class="tx-cap">Minimalny rozstaw belek dachowych to 70 cm.</div></div>
+</div>
+</div>
+<div class="tx-row tx-top">
+<div class="tx-row-text">
+<h3>W czasie jazdy: obciążenie dynamiczne</h3>
+<div class="tx-slots">
+<div class="tx-slot"><small>Namiot</small><b>67,5 kg</b><span>masa wg instrukcji</span></div>
+<div class="tx-slot"><small>Drabinka</small><b>8,4 kg</b><span>masa wg instrukcji</span></div>
+<div class="tx-slot"><small>Bagażnik</small><b>75 kg</b><span>min. obciążenie dynamiczne</span></div>
+</div>
+<p class="tx-slots-note">Masa namiotu z belkami nie może przekroczyć dopuszczalnego obciążenia dachu samochodu</p>
+<p>Na karcie produktu Thule podaje <strong>67 kg</strong> bez drabinki, a w instrukcji <strong>67,5 kg</strong>. Według instrukcji bagażnik musi mieć <strong>obciążenie dynamiczne co najmniej 75 kg</strong>. Dopuszczalne obciążenie dachu samochodu (znajdziesz je w instrukcji auta) musi pokryć masę namiotu i belek razem.</p>
+<h3>Na postoju: obciążenie statyczne 300 kg</h3>
+<p>Kiedy auto stoi, a Wy śpicie w namiocie, działa obciążenie statyczne. Namiot przyjmie do <strong>300 kg</strong>. Według wytycznych Thule obciążenie statyczne bagażników Thule wynosi zwykle około trzykrotności dynamicznego, ale decyduje najsłabszy element całego zestawu.</p>
+</div>
+<div class="tx-row-text">
+<h3>Wymagania dotyczące belek i dachu</h3>
+<ul class="tx-marks">
+<li class="ok"><strong>Rozstaw belek co najmniej 70 cm</strong>, mierzony od przodu do tyłu.</li>
+<li class="ok"><strong>Profil belki o wysokości od 17 do 46 mm i szerokości maks. 95 mm</strong> (instrukcja Thule, str. 14).</li>
+<li class="ok"><strong>Relingi z podparciem,</strong> a belki ustawione jak najbliżej punktów podparcia relingów.</li>
+<li class="ok"><strong>Pickupy i vany:</strong> namiot jest zgodny z bagażnikami Thule TracRac Truck, TracRac Van i Xsporter.</li>
+<li class="no"><strong>Szklany dach</strong>: montaż niedozwolony. Na dachu z szyberdachem namiot zamontujesz, ale szyberdachu nie wolno wtedy otwierać.</li>
+<li class="no"><strong>Belki fabryczne</strong> nie są zalecane, bo często są zbyt elastyczne.</li>
+<li class="no"><strong>Bagażniki Thule typu Clamp i Edge</strong> (Evo Clamp, Edge Clamp), a także Wingbar Edge i SlideBar nie są kompatybilne z namiotami dachowymi Thule.</li>
+</ul>
+</div>
+</div>
+<div class="tx-call"><span class="tx-call-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg></span><p><strong>Thule zaleca do swoich namiotów wyłącznie bagażniki Thule.</strong> Jeśli nie wiesz, czy Twoje belki się nadają, podaj nam model auta i bagażnika, a sprawdzimy dopasowanie.</p></div>
+</div>
+
+<!-- ================= 06 MONTAŻ: tekst | zdjęcie ================= -->
+<div class="tx-sec" id="tws-montaz">
+<div class="tx-row">
+<div class="tx-row-text">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></span><span class="tx-num">06 · Montaż</span></div>
+<h2>Jak zamontować Thule Widesky na bagażniku dachowym?</h2>
+<p>Namiot mocujesz do belek <strong>uchwytami montażowymi zamykanymi na klucz</strong>. Według Thule montaż trwa o połowę krócej niż w przypadku tradycyjnych namiotów dachowych. W zestawie jest <strong>narzędzie z ogranicznikiem momentu obrotowego</strong>, dzięki któremu nie przekręcisz ani nie dokręcisz uchwytów za słabo.</p>
+<div class="tx-actions" style="margin:20px 0 0"><a class="tx-btn" href="https://www.thule.com/-/s/approved/std.lang.all/67/06/1636706.pdf?rev=4.1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Instrukcja montażu i obsługi (PDF)</a></div>
+</div>
+<div class="tx-row-media">
+<div class="tx-fig"><img src="https://client4437.idosell.com/hpeciai/a8568c0cc92a2ff673afc656b618fb27/114597_28.png?27780" alt="Uchwyt montażowy Thule Widesky zamykany na klucz na belce dachowej" loading="lazy" decoding="async" style="aspect-ratio:auto"><div class="tx-cap">Uchwyt montażowy zamykany na klucz, zaciśnięty na belce dachowej.</div></div>
+</div>
+</div>
+<ol class="tx-steps">
+<li><strong>Sprawdź belki i dach.</strong> Rozstaw co najmniej 70 cm, wysokość profilu belki 17–46 mm, szerokość maks. 95 mm, odpowiednie obciążenie dynamiczne (sekcja 05).</li>
+<li><strong>Ustaw namiot na belkach.</strong> Namiot waży około 67 kg, więc podnoście go co najmniej we dwie osoby.</li>
+<li><strong>Zaplanuj stronę wejścia.</strong> Drabinkę zamontujesz z prawej albo z lewej strony namiotu, więc ustaw go tak, by wygodnie wchodzić od strony, na której zwykle parkujesz.</li>
+<li><strong>Załóż uchwyty montażowe.</strong> Obejmij nimi belki zgodnie z instrukcją.</li>
+<li><strong>Dokręć uchwyty narzędziem z ogranicznikiem.</strong> Narzędzie sygnalizuje właściwy moment dokręcenia.</li>
+<li><strong>Zamknij uchwyty na klucz i sprawdź mocowanie.</strong> Poruszaj namiotem. Nie może przesuwać się na belkach.</li>
+</ol>
+<div class="tx-call"><span class="tx-call-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><p><strong>Skontroluj mocowanie w trasie.</strong> Po pierwszych kilkunastu kilometrach zatrzymaj się i sprawdź, czy uchwyty nadal trzymają namiot bez luzu.</p></div>
+</div>
+
+<!-- ================= 07 ROZKŁADANIE: zdjęcie | tekst, potem tekst | zdjęcie ================= -->
+<div class="tx-sec" id="tws-rozkladanie">
+<div class="tx-row tx-rev">
+<div class="tx-row-text">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M5 17l2-6h10l2 6"/><path d="M7 11 5.5 6M17 11l1.5-5"/></svg></span><span class="tx-num">07 · Obsługa</span></div>
+<h2>Jak rozłożyć i złożyć Thule Widesky? Drabinka i torba</h2>
+<span class="tx-split-label">Rozkładanie</span>
+<h3>Klamry, siłowniki i gotowe</h3>
+<p>Zwalniasz klamry i otwierasz obudowę, a <strong>siłowniki gazowe</strong> pomagają unieść ją do góry. Samo otwarcie trwa kilka sekund. Cały namiot z drabinką i przygotowaniem wnętrza rozłożysz w około <strong>2 minuty</strong>, tyle zajęło nam to na filmie.</p>
+<div class="tx-tags"><span class="tx-tag">siłowniki gazowe</span><span class="tx-tag">ok. 2 minuty</span></div>
+<h3>Pociągasz pas i domykasz</h3>
+<p>Zamknięcie jest proste: pociągasz <strong>specjalny pas</strong>, a obudowa zaczyna się domykać. Materiału nie trzeba wciskać do środka, a całe składanie nie wymaga dużej siły. Na koniec zapinasz klamry.</p>
+<div class="tx-tags"><span class="tx-tag">bez wciskania tkaniny</span><span class="tx-tag">pas do domykania</span></div>
+</div>
+<div class="tx-row-media">
+<div class="tx-fig"><img src="https://client4437.idosell.com/hpeciai/c79a849cfff323958c5544eb3eac6a77/114597_6.webp?93775" alt="Otwieranie obudowy Thule Widesky wspomagane siłownikami gazowymi" loading="lazy" decoding="async" style="aspect-ratio:auto"></div>
+</div>
+</div>
+<div class="tx-row">
+<div class="tx-row-text">
+<h3>Drabinka i wielofunkcyjna torba</h3>
+<p>Drabinkę montujesz <strong>z prawej lub z lewej strony</strong> namiotu. Rozkładaj ją od góry, segment po segmencie, żeby żaden nie złożył się przypadkowo.</p>
+<p>Drabinkę przechowujesz w <strong>wielofunkcyjnej torbie</strong>. Torba chroni ją w transporcie, na biwaku służy jako wiszący organizer, a przy rozłożonej drabince chroni lakier samochodu przed porysowaniem.</p>
+<a class="tx-vbtn" href="#tws-film" aria-label="Zobacz rozkładanie i składanie na filmie">&#9654; Zobacz rozkładanie na filmie</a>
+</div>
+<div class="tx-row-media">
+<div class="tx-fig"><img src="https://client4437.idosell.com/hpeciai/79ad37fc1677cf02a72a528ceb8abe0d/114597_5.webp?64314" alt="Drabinka Thule Widesky w wielofunkcyjnej torbie" loading="lazy" decoding="async" style="aspect-ratio:auto"><div class="tx-cap">Drabinka w wielofunkcyjnej torbie.</div></div>
+</div>
+</div>
+</div>
+
+<!-- ================= 08 WNĘTRZE: zdjęcie | tekst ================= -->
+<div class="tx-sec" id="tws-wnetrze">
+<div class="tx-row tx-rev">
+<div class="tx-row-text">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M7 10V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3"/></svg></span><span class="tx-num">08 · Wnętrze</span></div>
+<h2>Wnętrze Thule Widesky: materac, sofa i schowki</h2>
+<p>Powierzchnia do spania ma <strong>200 × 130 cm</strong>, a maksymalna wysokość w środku to <strong>117 cm</strong>. Najwyżej jest z przodu, przy dużych, panoramicznych drzwiach, więc bez problemu usiądziesz w namiocie.</p>
+<span class="tx-split-label">Sofa</span>
+<h3>Materac zamieniasz w sofę</h3>
+<p>Część materaca składasz i tworzysz wygodne oparcie. Siedzisz wtedy przodem do drzwi lub okien, możesz czytać, odpoczywać albo przeczekać deszcz. Namiot służy do odpoczynku, a nie tylko do spania.</p>
+<div class="tx-tags"><span class="tx-tag">oparcie z materaca</span><span class="tx-tag">widok przez drzwi</span></div>
+</div>
+<div class="tx-row-media">
+<div class="tx-fig"><img src="https://client4437.idosell.com/hpeciai/2a2c8b4f308ed30076289711945b35b1/114597_18.webp?95799" alt="Materac Thule Widesky złożony w sofę z oparciem" loading="lazy" decoding="async" style="aspect-ratio:auto"></div>
+</div>
+</div>
+<div class="tx-cards">
+<div class="tx-card"><h3>Materac 6 cm</h3><p>Piankowy, z miękkim, pikowanym pokrowcem.</p></div>
+<div class="tx-card"><h3>Filcowy sufit</h3><p>Poprawia izolację i ogranicza hałas, np. deszczu.</p></div>
+<div class="tx-card"><h3>4 kieszenie</h3><p>Siatkowe schowki na telefon, okulary czy latarkę.</p></div>
+</div>
+<div class="tx-call"><span class="tx-call-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg></span><p><strong>Chcesz miękkiej warstwy na materacu?</strong> Thule Widesky Mattress Topper, którą widać w ujęciach wnętrza na filmie, kupisz osobno. Pasuje do niej także prześcieradło Thule Widesky Fitted Sheet (sekcja 11).</p></div>
+</div>
+
+<!-- ================= 09 WENTYLACJA: tekst | zdjęcie, potem zdjęcie | tekst ================= -->
+<div class="tx-sec" id="tws-wentylacja">
+<div class="tx-row">
+<div class="tx-row-text">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg></span><span class="tx-num">09 · Wentylacja i pogoda</span></div>
+<h2>Ścianki, moskitiery, daszek i ochrona przed deszczem</h2>
+<p>Ściany Widesky otwierają się z <strong>trzech stron</strong>: z przodu, przez duże panoramiczne drzwi, oraz po obu bokach. Każde otwarcie ma własną <strong>moskitierę</strong> i <strong>materiałową ściankę</strong>, więc wnętrze dopasujesz do pogody.</p>
+<p>W zestawie są <strong>pałąki</strong>, dzięki którym z przedniej ściany stworzysz daszek. Osłania on wejście przed słońcem i deszczem, więc drzwi możesz zostawić otwarte nawet przy zmiennej pogodzie.</p>
+</div>
+<div class="tx-row-media">
+<div class="tx-fig"><img src="https://client4437.idosell.com/hpeciai/f248a83f4bccbcbe3401e80430f6f597/114597_3.webp?68130" alt="Przednie drzwi Thule Widesky z daszkiem rozpiętym na pałąkach" loading="lazy" decoding="async" style="aspect-ratio:auto"><div class="tx-cap">Przednie drzwi z daszkiem na pałąkach.</div></div>
+</div>
+</div>
+<div class="tx-cards">
+<div class="tx-card"><h3>Ciepło</h3><p>Zostawiasz same moskitiery. Powietrze przepływa swobodnie, a owady zostają na zewnątrz.</p></div>
+<div class="tx-card"><h3>Widok</h3><p>Moskitiery i ścianki zwijasz całkowicie i masz w pełni otwarty widok na okolicę.</p></div>
+<div class="tx-card"><h3>Chłód i wiatr</h3><p>Zamykasz materiałowe ścianki i odcinasz wnętrze od wiatru.</p></div>
+</div>
+<div class="tx-row tx-rev">
+<div class="tx-row-text">
+<p>W <strong>tylnej części</strong> namiotu jest dodatkowy panel z moskitierą. Ma materiałową ściankę, którą w każdej chwili zasuniesz i całkowicie go zasłonisz. O wymianę powietrza dbają też otwory wentylacyjne z siatką.</p>
+<h3>Tkanina i osłona przeciwdeszczowa</h3>
+<p>Tkaninę wykonano w <strong>100% z poliestru z recyklingu</strong> (z przetworzonych plastikowych butelek), barwionego w masie. To wytrzymały <strong>ripstop 600D</strong>: wodoodporny i jednocześnie oddychający. Thule przewiduje użytkowanie namiotu przez cały rok.</p>
+<p>W zestawie jest <strong>tylna osłona przeciwdeszczowa</strong>, która dodatkowo chroni namiot przed wiatrem i deszczem. Boczne drzwi zabezpieczysz osłonami Thule Widesky Side Door Rainfly, dostępnymi jako akcesorium.</p>
+</div>
+<div class="tx-row-media">
+<div class="tx-fig"><img src="https://client4437.idosell.com/hpeciai/b81b12e0b57f38fff951893996fc5b58/114597_17.webp?39784" alt="Tkanina ripstop i tylna osłona przeciwdeszczowa namiotu Thule Widesky" loading="lazy" decoding="async" style="aspect-ratio:auto"><div class="tx-cap">Tkanina ripstop 600D i tylna osłona przeciwdeszczowa.</div></div>
+</div>
+</div>
+</div>
+
+<!-- ================= 10 LED: tekst | zdjęcie ================= -->
+<div class="tx-sec" id="tws-led">
+<div class="tx-row">
+<div class="tx-row-text">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></span><span class="tx-num">10 · Oświetlenie</span></div>
+<h2>Oświetlenie LED: ile wytrzyma powerbank? Nasz test</h2>
+<p>W namiocie są <strong>dwie lampki LED z płynną regulacją jasności</strong>. Lampki skierowano w stronę tyłu namiotu, więc światło nie razi w oczy, a wnętrze jest dobrze oświetlone. Zasilasz je przez <strong>złącze USB</strong> z powerbanku, który trzeba dokupić osobno.</p>
+</div>
+<div class="tx-row-media">
+<div class="tx-fig"><img src="https://client4437.idosell.com/hpeciai/2620dce2a2d6d679ef397a00916d1f40/114597_10.webp?90830" alt="Oświetlenie LED we wnętrzu namiotu Thule Widesky" loading="lazy" decoding="async" style="aspect-ratio:auto"><div class="tx-cap">Dwie lampki LED skierowane w stronę tyłu namiotu.</div></div>
+</div>
+</div>
+<div class="tx-row tx-top">
+<div class="tx-row-text">
+<h3>Pobór prądu w najmocniejszym trybie</h3>
+<div class="tx-slots">
+<div class="tx-slot"><small>Napięcie</small><b>5,1 V</b><span>zmierzone</span></div>
+<div class="tx-slot"><small>Natężenie</small><b>2,4 A</b><span>zmierzone</span></div>
+<div class="tx-slot"><small>Moc</small><b>12,2 W</b><span>pobór LED</span></div>
+</div>
+<p class="tx-slots-note">Nasz pomiar przy maksymalnej jasności</p>
+</div>
+<div class="tx-row-text">
+<h3>Czas świecenia z powerbanku</h3>
+<div class="tx-cmp-wrap"><table class="tx-cmp">
+<thead><tr><th scope="col">Pojemność powerbanku</th><th scope="col">Czas świecenia na maksimum</th></tr></thead>
+<tbody>
+<tr><th scope="row">10 000 mAh (Thule Power Bank 10k)</th><td>2 h 45 min</td></tr>
+<tr><th scope="row">20 000 mAh</th><td>5 h 30 min</td></tr>
+</tbody></table></div>
+<p class="tx-slots-note">Wyniki naszego testu. Na niższej jasności lampki świecą dłużej.</p>
+</div>
+</div>
+<div class="tx-call"><span class="tx-call-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><p><strong>Na weekend wystarczy 10 000 mAh,</strong> jeśli nie świecisz cały wieczór na maksimum. Na dłuższy wyjazd bez dostępu do prądu weź powerbank 20 000 mAh albo dwa mniejsze.</p></div>
+</div>
+
+<!-- ================= 11 AKCESORIA ================= -->
+<div class="tx-sec" id="tws-akcesoria">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><span class="tx-num">11 · Akcesoria</span></div>
+<h2>Akcesoria do Thule Widesky</h2>
+<p>Do namiotu dokupisz akcesoria, które poprawiają komfort snu, ochronę przed pogodą i porządek na biwaku. Wszystkie są sprzedawane osobno. Wokół obudowy biegnie <strong>szyna do montażu akcesoriów</strong>, więc mocujesz je dokładnie tam, gdzie są potrzebne.</p>
+<!-- WSTAW LINKI DO KART AKCESORIÓW W SKLEPIE -->
+<div class="tx-cards">
+<div class="tx-card"><h3>Mattress Topper</h3><p>Nakładka na materac. To ją widać w ujęciach wnętrza na filmie.</p></div>
+<div class="tx-card"><h3>Fitted Sheet</h3><p>Prześcieradło dopasowane do materaca Widesky.</p></div>
+<div class="tx-card"><h3>Anti Condensation Mat</h3><p>Mata antykondensacyjna pod materac.</p></div>
+<div class="tx-card"><h3>Side Door Rainfly</h3><p>Osłony przeciwdeszczowe na lewe i prawe drzwi boczne.</p></div>
+<div class="tx-card"><h3>Rooftop Tent Organizer</h3><p>Organizer, np. na buty, wieszany przy namiocie.</p></div>
+<div class="tx-card"><h3>Power Bank 10k</h3><p>Powerbank 10 000 mAh do zasilania lampek LED.</p></div>
+<div class="tx-card"><h3>Starset Tarp</h3><p>Tarp chroniący przed słońcem i deszczem.</p></div>
+<div class="tx-card"><h3>Outland Awning</h3><p>Zwijana markiza skrzynkowa o długości 1,90 m.</p></div>
+<div class="tx-card"><h3>Levelers</h3><p>Najazdy do poziomowania auta na nierównym terenie.</p></div>
+</div>
+</div>
+
+<!-- ================= 12 PRZED WYJAZDEM ================= -->
+<div class="tx-sec" id="tws-jazda">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="tx-num">12 · Przed każdym wyjazdem</span></div>
+<h2>Jak bezpiecznie jeździć z namiotem dachowym? Lista kontrolna</h2>
+<p>Przed każdym wyjazdem sprawdź te punkty. Zajmie to dwie minuty.</p>
+<ul class="tx-check">
+<li>Namiot z belkami nie przekracza dopuszczalnego obciążenia dachu samochodu.</li>
+<li>Wszystkie uchwyty montażowe są dokręcone i zamknięte na klucz, a namiot nie przesuwa się na belkach.</li>
+<li>Obudowa jest domknięta, a wszystkie klamry zapięte.</li>
+<li>Drabinka jest złożona i schowana w torbie.</li>
+<li>W namiocie nie ma luźnych ani ciężkich rzeczy.</li>
+<li>Pamiętasz o wyższej wysokości auta przed wjazdem do garażu, myjni i na parking podziemny.</li>
+</ul>
+<p>W trasie dopasuj prędkość do wiatru, pogody i warunków na drodze, a po pierwszych kilkunastu kilometrach sprawdź mocowanie.</p>
+</div>
+
+<!-- ================= 13 SPECYFIKACJA ================= -->
+<div class="tx-sec" id="tws-spec">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span><span class="tx-num">13 · Parametry</span></div>
+<h2>Thule Widesky: dane techniczne</h2>
+<p>Dane według producenta. Pełne informacje znajdziesz w plikach PDF:</p>
+<div class="tx-actions" style="margin:0 0 8px">
+<a class="tx-btn" href="https://www.thule.com/-/s/approved/std.lang.all/67/06/1636706.pdf?rev=4.1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Instrukcja montażu i obsługi (PDF)</a>
+<a class="tx-btn" href="https://www.thule.com/-/s/approved/std.lang.all/02/00/670200.pdf?rev=14.2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Wytyczne doboru auta i bagażnika (PDF)</a>
+</div>
+<div class="tx-specs">
+<div class="tx-spec"><span class="tx-spec-k">Symbol</span><span class="tx-spec-v">901052 / 901053</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Kolory</span><span class="tx-spec-v">Dark Slate, Ashland Grey</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Liczba osób</span><span class="tx-spec-v">2</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Powierzchnia do spania</span><span class="tx-spec-v">200 × 130 cm</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Wymiary po złożeniu</span><span class="tx-spec-v">210 × 140 × 20 cm</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Wymiary po rozłożeniu</span><span class="tx-spec-v">220 × 140 × 131 cm</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Maks. wysokość w środku</span><span class="tx-spec-v">117 cm</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Masa bez drabinki</span><span class="tx-spec-v">67 kg</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Masa drabinki</span><span class="tx-spec-v">8,4 kg</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Obciążenie statyczne</span><span class="tx-spec-v">300 kg</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Min. rozstaw belek</span><span class="tx-spec-v">70 cm</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Wysokość profilu belki</span><span class="tx-spec-v">17–46 mm</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Szerokość profilu belki</span><span class="tx-spec-v">maks. 95 mm</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Obciążenie dyn. bagażnika</span><span class="tx-spec-v">min. 75 kg</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Obudowa</span><span class="tx-spec-v">aluminium</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Podstawa i pokrywa</span><span class="tx-spec-v">aluminiowy plaster miodu, rama aluminiowa</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Narożniki</span><span class="tx-spec-v">poliamid wzmocniony włóknem</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Tkanina</span><span class="tx-spec-v">ripstop 600D, 100% recykling</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Właściwości tkaniny</span><span class="tx-spec-v">wodoodporna, oddychająca</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Materac</span><span class="tx-spec-v">pianka 6 cm, pikowany pokrowiec</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Oświetlenie</span><span class="tx-spec-v">2 × LED, ściemnialne, USB</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Otwarcia</span><span class="tx-spec-v">przód, 2 boki, panel z tyłu</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Pory roku</span><span class="tx-spec-v">wszystkie</span></div>
+<div class="tx-spec"><span class="tx-spec-k">W zestawie</span><span class="tx-spec-v">drabinka z torbą, uchwyty, narzędzie, tylna osłona, pałąki do daszka</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Nagrody</span><span class="tx-spec-v">Red Dot 2026</span></div>
+<div class="tx-spec"><span class="tx-spec-k">Kraj produkcji</span><span class="tx-spec-v">Chiny</span></div>
+</div>
+</div>
+
+<!-- ================= 14 FAQ ================= -->
+<div class="tx-sec" id="tws-faq">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.7"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg></span><span class="tx-num">14 · FAQ</span></div>
+<h2>Thule Widesky: najczęściej zadawane pytania</h2>
+<div class="tx-faq">
+<details><summary>Ile osób zmieści się w Thule Widesky?</summary><p>Dwie. Powierzchnia do spania ma 200 × 130 cm, a obciążenie statyczne namiotu wynosi 300 kg.</p></details><details><summary>Ile trwa rozłożenie namiotu?</summary><p>Samo otwarcie obudowy trwa kilka sekund: zwalniasz klamry, a siłowniki gazowe unoszą pokrywę. Cały namiot z drabinką rozłożyliśmy na filmie w około 2 minuty.</p></details><details><summary>Ile waży Thule Widesky?</summary><p>Na karcie produktu Thule podaje 67 kg bez drabinki, a w instrukcji 67,5 kg. Drabinka waży 8,4 kg.</p></details><details><summary>Jakie belki dachowe są potrzebne?</summary><p>Belki o profilu wysokości 17–46 mm i szerokości maks. 95 mm, w rozstawie co najmniej 70 cm, z obciążeniem dynamicznym minimum 75 kg. Sprawdź też dopuszczalne obciążenie dachu auta. Thule zaleca bagażniki Thule. Nie nadają się belki fabryczne oraz bagażniki Thule typu Clamp i Edge, Wingbar Edge i SlideBar.</p></details><details><summary>Czy zamontuję namiot na aucie ze szklanym dachem?</summary><p>Nie. Na dachu z szyberdachem namiot zamontujesz, ale szyberdachu nie wolno wtedy otwierać.</p></details><details><summary>Czy Widesky pasuje do pickupa lub vana?</summary><p>Tak. Namiot jest zgodny z bagażnikami Thule TracRac Truck, TracRac Van i Xsporter.</p></details><details><summary>Czy wjadę z namiotem do garażu podziemnego?</summary><p>Po złożeniu namiot ma tylko 20 cm wysokości, więc wiele aut się zmieści. Przed wjazdem zmierz łączną wysokość auta, belek i namiotu i porównaj ją z ograniczeniem.</p></details><details><summary>Z której strony montuje się drabinkę?</summary><p>Z prawej albo z lewej, w zależności od tego, z której strony wygodniej Ci wchodzić. Drabinkę przechowujesz w wielofunkcyjnej torbie.</p></details><details><summary>Czy materac można zamienić w sofę?</summary><p>Tak. Część materaca składasz i tworzysz oparcie, dzięki czemu siedzisz w namiocie przodem do drzwi lub okien.</p></details><details><summary>Czy nakładka na materac z filmu jest w zestawie?</summary><p>Nie. Na filmie widać Thule Widesky Mattress Topper, akcesorium sprzedawane osobno. W standardzie jest 6-centymetrowy materac piankowy z pikowanym pokrowcem.</p></details><details><summary>Czy powerbank jest w zestawie?</summary><p>Nie, trzeba go dokupić. W naszym teście powerbank 10 000 mAh zasilał lampki na maksymalnej jasności przez 2 h 45 min, a 20 000 mAh przez 5 h 30 min.</p></details><details><summary>Czy namiot ma daszek nad wejściem?</summary><p>Tak. W zestawie są pałąki, dzięki którym z przedniej ściany stworzysz daszek osłaniający wejście przed słońcem i deszczem.</p></details><details><summary>Czy namiot ma moskitiery?</summary><p>Tak. Przednie drzwi i oba boki mają moskitiery i materiałowe ścianki, które można całkowicie zwinąć. Z tyłu jest dodatkowy panel z moskitierą i zasuwaną ścianką.</p></details><details><summary>Z jakiego materiału jest namiot?</summary><p>Obudowa jest aluminiowa, podstawa ma aluminiową strukturę plastra miodu, a tkanina to wodoodporny i oddychający ripstop 600D z poliestru w 100% pochodzącego z recyklingu.</p></details>
+</div>
+</div>
+
+<!-- ================= PODSUMOWANIE ================= -->
+<div class="tx-final">
+<div class="tx-kicker"><span class="tx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span class="tx-num">Podsumowanie</span></div>
+<h2>Czy warto kupić Thule Widesky?</h2>
+<p><strong>Thule Widesky</strong> to dwuosobowy namiot dachowy, w którym liczą się szybkie rozbicie obozu i komfort. Aluminiowa obudowa o wysokości 20 cm, materac zamieniany w sofę, ścianki i moskitiery z trzech stron oraz wbudowane oświetlenie LED sprawiają, że namiot rozkładasz w kilka chwil, a naturę oglądasz z pierwszego rzędu.</p>
+<p>Przed zakupem sprawdź dopuszczalne obciążenie dachu auta, rozstaw i profil belek oraz to, czy Twój bagażnik ma obciążenie dynamiczne co najmniej 75 kg.</p>
+<div class="tx-actions">
+<a class="tx-btn tx-accent" href="https://kapitanhak.pl/product-pol-114597-Thule-Widesky-Dark-Slate-901052-Namiot-dachowy.html">Kup Widesky Dark Slate</a>
+<a class="tx-btn tx-accent" href="https://kapitanhak.pl/product-pol-114598-Thule-Widesky-ashland-grey-901053-Namiot-dachowy.html">Kup Widesky Ashland Grey</a>
+</div>
+<h3>Zapytaj o produkt</h3>
+<p>Nie wiesz, czy Widesky pasuje do Twojego auta i bagażnika? Zadzwoń lub napisz, sprawdzimy dopasowanie i dobierzemy belki.</p>
+<div class="tx-actions">
+<a class="tx-btn" href="tel:+48483772877" aria-label="Zadzwoń na infolinię +48 48 377 28 77"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>+48 48 377 28 77</a>
+<a class="tx-btn tx-mail" href="mailto:bok@kapitanhak.pl?subject=Pytanie%20o%20Thule%20Widesky" aria-label="Napisz e-mail na bok@kapitanhak.pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="tx-mail-t">bok@kapitanhak.pl</span></a>
+</div>
+</div>
+
+</div>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Thule Widesky: namiot dachowy hardshell dla 2 osób. Wymiary, montaż, wnętrze, LED i akcesoria",
+   "description": "Namiot dachowy Thule Widesky: obudowa 20 cm, powierzchnia do spania 200 × 130 cm, wysokość w środku 117 cm, masa 67 kg, dobór belek i auta, montaż, rozkładanie, materac-sofa, moskitiery z trzech stron, test oświetlenia LED na powerbanku, akcesoria, dane techniczne i FAQ.",
+   "inLanguage": "pl-PL",
+   "datePublished": "2026-11-18",
+   "dateModified": "2026-11-18",
+   "author": {
+    "@type": "Organization",
+    "name": "KapitanHak.pl",
+    "url": "https://kapitanhak.pl"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "KapitanHak.pl",
+    "url": "https://kapitanhak.pl",
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "telephone": "+48 48 377 28 77",
+     "email": "bok@kapitanhak.pl",
+     "contactType": "customer service",
+     "availableLanguage": "pl"
+    }
+   },
+   "about": {
+    "@id": "#thule-widesky"
+   },
+   "image": ["https://kapitanhak.pl/hpeciai/4ae50a2fed71a28d3ba9509f62084b18/pol_pl_Thule-Widesky-Dark-Slate-901052-Namiot-dachowy-114597_2.webp", "https://client4437.idosell.com/hpeciai/f14c4f6afc959aee0353176b91fd92e1/114598_1.webp?40429", "https://client4437.idosell.com/hpeciai/5e7e96e9525d26996982efe8e445fdc4/114597_27.png?22599", "https://client4437.idosell.com/hpeciai/a8568c0cc92a2ff673afc656b618fb27/114597_28.png?27780", "https://client4437.idosell.com/hpeciai/c79a849cfff323958c5544eb3eac6a77/114597_6.webp?93775", "https://client4437.idosell.com/hpeciai/79ad37fc1677cf02a72a528ceb8abe0d/114597_5.webp?64314", "https://client4437.idosell.com/hpeciai/f248a83f4bccbcbe3401e80430f6f597/114597_3.webp?68130", "https://client4437.idosell.com/hpeciai/2a2c8b4f308ed30076289711945b35b1/114597_18.webp?95799", "https://client4437.idosell.com/hpeciai/2620dce2a2d6d679ef397a00916d1f40/114597_10.webp?90830", "https://client4437.idosell.com/hpeciai/b81b12e0b57f38fff951893996fc5b58/114597_17.webp?39784"]
+  },
+  {
+   "@type": "ProductGroup",
+   "@id": "#thule-widesky",
+   "name": "Thule Widesky – namiot dachowy hardshell dla 2 osób",
+   "brand": {
+    "@type": "Brand",
+    "name": "Thule"
+   },
+   "category": "Namiot dachowy",
+   "material": "aluminium, poliester ripstop 600D z recyklingu",
+   "description": "Dwuosobowy namiot dachowy z aluminiową obudową o wysokości 20 cm, siłownikami gazowymi, materacem 6 cm zamienianym w sofę, filcowym sufitem, oświetleniem LED, moskitierami z trzech stron i tylną osłoną przeciwdeszczową.",
+   "variesBy": "https://schema.org/color",
+   "weight": {
+    "@type": "QuantitativeValue",
+    "value": 67,
+    "unitCode": "KGM"
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "Liczba osób",
+     "value": "2"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Powierzchnia do spania",
+     "value": "200 × 130 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Wymiary po złożeniu",
+     "value": "210 × 140 × 20 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Wymiary po rozłożeniu",
+     "value": "220 × 140 × 131 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Maks. wysokość wewnętrzna",
+     "value": "117 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Obciążenie statyczne",
+     "value": "300 kg"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Min. rozstaw belek",
+     "value": "70 cm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Wysokość profilu belki",
+     "value": "17–46 mm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Szerokość profilu belki",
+     "value": "maks. 95 mm"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Tkanina",
+     "value": "ripstop 600D, 100% poliester z recyklingu, wodoodporna, oddychająca"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Oświetlenie",
+     "value": "2 × LED, ściemnialne, zasilanie USB"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "Nagrody",
+     "value": "Red Dot 2026"
+    }
+   ],
+   "hasVariant": [
+    {
+     "@type": "Product",
+     "name": "Thule Widesky Dark Slate – namiot dachowy",
+     "mpn": "901052",
+     "color": "Dark Slate",
+     "url": "https://kapitanhak.pl/product-pol-114597-Thule-Widesky-Dark-Slate-901052-Namiot-dachowy.html"
+    },
+    {
+     "@type": "Product",
+     "name": "Thule Widesky Ashland Grey – namiot dachowy",
+     "mpn": "901053",
+     "color": "Ashland Grey",
+     "url": "https://kapitanhak.pl/product-pol-114598-Thule-Widesky-ashland-grey-901053-Namiot-dachowy.html"
+    }
+   ]
+  },
+  {
+   "@type": "HowTo",
+   "name": "Jak zamontować namiot dachowy Thule Widesky na bagażniku",
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Sprawdź belki i dach",
+     "text": "Rozstaw belek co najmniej 70 cm, wysokość profilu belki 17–46 mm, szerokość maks. 95 mm, obciążenie dynamiczne bagażnika co najmniej 75 kg."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Ustaw namiot na belkach",
+     "text": "Namiot waży około 67 kg, więc podnoście go co najmniej we dwie osoby."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Zaplanuj stronę wejścia",
+     "text": "Drabinkę zamontujesz z prawej albo z lewej strony, więc ustaw namiot pod wygodne wejście."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Załóż uchwyty montażowe",
+     "text": "Obejmij belki uchwytami zgodnie z instrukcją."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "Dokręć uchwyty",
+     "text": "Użyj narzędzia z ogranicznikiem momentu obrotowego z zestawu."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 6,
+     "name": "Zamknij i sprawdź mocowanie",
+     "text": "Zamknij uchwyty na klucz i sprawdź, czy namiot nie przesuwa się na belkach."
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Ile osób zmieści się w Thule Widesky?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dwie. Powierzchnia do spania ma 200 × 130 cm, a obciążenie statyczne namiotu wynosi 300 kg."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ile trwa rozłożenie namiotu?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Samo otwarcie obudowy trwa kilka sekund: zwalniasz klamry, a siłowniki gazowe unoszą pokrywę. Cały namiot z drabinką rozłożyliśmy na filmie w około 2 minuty."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ile waży Thule Widesky?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Na karcie produktu Thule podaje 67 kg bez drabinki, a w instrukcji 67,5 kg. Drabinka waży 8,4 kg."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Jakie belki dachowe są potrzebne?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Belki o profilu wysokości 17–46 mm i szerokości maks. 95 mm, w rozstawie co najmniej 70 cm, z obciążeniem dynamicznym minimum 75 kg. Sprawdź też dopuszczalne obciążenie dachu auta. Thule zaleca bagażniki Thule. Nie nadają się belki fabryczne oraz bagażniki Thule typu Clamp i Edge, Wingbar Edge i SlideBar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy zamontuję namiot na aucie ze szklanym dachem?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nie. Na dachu z szyberdachem namiot zamontujesz, ale szyberdachu nie wolno wtedy otwierać."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy Widesky pasuje do pickupa lub vana?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tak. Namiot jest zgodny z bagażnikami Thule TracRac Truck, TracRac Van i Xsporter."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy wjadę z namiotem do garażu podziemnego?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Po złożeniu namiot ma tylko 20 cm wysokości, więc wiele aut się zmieści. Przed wjazdem zmierz łączną wysokość auta, belek i namiotu i porównaj ją z ograniczeniem."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Z której strony montuje się drabinkę?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Z prawej albo z lewej, w zależności od tego, z której strony wygodniej Ci wchodzić. Drabinkę przechowujesz w wielofunkcyjnej torbie."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy materac można zamienić w sofę?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tak. Część materaca składasz i tworzysz oparcie, dzięki czemu siedzisz w namiocie przodem do drzwi lub okien."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy nakładka na materac z filmu jest w zestawie?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nie. Na filmie widać Thule Widesky Mattress Topper, akcesorium sprzedawane osobno. W standardzie jest 6-centymetrowy materac piankowy z pikowanym pokrowcem."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy powerbank jest w zestawie?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nie, trzeba go dokupić. W naszym teście powerbank 10 000 mAh zasilał lampki na maksymalnej jasności przez 2 h 45 min, a 20 000 mAh przez 5 h 30 min."
+     }
+    },
+    {"@type": "Question", "name": "Czy namiot ma daszek nad wejściem?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. W zestawie są pałąki, dzięki którym z przedniej ściany stworzysz daszek osłaniający wejście przed słońcem i deszczem."}},
+    {
+     "@type": "Question",
+     "name": "Czy namiot ma moskitiery?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tak. Przednie drzwi i oba boki mają moskitiery i materiałowe ścianki, które można całkowicie zwinąć. Z tyłu jest dodatkowy panel z moskitierą i zasuwaną ścianką."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Z jakiego materiału jest namiot?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Obudowa jest aluminiowa, podstawa ma aluminiową strukturę plastra miodu, a tkanina to wodoodporny i oddychający ripstop 600D z poliestru w 100% pochodzącego z recyklingu."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- Jeśli film opublikowano innego dnia niż 2026-11-18, popraw "uploadDate". -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Namiot dachowy Thule Widesky dla 2 osób | KapitanHak.pl",
+ "description": "Namiot dachowy Thule Widesky: aluminiowa obudowa i wymiary, rozkładanie i składanie, drabinka z wielofunkcyjną torbą, ścianki i moskitiery z trzech stron, materac zamieniany w sofę, oświetlenie LED z testem powerbanku i akcesoria.",
+ "thumbnailUrl": [
+  "https://i.ytimg.com/vi/aV4e9usU_ew/maxresdefault.jpg",
+  "https://i.ytimg.com/vi/aV4e9usU_ew/hqdefault.jpg"
+ ],
+ "uploadDate": "2026-11-18",
+ "embedUrl": "https://www.youtube.com/embed/aV4e9usU_ew",
+ "contentUrl": "https://www.youtube.com/watch?v=aV4e9usU_ew",
+ "inLanguage": "pl-PL",
+ "publisher": {
+  "@type": "Organization",
+  "name": "KapitanHak.pl",
+  "url": "https://kapitanhak.pl"
+ }
+}
+</script>
+<script>
+/* Animacje poradnika: lekkie i bezpieczne. Treść jest domyślnie widoczna, nic nie blokuje przewijania. */
+(function(){
+var root=document.querySelector('.tws');
+if(!root||!('IntersectionObserver' in window)||!window.requestAnimationFrame)return;
+if(/bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebookexternalhit|lighthouse|pagespeed|headless|gpt|claude|perplexity/i.test(navigator.userAgent)||navigator.webdriver)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+
+/* pasek postępu czytania */
+var bar=document.createElement('div');bar.className='tx-progress';bar.setAttribute('aria-hidden','true');root.appendChild(bar);
+var tk=false;function upd(){tk=false;var r=root.getBoundingClientRect(),h=r.height-innerHeight,p=h>0?Math.min(Math.max(-r.top/h,0),1):0;bar.style.transform='scaleX('+p+')';bar.style.opacity=(p>0&&p<1)?1:0;}
+addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd);}},{passive:true});upd();
+
+/* liczniki w kafelkach: 0 → wartość */
+function count(b){var t=b.firstChild;if(!t||t.nodeType!==3)return;var m=t.nodeValue.match(/^(\d+)(\D*)$/);if(!m)return;
+  var end=+m[1],rest=m[2],st=null,dur=1200;
+  function step(ts){if(st===null)st=ts;var k=Math.min((ts-st)/dur,1),e=1-Math.pow(1-k,3);t.nodeValue=Math.round(end*e)+rest;if(k<1)requestAnimationFrame(step);}
+  t.nodeValue='0'+rest;requestAnimationFrame(step);}
+var nums=[].slice.call(root.querySelectorAll('.tx-kpi>b,.tx-slot>b'));
+var no=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){count(e.target);no.unobserve(e.target);}});},{threshold:.4});
+nums.forEach(function(b){no.observe(b);});
+
+/* wjazd elementów: tylko to, co jest poniżej ekranu */
+var groups='.tx-kpis,.tx-slots,.tx-summary,.tx-cards,.tx-gallery,.tx-marks,.tx-check,.tx-steps,.tx-specs,.tx-faq';
+var items=[];
+root.querySelectorAll('.tx-hero>*,.tx-toc,.tx-sec>*,.tx-final>*').forEach(function(el){
+  if(el.matches(groups))[].forEach.call(el.children,function(c,i){c.style.setProperty('--d',Math.min(i*.06,.3)+'s');items.push(c);});
+  else items.push(el);
+});
+var vh=innerHeight||800;
+items=items.filter(function(el){return el.getBoundingClientRect().top>=vh;});
+items.forEach(function(el){el.classList.add('tx-rv','tx-hide');});
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('tx-hide');io.unobserve(e.target);}});},{rootMargin:'0px 0px 250px 0px'});
+items.forEach(function(el){io.observe(el);});
+function sweep(){var h=(innerHeight||800)+250,left=0;items.forEach(function(el){if(!el.classList.contains('tx-hide'))return;if(el.getBoundingClientRect().top<h)el.classList.remove('tx-hide');else left++;});if(!left)removeEventListener('scroll',onS);}
+var sw=false;function onS(){if(!sw){sw=true;setTimeout(function(){sw=false;sweep();},150);}}
+addEventListener('scroll',onS,{passive:true});setTimeout(sweep,2500);
+addEventListener('beforeprint',function(){items.forEach(function(el){el.classList.remove('tx-hide');});});
+})();
+</script>
+<script>
+/* Przycisk e-mail: otwiera pocztę, a dodatkowo kopiuje adres do schowka. */
+(function(){
+var a=document.querySelector('.tws .tx-mail');if(!a)return;
+var t=a.querySelector('.tx-mail-t'),mail='bok@kapitanhak.pl';
+function done(){if(t){t.textContent='Adres skopiowany';setTimeout(function(){t.textContent=mail;},4000);}}
+function fb(){try{var x=document.createElement('textarea');x.value=mail;x.setAttribute('readonly','');x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();var ok=document.execCommand('copy');document.body.removeChild(x);if(ok)done();}catch(e){}}
+a.addEventListener('click',function(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(mail).then(done,fb);}else fb();});
+})();
+</script>
